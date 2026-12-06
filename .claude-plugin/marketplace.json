@@ -1,0 +1,18 @@
+{
+  "name": "shieldvault",
+  "owner": {
+    "name": "Shreejal Bista"
+  },
+  "metadata": {
+    "description": "ShieldVault: a confidentiality layer for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "shieldvault",
+      "source": "./",
+      "description": "Keeps secrets (even ones you type in chat) and personal data out of Claude's context and off the network, with 10 security skills and a live animated band.",
+      "version": "1.2.0",
+      "category": "security"
+    }
+  ]
+}
