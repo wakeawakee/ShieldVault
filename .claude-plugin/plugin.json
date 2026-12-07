@@ -1,10 +1,10 @@
 {
   "name": "shieldvault",
   "displayName": "ShieldVault",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "The confidentiality layer for AI coding agents. Captures your .env and secret environment variables into an encrypted vault, tokenizes sensitive values in tool output and in what you type in chat (OTPs, env keys, passwords), restores them only into approved project files, brokers keys only to their own provider API, denies all other egress, and adds 10 security skills (/security audit, env-check, git-leaks, permissions...) with a live animated status band. Local, deterministic, zero extra model usage.",
   "author": {
-    "name": "Shreejal Bista"
+    "name": "wakeawakee"
   },
   "homepage": "https://github.com/wakeawakee/ShieldVault",
   "repository": "https://github.com/wakeawakee/ShieldVault",

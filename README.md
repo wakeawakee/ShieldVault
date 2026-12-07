@@ -165,4 +165,4 @@ A sensitive value ShieldVault detects does not enter Claude's context and is not
 
 Issues and requests: https://github.com/wakeawakee/ShieldVault/issues
 
-MIT licensed. Based on the paper *Design and Evaluation of a Hook-Based Confidentiality Layer for Commercial AI Coding Agents* (Bista, Verma, Yadav, Shakya).
+MIT licensed.
