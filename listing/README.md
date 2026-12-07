@@ -27,6 +27,14 @@ Use them by name (`/shieldvault-skills:audit`) or just ask: "is my repo safe to 
 - The skills use Claude Code's normal tools (Read, Grep, Glob, Bash with read-only `git` and `grep` commands), so every command goes through your usual permission prompts.
 - Nothing is written to your project unless you approve it (deny rules, `.gitignore` entries, an example env file, a pre-commit hook).
 
+## Privacy
+
+This plugin collects nothing. It has no servers, no network access and no telemetry, and its author receives no data.
+
+- The skills read files in your project on your own computer through Claude Code's normal tools, to report key names, counts and file locations. They are told never to print secret values or personal data.
+- Nothing is stored by the plugin. Files it writes (a redacted copy, deny rules, `.gitignore` entries, a pre-commit hook) are written only to your project, and only after you approve them.
+- What Claude itself does with your conversation is covered by your Claude plan's own privacy terms.
+
 ## Want live protection too?
 
 These skills find and fix exposure. The full ShieldVault plugin goes further while Claude works: it swaps secrets for tokens before Claude reads them, writes the real values back only into your project files, and blocks any attempt to send them elsewhere. It is on GitHub: https://github.com/wakeawakee/ShieldVault
