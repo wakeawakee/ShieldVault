@@ -10,8 +10,8 @@
     {
       "name": "shieldvault",
       "source": "./",
-      "description": "Keeps secrets (even ones you type in chat) and personal data out of Claude's context and off the network, with 10 security skills, a live animated band and in-chat badges.",
-      "version": "1.3.0",
+      "description": "The confidentiality layer for AI coding agents: your agent uses your production keys and data without ever seeing them. Vault capture, tokens, provider-bound key broker, egress blocking, 10 security skills, animated band and in-chat badges.",
+      "version": "1.4.0",
       "category": "security"
     }
   ]

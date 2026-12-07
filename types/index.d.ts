@@ -15,6 +15,7 @@ export type Snapshot = {
   shielded: Record<string, number>
   shieldedTotal: number
   restored: number
+  brokered: number
   blockedCount: number
   failClosed: number
   failReasons: string[]

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="ShieldVault architecture: your secrets on the left, the ShieldVault confidentiality layer in the middle, the AI agent on the right. Real values become tokens on the way in; tokens become real values only in your files and at the key's own provider; everything else is blocked.">
+  <style>
+    .bg{fill:#faf9f5}.card{fill:#fff;stroke:#1f1e1d;stroke-opacity:.1}
+    .h{font:700 15px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#1f1e1d}
+    .s{font:500 12.5px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#5e5d59}
+    .m{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#1f1e1d}
+    .mv{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#b8532f}
+    .mt{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2f6db0}
+    .wl{font:800 13px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#fff;letter-spacing:.14em}
+    .ws{font:600 11px ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#fff;fill-opacity:.85}
+    .ok{fill:#2e7d32}.no{fill:#c62828}.okt{font:700 12px ui-sans-serif,-apple-system,sans-serif;fill:#2e7d32}.not{font:700 12px ui-sans-serif,-apple-system,sans-serif;fill:#c62828}
+    .ln{stroke:#1f1e1d;stroke-opacity:.18;stroke-width:1.5;fill:none;stroke-dasharray:4 5}
+    @media (prefers-color-scheme:dark){.bg{fill:#1f1e1d}.card{fill:#2a2927;stroke:#fff;stroke-opacity:.12}.h,.m{fill:#f0eee6}.s{fill:#bdbbb3}.ln{stroke:#fff}.mt{fill:#7fb0e6}.mv{fill:#ec9a78}}
+    .p1{animation:in 4.5s linear infinite}.p2{animation:in 4.5s linear -1.5s infinite}.p3{animation:in 4.5s linear -3s infinite}
+    .v{animation:showv 4.5s steps(1) infinite}.t{animation:showt 4.5s steps(1) infinite}
+    .p2 .v,.p2 .t{animation-delay:-1.5s}.p3 .v,.p3 .t{animation-delay:-3s}
+    .glow{animation:glow 1.5s ease-in-out infinite}
+    .x{transform-box:fill-box;transform-origin:center;animation:shake 3s ease-in-out infinite}
+    @keyframes in{0%{transform:translateX(0);opacity:0}6%{opacity:1}90%{opacity:1}100%{transform:translateX(500px);opacity:0}}
+    @keyframes showv{0%,44%{opacity:1}45%,100%{opacity:0}}
+    @keyframes showt{0%,44%{opacity:0}45%,100%{opacity:1}}
+    @keyframes glow{50%{opacity:.55}}
+    @keyframes shake{0%,80%,100%{transform:none}84%{transform:translateX(-3px)}88%{transform:translateX(3px)}92%{transform:translateX(-2px)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.v{opacity:0}.t{opacity:1}}
+  </style>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8916f"/><stop offset="1" stop-color="#b8532f"/></linearGradient>
+    <clipPath id="lane"><rect x="236" y="70" width="490" height="190"/></clipPath>
+  </defs>
+  <rect class="bg" width="960" height="440" rx="18"/>
+
+  <!-- Your side -->
+  <rect class="card" x="24" y="40" width="200" height="250" rx="14"/>
+  <text class="h" x="44" y="70">Your secrets</text>
+  <text class="s" x="44" y="90">never leave this side</text>
+  <text class="m" x="44" y="124">.env · .env.production</text>
+  <text class="m" x="44" y="150">STRIPE_SECRET_KEY</text>
+  <text class="m" x="44" y="176">DATABASE_URL</text>
+  <text class="m" x="44" y="202">logs · customer data</text>
+  <text class="m" x="44" y="228">what you type in chat</text>
+  <text class="s" x="44" y="268">captured at session start</text>
+
+  <!-- Agent side -->
+  <rect class="card" x="736" y="40" width="200" height="250" rx="14"/>
+  <text class="h" x="756" y="70">AI coding agent</text>
+  <text class="s" x="756" y="90">works as usual · tokens only</text>
+  <text class="mt" x="756" y="124">[API_KEY_7f3a]</text>
+  <text class="mt" x="756" y="150">[SECRET_k3f9]</text>
+  <text class="mt" x="756" y="176">[EMAIL_2m8q]</text>
+  <text class="mt" x="756" y="202">[OTP_5ouq]</text>
+  <text class="s" x="756" y="268">reads · writes · runs · calls APIs</text>
+
+  <!-- Flowing values become tokens at the wall -->
+  <g clip-path="url(#lane)">
+    <g class="p1"><text class="mv v" x="236" y="132">sk_live_51Hq…</text><text class="mt t" x="236" y="132">[API_KEY_7f3a]</text></g>
+    <g class="p2"><text class="mv v" x="236" y="172">Qz7#pL9w</text><text class="mt t" x="236" y="172">[SECRET_k3f9]</text></g>
+    <g class="p3"><text class="mv v" x="236" y="212">482913</text><text class="mt t" x="236" y="212">[OTP_5ouq]</text></g>
+  </g>
+
+  <!-- The layer -->
+  <rect class="glow" x="424" y="22" width="112" height="286" rx="16" fill="#d97757" opacity=".18"/>
+  <rect x="432" y="30" width="96" height="270" rx="12" fill="url(#wall)"/>
+  <path d="M480 58 L498 65.5 V80 C498 92 490 100 480 104 C470 100 462 92 462 80 V65.5 Z" fill="#fff" fill-opacity=".95"/>
+  <path d="M472 80 l5.5 5.5 L489 74" fill="none" stroke="#b8532f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="wl" x="480" y="134" text-anchor="middle">SHIELD</text>
+  <text class="wl" x="480" y="152" text-anchor="middle">VAULT</text>
+  <text class="ws" x="480" y="186" text-anchor="middle">AES-256 vault</text>
+  <text class="ws" x="480" y="202" text-anchor="middle">per session</text>
+  <text class="ws" x="480" y="234" text-anchor="middle">local only</text>
+  <text class="ws" x="480" y="250" text-anchor="middle">fails closed</text>
+
+  <!-- Where tokens may become real values -->
+  <path class="ln" d="M480 300 V330"/>
+  <path class="ln" d="M180 340 H780"/>
+  <rect class="card" x="60" y="352" width="260" height="66" rx="12"/>
+  <circle class="ok" cx="84" cy="376" r="8"/><path d="M80 376 l3 3 l5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text class="okt" x="100" y="380">Restore → your files</text>
+  <text class="s" x="80" y="404">token written to .env → real value</text>
+  <rect class="card" x="350" y="352" width="260" height="66" rx="12"/>
+  <circle class="ok" cx="374" cy="376" r="8"/><path d="M370 376 l3 3 l5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text class="okt" x="390" y="380">Broker → the key's own API</text>
+  <text class="s" x="370" y="404">Stripe token works only at api.stripe.com</text>
+  <rect class="card" x="640" y="352" width="260" height="66" rx="12"/>
+  <g class="x"><circle class="no" cx="664" cy="376" r="8"/><path d="M660 372 l8 8 M668 372 l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  <text class="not" x="680" y="380">Block → everywhere else</text>
+  <text class="s" x="660" y="404">curl, WebFetch, MCP, git push: denied</text>
+</svg>

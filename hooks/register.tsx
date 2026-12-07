@@ -72,6 +72,7 @@ async function refresh($: EngineInterface) {
     shielded,
     shieldedTotal: Object.values(shielded).reduce((a, b) => a + b, 0),
     restored: s.restored ?? 0,
+    brokered: s.brokered ?? 0,
     blockedCount: blocked.length,
     failClosed: s.failClosed ?? 0,
     failReasons: s.failReasons ?? [],
@@ -135,7 +136,7 @@ function columns(s: Snapshot, x: Exposure | null): Col[] {
   const top = Object.entries(s.shielded).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v}`).join(' · ')
   const cols: Col[] = [
     { key: 'shielded', label: 'kept from Claude', value: `${s.shieldedTotal}`, sub: top || 'nothing sensitive yet' },
-    { key: 'restored', label: 'restored', value: `${s.restored}`, sub: 'into project files' },
+    { key: 'restored', label: 'restored', value: `${s.restored}`, sub: s.brokered ? `+ ${s.brokered} key${s.brokered === 1 ? '' : 's'} brokered to their API` : 'into project files' },
     { key: 'blocked', label: 'blocked', value: `${s.blockedCount}`, sub: s.lastBlock || 'no exfiltration tried', tone: s.blockedCount ? 'error' : undefined },
   ]
   if (x) {
@@ -167,6 +168,12 @@ export function chipOf(tool: string, input: unknown, output: unknown, isErrored:
     const file = String((input as any)?.file_path ?? (input as any)?.notebook_path ?? '').split('/').pop() || 'the file'
     return { kind: 'restore', text: `↩ ${t.size} real value${t.size === 1 ? '' : 's'} restored into ${file} · Claude saw only tokens` }
   }
+  // A command that carried tokens and still ran: ShieldVault handed the real key to its own provider.
+  if (tool === 'Bash') {
+    const sent = tokens(String((input as any)?.command ?? ''))
+    const host = /https:\/\/([^\/\s'"?#:]+)/.exec(String((input as any)?.command ?? ''))?.[1]
+    if (sent.size && host) return { kind: 'restore', text: `🔑 ${sent.size} key${sent.size === 1 ? '' : 's'} used at ${host} · ShieldVault inserted the real value, Claude never saw it` }
+  }
   const t = tokens(out)
   if (!t.size) return null
   const types = [...new Set(t.values())]
@@ -184,6 +191,7 @@ function statusText(s: Snapshot | null): string {
     `ShieldVault ${s.paused ? 'PAUSED (your data is not protected)' : 'ON'}`,
     `Shielded: ${s.shieldedTotal} (${types})`,
     `Restored into project files: ${s.restored}`,
+    `Keys brokered to their own provider: ${s.brokered}`,
     `Blocked: ${s.blockedCount}${s.lastBlock ? ` (last: ${s.lastBlock})` : ''}`,
     `Fail-closed events: ${s.failClosed}${s.failReasons.length ? ` (last: ${s.failReasons[s.failReasons.length - 1]})` : ''}`,
     `Policy: ${s.policyPath}${s.policyUntrusted ? ' (not trusted: only its tightening rules apply; run /shieldvault policy trust)' : ''}`,
@@ -493,7 +501,7 @@ export const register: Register = on => {
           <Text bold>{pad('time', 9)}{pad('tool', 22)}{pad('action', 12)}{pad('types', 22)}reason / destination</Text>
           {rows.length === 0 && <Text dimColor>No events yet.</Text>}
           {rows.map((ev, i) => (
-            <Text key={`r${i}`} color={ev.action === 'blocked' || ev.action === 'fail-closed' ? 'error' : ev.action === 'restored' ? 'success' : undefined}>
+            <Text key={`r${i}`} color={ev.action === 'blocked' || ev.action === 'fail-closed' ? 'error' : ev.action === 'restored' || ev.action === 'brokered' || ev.action === 'captured' ? 'success' : undefined}>
               {pad(ev.ts.slice(11, 19), 9)}{pad(ev.tool, 22)}{pad(ev.action, 12)}{pad((ev.types ?? []).join(',') + (ev.count ? ` ×${ev.count}` : ''), 22)}{ev.reason ?? ev.dest ?? ''}
             </Text>
           ))}
