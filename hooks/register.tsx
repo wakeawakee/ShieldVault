@@ -4,7 +4,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Exposure, Fx, ShieldEvent, Snapshot } from '../types'
-import { bandSvg, chipSvg, detailsSvg, type Chip, type Col } from './band-svg'
+import { chipSvg, shieldIconSvg, type Chip, type Col } from './band-svg'
 import { FX_FRAMES, type FxProps } from './shield-fx'
 
 const snap = atom({ plugin: 'shieldvault', key: 'snap' } as const, null, { shape: 'snap-1' })
@@ -400,41 +400,71 @@ export const register: Register = on => {
       const { Client } = $.ui.resolve(e)
       status = <Client key="shield-fx" module="./shield-fx.tsx" props={props} flexGrow={1} />
     } else {
+      // Native text, drawn crisp at the app's own sizes; only the 56px shield is a picture, so nothing is scaled down.
       const { Svg } = $.ui.resolve(e)
-      status = <Box flexGrow={1}><Svg source={bandSvg(props, live)} alt={summary} isInteractive /></Box>
+      const f = props.fx
+      const event = f
+        ? f.kind === 'block' ? { text: `⛔ BLOCKED ${f.label}`, tone: 'error' as const }
+          : f.kind === 'restore' ? { text: `↩ ${f.delta} restored → ${f.label}`, tone: 'success' as const }
+            : { text: `🔒 +${f.delta} encrypted → ${f.label}`, tone: 'suggestion' as const }
+        : null
+      const risk = props.risk
+      const line = event ?? (e.props.isWorking ? { text: 'scanning tool output…', tone: undefined }
+        : risk && risk.level !== 'low' ? { text: `⚠ ${risk.text}`, tone: risk.level === 'high' ? 'warning' as const : undefined }
+          : { text: risk ? `secrets stay on this machine · ${risk.text}` : 'secrets stay on this machine', tone: undefined })
+      const stat = (key: string, value: number, label: string, tone?: string) => (
+        <Box key={key} flexDirection="column" alignItems="center">
+          <Text size="heading" weight="bold" tabular color={tone}>{value.toLocaleString()}</Text>
+          <Text size="caption" dimColor>{label}</Text>
+        </Box>
+      )
+      status = (
+        <Box flexDirection="row" alignItems="center" gap={2} flexGrow={1}>
+          <Svg source={shieldIconSvg(props, live, summary)} alt={summary} width={56} height={56} isInteractive />
+          <Box flexDirection="column" flexGrow={1} flexShrink={1}>
+            <Box flexDirection="row" alignItems="center" gap={1}>
+              <Text size="heading" weight="bold">ShieldVault</Text>
+              <Text size="caption" weight="bold" color={s.failClosed ? 'error' : 'success'}>{s.failClosed ? `● ${s.failClosed} FAIL-CLOSED` : '● ON'}</Text>
+            </Box>
+            <Text size="footnote" weight={event ? 'semibold' : 'regular'} color={line.tone} dimColor={!line.tone} wrap="truncate-end">{line.text}</Text>
+          </Box>
+          {stat('shielded', s.shieldedTotal, 'kept from Claude', 'suggestion')}
+          {stat('restored', s.restored, 'restored', s.restored ? 'success' : undefined)}
+          {s.brokered > 0 && stat('brokered', s.brokered, 'keys brokered', 'success')}
+          {stat('blocked', s.blockedCount, 'blocked', s.blockedCount ? 'error' : undefined)}
+        </Box>
+      )
     }
+    // A coral-outlined card off the terminal: its own look, not another plugin's plain row.
+    const card = (inner: any) => (terminal ? inner : <Box borderStyle="round" borderColor="#d97757" paddingX={1}>{inner}</Box>)
 
     if (!isDetails) {
-      return stack(
-        <Box flexDirection="row" alignItems="center" gap={1} width={width}>
+      return stack(card(
+        <Box flexDirection="row" alignItems="center" gap={1} width={width} flexGrow={1}>
           {status}
           <Button key="audit" plain label="Audit" onPress={skill('audit')} />
           <Button key="stats" plain label="Stats" onPress={stats} />
           <Button key="report" plain label="Report" onPress={report} />
           <Button key="details" plain label="Details" onPress={toggle} />
         </Box>
-      )
+      ))
     }
 
     // Details: the security skills one click away, then the numbers in columns.
     const cols = columns(s, x)
-    let metrics: any = (
+    const metrics = (
       <Box flexDirection="row" gap={2}>
         {cols.map(c => (
           <Box key={c.key} flexDirection="column" {...(width === undefined ? { flexGrow: 1 } : { width: Math.max(12, Math.floor(width / cols.length) - 2) })}>
-            <Text dimColor>{c.label}</Text>
-            <Text bold color={c.tone}>{c.value}</Text>
-            <Text dimColor wrap="truncate-end">{c.sub}</Text>
+            <Text size="caption" dimColor>{c.label}</Text>
+            <Text size="heading" weight="bold" tabular color={c.tone}>{c.value}</Text>
+            <Text size="footnote" dimColor wrap="truncate-end">{c.sub}</Text>
           </Box>
         ))}
       </Box>
     )
-    if (!terminal) {
-      const { Svg } = $.ui.resolve(e)
-      metrics = <Svg source={detailsSvg(cols)} alt={cols.map(c => `${c.label} ${c.value} ${c.sub}`).join(', ')} isInteractive />
-    }
-    return stack(
-      <Box flexDirection="column" width={width} gap={terminal ? 0 : 1}>
+    return stack(card(
+      <Box flexDirection="column" width={width} gap={terminal ? 0 : 1} flexGrow={1}>
         <Box flexDirection="row" alignItems="center" gap={1}>
           {status}
           <Button key="compact" plain label="Compact" onPress={toggle} />
@@ -454,7 +484,7 @@ export const register: Register = on => {
         {terminal && <Text dimColor wrap="truncate-end">{'─'.repeat(e.props.bodyColumns)}</Text>}
         {metrics}
       </Box>
-    )
+    ))
   }).catch(($, e, next) => next(e))
 
   // In the chat itself: a badge under each tool call ShieldVault acted on.

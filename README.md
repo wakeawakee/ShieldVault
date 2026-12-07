@@ -64,7 +64,7 @@ Then **start a new session**. The ShieldVault band appears above the chat box. T
 
 ## What you see
 
-**Above the chat box**, a live band, drawn natively in the terminal, the Desktop app, VS Code and mobile:
+**Above the chat box**, a live band. In the terminal it is one animated line; in the Desktop app, VS Code and mobile it is a coral-outlined card with an animated shield, large native text and clear counters:
 
 ```
 🛡 ShieldVault ON ··░▒▓█··  │ 🔒 21 shielded · ↩ 3 restored · ⛔ 1 blocked · ⚠ 1 secret committed to git   Audit  Stats  Report  Details
