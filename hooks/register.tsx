@@ -4,7 +4,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Exposure, Fx, ShieldEvent, Snapshot } from '../types'
-import { bandSvg, detailsSvg, type Col } from './band-svg'
+import { bandSvg, chipSvg, detailsSvg, type Chip, type Col } from './band-svg'
 import { FX_FRAMES, type FxProps } from './shield-fx'
 
 const snap = atom({ plugin: 'shieldvault', key: 'snap' } as const, null, { shape: 'snap-1' })
@@ -144,6 +144,33 @@ function columns(s: Snapshot, x: Exposure | null): Col[] {
   }
   cols.push({ key: 'policy', label: 'policy', value: s.policyUntrusted ? 'untrusted' : s.policyPath === 'built-in defaults' ? 'defaults' : 'custom', sub: s.failClosed ? `${s.failClosed} fail-closed` : 'fails closed', tone: s.failClosed || s.policyUntrusted ? 'warning' : 'success' })
   return cols
+}
+
+const TOKEN_RE = /\[([A-Z][A-Z0-9_]*)_[0-9a-z]{4}\]/g
+const WRITES = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit'])
+
+/** What ShieldVault did to one tool call, read from the row itself: tokens in its output, tokens it wrote, or its own denial. */
+export function chipOf(tool: string, input: unknown, output: unknown, isErrored: boolean): Chip | null {
+  const out = typeof output === 'string' ? output : JSON.stringify(output ?? '')
+  if (isErrored) {
+    const m = /ShieldVault blocked [^:\n]{1,80}/.exec(out)
+    return m ? { kind: 'block', text: `⛔ ${m[0]} · your protected value stayed on this machine` } : null
+  }
+  const tokens = (text: string) => {
+    const seen = new Map<string, string>()
+    for (const m of text.matchAll(TOKEN_RE)) seen.set(m[0], m[1]!)
+    return seen
+  }
+  if (WRITES.has(tool)) {
+    const t = tokens(JSON.stringify(input ?? ''))
+    if (!t.size) return null
+    const file = String((input as any)?.file_path ?? (input as any)?.notebook_path ?? '').split('/').pop() || 'the file'
+    return { kind: 'restore', text: `↩ ${t.size} real value${t.size === 1 ? '' : 's'} restored into ${file} · Claude saw only tokens` }
+  }
+  const t = tokens(out)
+  if (!t.size) return null
+  const types = [...new Set(t.values())]
+  return { kind: 'shield', text: `🛡 ${t.size} sensitive value${t.size === 1 ? '' : 's'} tokenized · ${types.slice(0, 3).join(' · ')}${types.length > 3 ? ` +${types.length - 3}` : ''}` }
 }
 
 function describeBlock(b: ShieldEvent): string {
@@ -420,13 +447,34 @@ export const register: Register = on => {
         {metrics}
       </Box>
     )
-  })
+  }).catch(($, e, next) => next(e))
+
+  // In the chat itself: a badge under each tool call ShieldVault acted on.
+  on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
+    const row = await next(e)
+    if (e.props.isRunning || e.props.isInterrupted) return row
+    const chip = chipOf(e.props.tool, e.props.input, e.props.output, e.props.isErrored)
+    if (!chip) return row
+    const { Box, Text } = $.ui.resolve(e)
+    const tone = chip.kind === 'block' ? 'error' : chip.kind === 'restore' ? 'success' : 'suggestion'
+    if (e.surface === 'desktop' || e.surface === 'vscode') {
+      const { Svg } = $.ui.resolve(e)
+      return <Box flexDirection="column">{row}<Svg source={chipSvg(chip)} alt={chip.text} /></Box>
+    }
+    // Mobile draws a card under the row when the Box holding both has a border.
+    return (
+      <Box flexDirection="column" {...(e.surface === 'mobile' ? { borderStyle: 'round' as const } : {})}>
+        {row}
+        <Text color={tone} dimColor={chip.kind === 'shield'}>  ⎿ {chip.text}</Text>
+      </Box>
+    )
+  }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
     const s = await read($, snap)
     if (!s || s.paused || !s.shieldedTotal) return next(e)
     return next({ ...e, props: { ...e.props, suffix: `${e.props.suffix} · 🛡 ${s.shieldedTotal} shielded` } })
-  })
+  }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text } = $.ui.resolve(e)

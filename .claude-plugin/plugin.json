@@ -1,7 +1,7 @@
 {
   "name": "shieldvault",
   "displayName": "ShieldVault",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Keeps secrets and personal data out of Claude's context and off the network: tokenizes sensitive values in tool output and in what you type in chat (OTPs, env keys, passwords), restores them only into approved project files, denies egress, and adds 10 security skills (/security audit, env-check, git-leaks, permissions...) with a live animated status band. Local, deterministic, zero extra model usage.",
   "author": {
     "name": "Shreejal Bista"

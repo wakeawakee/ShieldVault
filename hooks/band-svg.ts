@@ -124,3 +124,31 @@ export function detailsSvg(cols: Col[], width = 760): string {
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H}" viewBox="0 0 ${width} ${H}"><style>${STYLE}.warn{fill:#a86400}.col{animation:fxin .5s cubic-bezier(.2,.9,.3,1.2) both}@media (prefers-color-scheme:dark){.warn{fill:#e3a03d}}</style>${b}</svg>`
 }
+
+export type Chip = { kind: 'shield' | 'restore' | 'block'; text: string }
+
+/** The badge under a tool call's row: the shield pops in, a light sweep crosses once, then it rests. */
+export function chipSvg(c: Chip, width = 520): string {
+  const H = 26
+  const color = c.kind === 'block' ? '#c62828' : c.kind === 'restore' ? '#2e7d32' : '#d97757'
+  const icon = c.kind === 'block'
+    ? '<path d="M8.5 9.5l5 5M13.5 9.5l-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+    : c.kind === 'restore'
+      ? '<path d="M13.6 10.2a3.6 3.6 0 1 0 .6 3.4M13.8 8.4v2.2h-2.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M8 12.4l2.2 2.2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+  const style = `.c{font:600 12px ${FONT};fill:${color}}.bg{fill:${color};fill-opacity:.09}
+.pop{transform-origin:11px 13px;animation:pop .5s cubic-bezier(.2,.9,.3,1.5) both}
+.in{animation:fxin .4s ease-out .15s both}.sw{animation:sweep 1.2s ease-in-out .2s 1 both}
+${c.kind === 'block' ? '.pop{animation:pop .4s ease-out both,shake .45s ease-in-out .4s 1}' : ''}
+@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fxin{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes sweep{0%{transform:translateX(-120px)}100%{transform:translateX(${width}px)}}
+@keyframes shake{25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@media (prefers-color-scheme:dark){.bg{fill-opacity:.16}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.sw{display:none}}`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" width="${width}" height="${H}" role="img"><style>${style}</style>
+<defs><linearGradient id="cs" x1="0" x2="1"><stop offset="0" stop-color="${color}" stop-opacity="0"/><stop offset=".5" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient><clipPath id="cc"><rect width="${width}" height="${H}" rx="6"/></clipPath></defs>
+<rect class="bg" width="${width}" height="${H}" rx="6"/><g clip-path="url(#cc)"><rect class="sw" y="0" width="120" height="${H}" fill="url(#cs)"/></g>
+<g class="pop"><path d="M11 3.5l7 2.9v5.3c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.4z" fill="${color}"/>${icon}</g>
+<text class="c in" x="26" y="17.5">${esc(fit(c.text.replace(/^[^A-Za-z0-9]+/, ""), Math.floor((width - 34) / 6.6)))}</text></svg>`
+}
