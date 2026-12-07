@@ -11,7 +11,7 @@
       "name": "shieldvault",
       "source": "./",
       "description": "The confidentiality layer for AI coding agents: your agent uses your production keys and data without ever seeing them. Vault capture, tokens, provider-bound key broker, egress blocking, 10 security skills, animated band and in-chat badges.",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "category": "security"
     }
   ]

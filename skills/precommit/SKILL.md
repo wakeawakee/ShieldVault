@@ -1,6 +1,6 @@
 ---
 name: precommit
-description: Install a git pre-commit hook that blocks any commit (the user's or the agent's) that adds a secret, or check staged changes now. Use when the user asks to 'stop committing secrets', 'add a pre-commit secret check', or runs /shieldvault:precommit.
+description: "Install a git pre-commit hook that blocks any commit (the user's or the agent's) that adds a secret, or check staged changes now. Use when the user asks to 'stop committing secrets', 'add a pre-commit secret check', or runs /shieldvault:precommit."
 argument-hint: "[install|check]"
 ---
 # Pre-commit secret guard

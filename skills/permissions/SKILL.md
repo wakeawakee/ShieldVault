@@ -1,6 +1,6 @@
 ---
 name: permissions
-description: Audit what Claude Code is allowed to do here without asking: permission allow rules, bypass mode, extra directories, hooks, plugins, MCP servers and inline credentials in settings or .mcp.json. Use when the user asks 'what can the agent do', 'are my permissions safe', 'check my MCP servers', or runs /shieldvault:permissions.
+description: "Audit what Claude Code is allowed to do here without asking: permission allow rules, bypass mode, extra directories, hooks, plugins, MCP servers and inline credentials in settings or .mcp.json. Use when the user asks 'what can the agent do', 'are my permissions safe', 'check my MCP servers', or runs /shieldvault:permissions."
 ---
 # Agent permissions audit
 

@@ -1,6 +1,6 @@
 ---
 name: redact
-description: Make a redacted copy of a file, log or dataset with every secret and personal value replaced by a token, safe to paste into an issue, Slack, a support ticket or another AI tool. Use when the user wants to share a log or file safely, or runs /shieldvault:redact <file>.
+description: "Make a redacted copy of a file, log or dataset with every secret and personal value replaced by a token, safe to paste into an issue, Slack, a support ticket or another AI tool. Use when the user wants to share a log or file safely, or runs /shieldvault:redact <file>."
 argument-hint: "<file>"
 ---
 # Redact for sharing

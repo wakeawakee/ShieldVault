@@ -52,7 +52,7 @@
 
   <!-- Flowing values become tokens at the wall -->
   <g clip-path="url(#lane)">
-    <g class="p1"><text class="mv v" x="236" y="132">sk_live_51Hq…</text><text class="mt t" x="236" y="132">[API_KEY_7f3a]</text></g>
+    <g class="p1"><text class="mv v" x="236" y="132">YOUR_STRIPE_KEY</text><text class="mt t" x="236" y="132">[API_KEY_7f3a]</text></g>
     <g class="p2"><text class="mv v" x="236" y="172">Qz7#pL9w</text><text class="mt t" x="236" y="172">[SECRET_k3f9]</text></g>
     <g class="p3"><text class="mv v" x="236" y="212">482913</text><text class="mt t" x="236" y="212">[OTP_5ouq]</text></g>
   </g>

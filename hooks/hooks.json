@@ -1,5 +1,5 @@
 {
-  "description": "ShieldVault: tokenize sensitive values in tool output, restore them only into approved project files, deny network egress. The module draws the status band, toasts, report pane and /shieldvault.",
+  "description": "ShieldVault: tokenize sensitive values in tool output and prompts, restore them only into approved project files, broker keys only to their own provider, deny all other egress. The module draws the status band, in-chat badges, toasts, report pane and /shieldvault.",
   "modules": [
     "./register.tsx"
   ],
@@ -9,8 +9,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start",
-            "timeout": 15
+            "command": "node",
+            "timeout": 15,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/bin/session-start.js"
+            ]
           }
         ]
       }
@@ -20,8 +23,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" prompt-submit",
-            "timeout": 15
+            "command": "node",
+            "timeout": 15,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/bin/prompt-submit.js"
+            ]
           }
         ]
       }
@@ -32,8 +38,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" pre-tool",
-            "timeout": 15
+            "command": "node",
+            "timeout": 15,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-tool.js"
+            ]
           }
         ]
       }
@@ -44,8 +53,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" post-tool",
-            "timeout": 15
+            "command": "node",
+            "timeout": 15,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/bin/post-tool.js"
+            ]
           }
         ]
       }
@@ -55,8 +67,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-end",
-            "timeout": 15
+            "command": "node",
+            "timeout": 15,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/bin/session-end.js"
+            ]
           }
         ]
       }

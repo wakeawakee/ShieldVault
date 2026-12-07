@@ -45,7 +45,8 @@ async function shieldError($: EngineInterface, tool: string, text: string): Prom
   const p = (await findPointer($)) ?? pointer
   if (!p) return null // hooks are not running: the band already shows protection is off
   const base = (await $.env.get('SHIELDVAULT_HOME')) || `${await $.env.get('HOME')}/.shieldvault`
-  const r = await $.process.run(['node', `${$.plugin.root}/hooks/bin/sanitize.js`], {
+  const r = await $.process.run(['node', 'hooks/bin/sanitize.js'], {
+    cwd: $.plugin.root,
     stdin: JSON.stringify({ session_id: p.session_id, cwd: p.cwd, tool_name: tool, text }),
     env: { SHIELDVAULT_DATA: p.data_dir, SHIELDVAULT_HOME: base },
     timeoutMs: 10_000,
@@ -119,7 +120,7 @@ function detectFx(a: Snapshot, b: Snapshot, files: string[]): Omit<Fx, 'seq' | '
 /** Scans the project once (and on Rescan): what the agent could read here, counts only. */
 async function scanProject($: EngineInterface) {
   const cwd = pointer?.cwd ?? (await $.session.cwd())
-  const r = await $.process.run(['node', `${$.plugin.root}/hooks/bin/scan.js`, 'summary'], { cwd, timeoutMs: 20_000 })
+  const r = await $.process.run(['node', 'hooks/bin/scan.js', 'summary'], { cwd: $.plugin.root, env: { SHIELDVAULT_PROJECT: cwd }, timeoutMs: 20_000 })
   const j = JSON.parse(r.stdout) as Exposure
   await update($, exposure, () => ({ files: j.files, secrets: j.secrets, pii: j.pii, credentialFiles: j.credentialFiles, committed: j.committed, notIgnored: j.notIgnored }))
 }
@@ -228,7 +229,7 @@ async function statsText($: EngineInterface): Promise<string> {
     if (ev.action === 'blocked') blocked++
   }
   const top = Object.entries(byType).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k).join(', ')
-  const since = first ? new Date(first).toDateString() : 'the start'
+  const since = first ? first.slice(0, 10) : 'the start'
   return [
     `ShieldVault since ${since}, across ${sessions.size} session${sessions.size === 1 ? '' : 's'}:`,
     `  ${shielded.toLocaleString()} sensitive values kept out of Claude's context${top ? ` (mostly ${top})` : ''}`,
@@ -268,7 +269,8 @@ export const register: Register = on => {
     const p = (await findPointer($)) ?? pointer
     if (!p) return next(e)
     const base = (await $.env.get('SHIELDVAULT_HOME')) || `${await $.env.get('HOME')}/.shieldvault`
-    const r = await $.process.run(['node', `${$.plugin.root}/hooks/bin/prompt-shield.js`], {
+    const r = await $.process.run(['node', 'hooks/bin/prompt-shield.js'], {
+      cwd: $.plugin.root,
       stdin: JSON.stringify({ session_id: p.session_id, cwd: p.cwd, text: e.text }),
       env: { SHIELDVAULT_DATA: p.data_dir, SHIELDVAULT_HOME: base },
       timeoutMs: 10_000,
@@ -320,7 +322,7 @@ export const register: Register = on => {
     if (sub === 'pause' || sub === 'resume') {
       if (!isPerson) return say(`Only you can ${sub} ShieldVault (this request came from ${origin}).`)
       if (!pointer) return say(statusText(null))
-      await $.fs.write(pointer.paused_path, sub === 'pause' ? `paused ${new Date().toISOString()}` : `resumed ${new Date().toISOString()}`)
+      await $.fs.write(pointer.paused_path, `${sub === 'pause' ? 'paused' : 'resumed'} ${await $.clock.now()}`)
       await refresh($)
       return say(sub === 'pause'
         ? 'ShieldVault PAUSED for this session. Tool output now reaches Claude unprotected and egress is not checked. /shieldvault resume turns it back on; a new session starts protected.'
@@ -339,10 +341,10 @@ export const register: Register = on => {
       const file = `${pointer.data_dir}/trusted-policies.json`
       let list: string[] = []
       try { list = JSON.parse(await $.fs.read(file)) } catch { /* first trust */ }
-      const h = await sha256(text)
-      if (!list.includes(h)) list.push(h)
+      const digest = await sha256(text)
+      if (!list.includes(digest)) list.push(digest)
       await $.fs.write(file, JSON.stringify(list, null, 1))
-      return say(`Trusted ${projPolicy} as it is now (sha256 ${h.slice(0, 12)}…). Any edit to it makes it untrusted again. Takes effect on the next tool call.`)
+      return say(`Trusted ${projPolicy} as it is now (sha256 ${digest.slice(0, 12)}…). Any edit to it makes it untrusted again. Takes effect on the next tool call.`)
     }
     if (sub === 'paste') {
       const file = rest.join(' ')
@@ -369,7 +371,7 @@ export const register: Register = on => {
     if (s.paused) return stack(
       <Box>
         <Text color="error" bold>⚠ 🛡 ShieldVault PAUSED: your data is not protected </Text>
-        <Button key="resume" label="Resume" onPress={async () => { if (pointer) { await $.fs.write(pointer.paused_path, `resumed ${new Date().toISOString()}`); await refresh($) } }} />
+        <Button key="resume" label="Resume" onPress={async () => { if (pointer) { await $.fs.write(pointer.paused_path, `resumed ${await $.clock.now()}`); await refresh($) } }} />
       </Box>
     )
     const report = () => { void $.ui.open({ id: PANE, title: 'ShieldVault report', focus: true, closeOnEscape: true }) }

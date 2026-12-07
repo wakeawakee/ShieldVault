@@ -1,6 +1,6 @@
 ---
 name: env-check
-description: Audit .env files: key names, whether each value looks like a live secret, whether the file is gitignored or committed, and which keys are missing from .env.example. Use when the user asks about env files, environment variables, 'are my keys safe', or runs /shieldvault:env-check.
+description: "Audit .env files: key names, whether each value looks like a live secret, whether the file is gitignored or committed, and which keys are missing from .env.example. Use when the user asks about env files, environment variables, 'are my keys safe', or runs /shieldvault:env-check."
 ---
 # .env check
 

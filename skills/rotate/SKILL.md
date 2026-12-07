@@ -1,6 +1,6 @@
 ---
 name: rotate
-description: Step-by-step playbook to rotate a leaked or exposed secret (API key, token, password, private key) at its provider and replace it everywhere, without the new value entering the chat. Use when a key was committed, pasted, or exposed, the user says 'I leaked a key', or runs /shieldvault:rotate.
+description: "Step-by-step playbook to rotate a leaked or exposed secret (API key, token, password, private key) at its provider and replace it everywhere, without the new value entering the chat. Use when a key was committed, pasted, or exposed, the user says 'I leaked a key', or runs /shieldvault:rotate."
 argument-hint: "[provider or token]"
 ---
 # Rotate a leaked secret

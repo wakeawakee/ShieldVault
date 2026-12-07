@@ -1,6 +1,6 @@
 ---
 name: add-secret
-description: Add a new secret (API key, password, token) to the project's .env without the value ever appearing in the chat or the model's context. Use when the user wants to give Claude a key, set up a new credential, or says 'here is my API key', or runs /shieldvault:add-secret.
+description: "Add a new secret (API key, password, token) to the project's .env without the value ever appearing in the chat or the model's context. Use when the user wants to give Claude a key, set up a new credential, or says 'here is my API key', or runs /shieldvault:add-secret."
 argument-hint: "<ENV_NAME>"
 ---
 # Add a secret safely

@@ -1,6 +1,6 @@
 ---
 name: tokens
-description: How to work with ShieldVault tokens such as [EMAIL_k3f9] or [API_KEY_x2b7] that replace sensitive values in tool output, and what to do when ShieldVault blocks a call. Use whenever tool output contains bracketed TYPE_xxxx tokens, a call is denied by ShieldVault, or the user needs to hand over a secret.
+description: "How to work with ShieldVault tokens such as [EMAIL_k3f9] or [API_KEY_x2b7] that replace sensitive values in tool output, and what to do when ShieldVault blocks a call. Use whenever tool output contains bracketed TYPE_xxxx tokens, a call is denied by ShieldVault, or the user needs to hand over a secret."
 ---
 
 # Working with ShieldVault

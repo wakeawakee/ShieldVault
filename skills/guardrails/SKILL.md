@@ -1,6 +1,6 @@
 ---
 name: guardrails
-description: Set up or review ShieldVault guardrails for this project: which files values may be restored into, which paths are never restored, allowed values, extra network commands, custom detectors, and Claude Code deny rules for credential files. Use when the user asks to 'add guardrails', 'lock down secrets', 'control what the agent can access', or runs /shieldvault:guardrails.
+description: "Set up or review ShieldVault guardrails for this project: which files values may be restored into, which paths are never restored, allowed values, extra network commands, custom detectors, and Claude Code deny rules for credential files. Use when the user asks to 'add guardrails', 'lock down secrets', 'control what the agent can access', or runs /shieldvault:guardrails."
 argument-hint: "[show|setup]"
 ---
 # Guardrails

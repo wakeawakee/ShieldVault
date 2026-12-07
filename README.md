@@ -59,7 +59,7 @@ Then **start a new session**. The ShieldVault band appears above the chat box. T
 - Older Claude Code (before 2.1.275): `/plugin marketplace add wakeawakee/ShieldVault`, then `/plugin install shieldvault@shieldvault`.
 - Share with your team through the repo: add `-s project` to the terminal command. It goes into `.claude/settings.json`.
 - Update: `claude plugin marketplace update shieldvault`. Remove: `claude plugin uninstall shieldvault@shieldvault`.
-- Without Node 20+, ShieldVault fails closed and says so: it never lets output through unchecked.
+- Needs Node.js 20+. Without it the hooks cannot start, and the band says in red that protection is off.
 </details>
 
 ## What you see
@@ -88,9 +88,9 @@ On Desktop and VS Code the badge animates in (the shield pops, a light sweep cro
 ## Typed in chat
 
 ```
-you      my OTP is 482913 and STRIPE_SECRET_KEY=sk_live_51Hq…  put it in .env
+you      my OTP is 482913 and STRIPE_SECRET_KEY=YOUR_STRIPE_KEY  put it in .env
 Claude   sees: my OTP is [OTP_3k9a] and STRIPE_SECRET_KEY=[API_KEY_7f3a]  put it in .env
-.env     STRIPE_SECRET_KEY=sk_live_51Hq…        ← real value, written by ShieldVault
+.env     STRIPE_SECRET_KEY=YOUR_STRIPE_KEY        ← real value, written by ShieldVault
 ```
 
 Claude can store the key, reference it and reason about it, without ever seeing it. If the interface module is off, a prompt that still holds a secret is blocked instead of sent.
@@ -146,16 +146,49 @@ A sensitive value ShieldVault detects does not enter Claude's context and is not
 
 ## Privacy and data handling
 
-- **Runs locally.** Everything happens on your machine. ShieldVault makes no network requests, has no telemetry, needs no account or API key, and calls no model, so it adds no token cost.
-- **What it stores**, in the plugin data folder: an AES-256-GCM encrypted vault per session (wiped at session end, swept after 24 h), a 0600 key file, and a state file and audit log holding counts, type names and token ids only. Never a real value.
-- **What it changes:** tool output Claude reads (values become tokens), Write/Edit inside your project (tokens become values), and prompts you type (secrets become tokens). `/security precommit` installs a git hook only when you run it.
+- **Runs locally.** Everything happens on your machine. ShieldVault makes no network requests of its own, has no telemetry, needs no account or API key, and calls no model, so it adds no token cost.
+- **Reads, to protect them:** your project's `.env` and `.env.*` files (two folders deep) and the values of secret-named environment variables (names containing KEY, SECRET, TOKEN, PASSWORD, DATABASE_URL and similar). The values go only into the encrypted vault, never to the model, a log or the network.
+- **Stores**, in the plugin data folder (`~/.claude/plugins/data/…`): an AES-256-GCM encrypted vault per session (wiped at session end, swept after 24 h), a 0600 key file, a state file and `audit.jsonl` with counts, type names, token ids and destinations only. Never a real value.
+- **Changes:** tool output Claude reads (values become tokens), Write/Edit input inside your project (tokens become values), prompts you type (secrets become tokens), and a `curl` to a key's own provider (the token becomes the key for that one call). `/security precommit` installs a git pre-commit hook only when you run it.
 - **Pause:** `/shieldvault pause` lasts for the current session only and the band stays red. To turn it off for good, disable the plugin with `/plugin`.
+
+## What runs on your machine
+
+Every program ShieldVault starts, and why. All are files in this plugin; nothing is downloaded.
+
+**Hooks** (`hooks/hooks.json`, each started as `node <plugin>/hooks/bin/<name>.js`):
+
+| Hook | File | What it does |
+|---|---|---|
+| SessionStart | `session-start.js` | Checks Node, opens the vault, captures `.env` values and secret environment variables into it, writes the session state file. |
+| UserPromptSubmit | `prompt-submit.js` | Blocks a prompt that still holds a secret (safety net when the interface module is off). |
+| PreToolUse | `pre-tool.js` | Restores tokens in Write/Edit inside the project; rewrites a qualifying `curl` to its provider with the real key; denies calls that would send a protected value anywhere else; denies a `git commit` that adds a credential. It runs `git` read-only (`git show`, `git remote`, `git diff`, `git ls-files`) to check commits and pushes. |
+| PostToolUse | `post-tool.js` | Replaces sensitive values in tool output with tokens before Claude reads it. |
+| SessionEnd | `session-end.js` | Wipes the session's vault. |
+
+The hooks answer with Claude Code's documented JSON. They never approve a tool call: they either leave it to your normal permission flow, change its input (restore or broker), or deny it.
+
+**Interface module** (`hooks/register.tsx`), which draws the band, badges, toasts and the report pane. It makes no network calls. It runs exactly these programs, from the plugin folder, with fixed arguments:
+
+| Command | When | Why |
+|---|---|---|
+| `node hooks/bin/prompt-shield.js` | Each prompt you send | Swaps secrets you typed for tokens (the prompt text goes in on standard input, the tokenized text comes back). |
+| `node hooks/bin/sanitize.js` | A tool call that failed | Tokenizes its error text, which the PostToolUse hook does not see. |
+| `node hooks/bin/scan.js summary` | Session start and Rescan | Counts secrets and credential files in the project for the band. Prints counts only. |
+
+It writes only these files: the session's pause file (`/shieldvault pause` and `resume`) and `trusted-policies.json` (`/shieldvault policy trust`, a sha256 of the policy you trusted), both in the plugin data folder. It keeps one setting in Claude Code's plugin store: whether the band's Details view is open. It edits no build, start-up, settings or instructions file. It hashes the policy with the runtime's built-in `crypto.subtle`; there is no other reflective or dynamic code in it.
+
+**MCP server** `vault` (`.mcp.json`, started as `node <plugin>/dist/mcp.js`, local stdio only): the tools `shield_status`, `shield_explain`, `shield_paste`, `shield_scan`, `shield_redact` and `shield_guard`, used by the skills. It reads project files you name, writes a redacted copy or a pre-commit hook only when a skill asks, and makes no network calls.
+
+**Skills** (`skills/*/SKILL.md`) are instructions for Claude. When the MCP server is unavailable they fall back to `node <plugin>/hooks/bin/scan.js <check>`.
+
+Requires Node.js 20 or newer. If Node is missing the hooks cannot start, and the band says in red that protection is off.
 
 ## FAQ
 
 **Does Claude get worse at my task?** No. It works with tokens the way it works with any value: it can write them into config, compare them and pass them between files. Only sending them off your machine is blocked.
 
-**What if Node is missing or a hook crashes?** ShieldVault fails closed and the band turns red. It never lets output through unchecked.
+**What if a hook crashes?** It fails closed: output is withheld and risky calls are denied, never passed through unchecked. If Node itself is missing the hooks cannot start, and the band turns red to tell you protection is off.
 
 **What does it capture at start?** Values from `.env` and `.env.*` files in the project (two folders deep; `.env.example` and friends are skipped) and secret-named environment variables such as `STRIPE_SECRET_KEY` or `DATABASE_URL`. Claude is told the variable names, never the values. Programs you run still read the real values from the files.
 

@@ -1,6 +1,6 @@
 ---
 name: exposure
-description: Show what sensitive data the agent has actually seen or touched in this session: values shielded by type, values restored into files, calls blocked. Use when the user asks 'does Claude know my keys', 'what did the agent see', 'what reached the model', or runs /shieldvault:exposure.
+description: "Show what sensitive data the agent has actually seen or touched in this session: values shielded by type, values restored into files, calls blocked. Use when the user asks 'does Claude know my keys', 'what did the agent see', 'what reached the model', or runs /shieldvault:exposure."
 ---
 # What reached the agent
 

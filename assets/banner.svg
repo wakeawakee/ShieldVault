@@ -50,6 +50,6 @@
   <text class="c" x="322" y="198">TOKENIZE · RESTORE · BLOCK — local, deterministic, 0 extra tokens</text>
   <rect x="320" y="214" width="330" height="34" rx="17" fill="#d97757" fill-opacity=".1" stroke="#d97757" stroke-opacity=".45"/>
   <g clip-path="url(#cl)"><rect class="scan" x="320" y="214" width="120" height="34" fill="url(#sw)"/></g>
-  <text class="chip val" x="336" y="236" fill="#c62828">STRIPE_KEY=sk_l••••••••••••••••</text>
+  <text class="chip val" x="336" y="236" fill="#c62828">STRIPE_KEY=YOUR_API_KEY</text>
   <text class="chip tok" x="336" y="236" fill="#b8532f">STRIPE_KEY=[API_KEY_7f3a]  🔒 safe</text>
 </svg>

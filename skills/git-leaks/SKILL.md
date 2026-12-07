@@ -1,6 +1,6 @@
 ---
 name: git-leaks
-description: Scan git history on every branch for secrets that were ever committed, including ones deleted from the tree, and say which must be rotated. Use when the user asks 'did I ever commit a key', 'scan history for secrets', before making a repo public, or runs /shieldvault:git-leaks.
+description: "Scan git history on every branch for secrets that were ever committed, including ones deleted from the tree, and say which must be rotated. Use when the user asks 'did I ever commit a key', 'scan history for secrets', before making a repo public, or runs /shieldvault:git-leaks."
 argument-hint: "[max-commits]"
 ---
 # Git leak scan
