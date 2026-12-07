@@ -38,19 +38,19 @@ The agent doesn't get worse at its job. It just can't leak what it never had.
 
 You need **Node.js 20+** (`node -v`). Pick one way:
 
-**1. In Claude Code** (terminal, Desktop app or VS Code), type:
+**1. In Claude Code in the terminal**, type:
 
 ```
 /plugin install shieldvault --marketplace wakeawakee/ShieldVault
 ```
 
-**2. In a terminal:**
+**2. From any terminal** (works for the Desktop app and VS Code too):
 
 ```bash
 claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault
 ```
 
-**3. Ask Claude:** *"Install the ShieldVault plugin from wakeawakee/ShieldVault."* Claude runs the command above and asks you to approve it.
+**3. Ask Claude** (best in the Desktop app and VS Code, where `/plugin install` doesn't take arguments): *"Install the ShieldVault plugin from wakeawakee/ShieldVault."* Claude runs the command above and asks you to approve it.
 
 Then **start a new session**. The ShieldVault band appears above the chat box. That's it: protection is on in every project.
 
