@@ -19,7 +19,12 @@ Every skill reports **names, counts and file locations, never secret values**. C
 | `redact` | A redacted copy of a log or dataset, safe to share. |
 | `add-secret` | Give Claude a new key without it ever appearing in the chat. |
 
-Use them by name (`/shieldvault-skills:audit`) or just ask: "is my repo safe to make public?"
+Use them by name (`/shieldvault-skills:audit`) or just ask in plain words, for example:
+
+- "Is my repo safe to make public?"
+- "Did I ever commit an API key?"
+- "What can Claude read in this project?"
+- "Make a copy of this log I can share in a bug report."
 
 ## What this plugin contains and does
 
@@ -35,9 +40,13 @@ This plugin collects nothing. It has no servers, no network access and no teleme
 - Nothing is stored by the plugin. Files it writes (a redacted copy, deny rules, `.gitignore` entries, a pre-commit hook) are written only to your project, and only after you approve them.
 - What Claude itself does with your conversation is covered by your Claude plan's own privacy terms.
 
-## Want live protection too?
+## Limits
 
-These skills find and fix exposure. The full ShieldVault plugin goes further while Claude works: it swaps secrets for tokens before Claude reads them, writes the real values back only into your project files, and blocks any attempt to send them elsewhere. It is on GitHub: https://github.com/wakeawakee/ShieldVault
+The skills use pattern searches, so they can miss secrets in unusual formats and can flag test values as real. Treat the report as a checklist to review, not a guarantee. They work on the project folder you open in Claude Code and its git history; they do not check remote services, CI settings or cloud accounts.
+
+## Support
+
+Report a problem or ask a question: https://github.com/wakeawakee/ShieldVault/issues
 
 ## License
 

@@ -12,7 +12,7 @@ description: "Set up or review guardrails for an AI coding agent in this project
    - an `.env.example` with placeholder values such as `YOUR_API_KEY`;
    - a pre-commit secret check (the `precommit` skill).
 3. Explain the habit that matters most: secrets live in env files the agent does not read, and code reads them from the environment.
-4. Mention that live protection (tokens in place of values, blocked uploads) needs a runtime layer such as the full ShieldVault plugin described in this plugin's README.
+4. Explain that these guardrails reduce exposure but do not stop a value that is already in a file the agent reads; the reliable fix is to keep secrets out of files the agent is allowed to open.
 
 ## Rules for every step
 
