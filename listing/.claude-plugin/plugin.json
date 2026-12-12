@@ -1,8 +1,8 @@
 {
   "name": "shieldvault-skills",
   "displayName": "ShieldVault Security Skills",
-  "version": "1.2.0",
-  "description": "Ten security skills for AI coding agents: audit what the agent can read, check environment files, scan git history for leaked keys, review Claude Code permissions and MCP servers, set guardrails, rotate leaked keys and share redacted files. Reports names, counts and locations, never secret values.",
+  "version": "1.2.1",
+  "description": "Ten security skills for AI coding agents: audit what the agent can read, check environment files, scan git history for leaked keys, review what Claude may do without asking, set guardrails, rotate leaked keys and share redacted files. Reports names, counts and locations, never secret values.",
   "author": {
     "name": "wakeawakee"
   },

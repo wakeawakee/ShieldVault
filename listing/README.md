@@ -12,7 +12,7 @@ Every skill reports **names, counts and file locations, never secret values**. C
 | `exposure` | Which sensitive files can the agent open, and which are protected? |
 | `env-check` | Key names in every environment file, live-looking secrets, ignored by git or committed, missing from the example file. |
 | `git-leaks` | Secrets ever committed on any branch, even deleted ones, and which to rotate. |
-| `permissions` | Allow rules, modes that skip approval, extra folders, automations, plugins, MCP servers, secrets written in configuration. |
+| `permissions` | What Claude may do without asking, which folders and connected tools it can reach, and what is risky. |
 | `guardrails` | Deny rules for sensitive files, git ignore rules, an example environment file, a check before each commit. |
 | `precommit` | Check staged changes now, or set up a check that blocks commits adding a secret. |
 | `rotate` | Step-by-step rotation for a leaked key, without the new key entering the chat. |
