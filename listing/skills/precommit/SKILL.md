@@ -1,20 +1,18 @@
 ---
 name: precommit
-description: "Set up a git pre-commit check that blocks any commit, the user's or the agent's, that adds a secret, or check the staged changes now. Use when the user wants to stop committing secrets or add a pre-commit secret scan."
+description: "Check staged changes for secrets now, or set up a check that stops a commit when it adds a secret. Use when the user wants to stop committing secrets or scan changes before a commit."
 ---
 
-# Pre-commit secret check
+# Secret check before a commit
 
-1. **Check now:** list staged files that hold key-shaped strings, without printing them:
-   ```bash
-   git diff --cached --name-only -G '(sk_live_|ghp_|github_pat_|AKIA|xoxb-|BEGIN [A-Z ]*PRIVATE KEY)'
-   ```
-2. **Set up a permanent check:** recommend an established scanner the team can trust, such as gitleaks or the pre-commit framework's secret hooks, and point to its official installation guide rather than running installers. If the project already uses one of them, show how to add a secret-scanning hook to its existing configuration.
-3. If the user prefers no new tool, offer to write a small `.git/hooks/pre-commit` that runs the check from step 1 and stops the commit when it lists any file. Show the file before writing it, and write it only after the user agrees.
+1. **Check now.** Search the staged changes for key-shaped strings: the well-known key prefixes of Stripe, GitHub, AWS and Slack, and the header line of a private key. List only the names of the files that match.
+2. If any file matches, name the kind of secret, advise unstaging that file, and suggest moving the value to an environment file that git ignores.
+3. **Set up a permanent check.** If the project already uses a secret scanner, show how to turn it on for every commit. If not, recommend that the team pick an established scanner and follow its official guide. Do not install anything.
+4. If the user prefers no new tool, offer to write a small local check that repeats step 1 and stops the commit when any file matches. Show it in full first, and write it only after the user agrees.
 
 ## Rules for every step
 
-- Never print, quote or summarise a secret value: no keys, passwords, tokens, connection strings, card or ID numbers, not even partly. Report only the variable or key name, the file and line, the kind of secret and its length.
-- Prefer commands that print names, counts or file paths only (for example `grep -l`, `grep -c`, or a pattern that matches up to the `=` sign). Do not open a credential file with Read.
-- If a value does reach the conversation by accident, say so plainly and recommend rotating it (the `rotate` skill).
-- Change nothing without asking, except where a step below says so.
+- Never print, quote or summarise a secret value: no keys, passwords, tokens, connection strings, card or ID numbers, not even partly. Report only the key name, the file and line, the kind of secret and its length.
+- Search in ways that return file names, key names or counts, never the matching text. Do not open a file that holds secrets.
+- If a value does reach the conversation by accident, say so plainly and recommend rotating it (the rotate skill).
+- Change nothing without asking first.
