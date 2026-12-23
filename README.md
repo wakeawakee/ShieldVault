@@ -95,7 +95,7 @@ Claude   sees: my OTP is [OTP_3k9a] and STRIPE_SECRET_KEY=[API_KEY_7f3a]  put it
 
 Claude can store the key, reference it and reason about it, without ever seeing it. If the interface module is off, a prompt that still holds a secret is blocked instead of sent.
 
-## 10 security skills
+## 12 security skills
 
 Type `/security <name>`, or `/shieldvault:<name>`, or just ask ("what can the agent see in this repo?"). No skill ever prints a real value: findings show `file:line`, type and a `#fingerprint`.
 
@@ -111,8 +111,16 @@ Type `/security <name>`, or `/shieldvault:<name>`, or just ask ("what can the ag
 | `/security rotate` | Step-by-step rotation for a leaked key (Stripe, GitHub, AWS, OpenAI…), without the new key entering the chat. |
 | `/security redact <file>` | A redacted copy of a log or dataset, safe to paste into an issue, Slack or another AI. |
 | `/security add-secret <NAME>` | Give Claude a new API key without typing it in the chat. |
+| `/security launch-check` | Is my web app safe to put online? Access rules, sign-in, input, payments, AI features. |
+| `/security shieldnet` | Add ShieldNet, a safety net with a private traffic panel, to your app. |
 
-Plus `/shieldvault status | stats | report | pause | resume | policy [trust] | paste <file>`. `/shieldvault stats` shows lifetime totals with a line you can share.
+Plus `/shieldvault status | stats | report | pause | resume | policy [trust] | allow <word> | paste <file>`. `/shieldvault stats` shows lifetime totals with a line you can share.
+
+## ShieldNet: a safety net for the app you ship
+
+ShieldVault protects you while you build. **ShieldNet** watches the app once it is live: one file, no dependencies, added only when you ask. Open `/shieldnet` on your own site, enter your password, and see live traffic, errors, attack attempts and missing security headers.
+
+It only watches by default, so your app behaves as before, and it steps aside if it ever fails. Works with Express, plain Node, Hono, Bun and Deno. [Guide and limits](docs/shieldnet.md)
 
 ## Using keys without seeing them
 
@@ -176,7 +184,7 @@ The hooks answer with Claude Code's documented JSON. They never approve a tool c
 | `node hooks/bin/sanitize.js` | A tool call that failed | Tokenizes its error text, which the PostToolUse hook does not see. |
 | `node hooks/bin/scan.js summary` | Session start and Rescan | Counts secrets and credential files in the project for the band. Prints counts only. |
 
-It writes only these files: the session's pause file (`/shieldvault pause` and `resume`) and `trusted-policies.json` (`/shieldvault policy trust`, a sha256 of the policy you trusted), both in the plugin data folder. It keeps one setting in Claude Code's plugin store: whether the band's Details view is open. It edits no build, start-up, settings or instructions file. It hashes the policy with the runtime's built-in `crypto.subtle`; there is no other reflective or dynamic code in it.
+It writes only these files: the session's pause file (`/shieldvault pause` and `resume`), the list of words you said are not secret (`/shieldvault allow`) and `trusted-policies.json` (`/shieldvault policy trust`, a sha256 of the policy you trusted), all in the plugin data folder. It keeps one setting in Claude Code's plugin store: whether the band's Details view is open. It edits no build, start-up, settings or instructions file. It hashes the policy with the runtime's built-in `crypto.subtle`; there is no other reflective or dynamic code in it.
 
 **MCP server** `vault` (`.mcp.json`, started as `node <plugin>/dist/mcp.js`, local stdio only): the tools `shield_status`, `shield_explain`, `shield_paste`, `shield_scan`, `shield_redact` and `shield_guard`, used by the skills. It reads project files you name, writes a redacted copy or a pre-commit hook only when a skill asks, and makes no network calls.
 
@@ -193,6 +201,12 @@ Requires Node.js 20 or newer. If Node is missing the hooks cannot start, and the
 **What does it capture at start?** Values from `.env` and `.env.*` files in the project (two folders deep; `.env.example` and friends are skipped) and secret-named environment variables such as `STRIPE_SECRET_KEY` or `DATABASE_URL`. Claude is told the variable names, never the values. Programs you run still read the real values from the files.
 
 **Does it slow things down?** Each tool call takes under 0.1 s longer, most of it Node start-up. There is no extra model usage.
+
+## More
+
+[Website](https://wakeawakee.github.io/ShieldVault/) · [ShieldNet guide](docs/shieldnet.md) · [Troubleshooting](docs/troubleshooting.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+
+No tool can make software unhackable. ShieldVault and ShieldNet lower the risk; they don't replace updates, reviews and good passwords.
 
 ## Support
 

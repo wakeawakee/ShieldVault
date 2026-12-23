@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShieldVault: your AI writes the code. It never sees your keys.</title>
+<meta name="description" content="ShieldVault is a free Claude Code plugin that swaps your secrets for stand-ins before the AI reads them, and puts the real values back only where they belong.">
+<meta property="og:title" content="ShieldVault: your AI writes the code. It never sees your keys.">
+<meta property="og:description" content="A free, local safety layer for Claude Code. See it work in ten seconds.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3Crect x='21.5' y='27' width='13' height='10' rx='2' fill='%23fff'/%3E%3Cpath d='M24 27v-3a4 4 0 0 1 8 0v3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#faf9f5;--card:#fff;--ink:#1f1e1d;--dim:#5e5d59;--line:#e6e4dc;--brand:#b04a26;--btn:#b04a26;--soft:#f6e6de;--code:#f0eee6}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1e1d;--card:#282725;--ink:#f3f1ea;--dim:#b5b2a8;--line:#3d3b37;--brand:#ec9a78;--btn:#b04a26;--soft:#43291f;--code:#191817}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}a{color:var(--brand)}
+nav{display:flex;align-items:center;gap:20px;padding:18px 0;flex-wrap:wrap}nav b{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:18px}nav a{color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.025em;margin:44px 0 18px;max-width:14em;text-wrap:balance}
+h2{font-size:clamp(25px,3.6vw,34px);line-height:1.2;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}h3{margin:0 0 6px;font-size:18px}
+.lead{font-size:20px;color:var(--dim);max-width:38em;margin:0 0 26px}section{padding:52px 0;border-top:1px solid var(--line)}p{max-width:44em}.dim{color:var(--dim)}
+.btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;border:0;font-size:16px;cursor:pointer}.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 52px}.demo>div{min-width:0}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;height:100%;display:flex;flex-direction:column}.pane label,.pane strong{font-size:14px;margin-bottom:8px;display:block;font-weight:600}
+textarea,.out{font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;width:100%;min-height:168px;margin:0;flex:1;background:var(--code);color:var(--ink);border:0;border-radius:8px;padding:12px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--soft);color:var(--brand);font-weight:600;border-radius:4px;padding:1px 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card p{margin:0;font-size:16px;color:var(--dim)}
+.flow{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:12px;align-items:center;margin-top:26px}.flow .mid{border:2px solid var(--brand)}.arrow{font-size:24px;color:var(--brand);text-align:center}
+pre{background:var(--code);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:12px 0}
+.cmd{display:flex;gap:10px;align-items:stretch}.cmd pre{flex:1;margin:0;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid var(--line);padding:26px 0 48px;color:var(--dim);font-size:15px}
+@media(max-width:760px){.demo,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.cmd{flex-direction:column}section{padding:40px 0}h1{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><div class="wrap">
+<nav aria-label="Main"><b><svg width="26" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</b>
+<a href="#how">How it works</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Docs</a><a href="https://github.com/wakeawakee/ShieldVault">GitHub</a></nav>
+<main>
+<h1>Your AI writes the code. It never sees your keys.</h1>
+<p class="lead">ShieldVault is a free plugin for Claude Code. It swaps passwords, API keys and customer details for stand-ins before the AI reads them, and puts the real values back only where they belong.</p>
+<p><a class="btn" href="#install">Install ShieldVault</a> <a class="btn alt" href="#how">See how it works</a></p>
+
+<div class="demo">
+<div><div class="pane"><label for="in">Your file. Try changing it.</label><textarea id="in" spellcheck="false" autocomplete="off">STORE_NAME=Blue Lantern Books
+DB_PASSWORD=maple-River-42
+PAYMENT_KEY=demo-key-8815-orchid
+SUPPORT_EMAIL=sam@bluelantern.test
+PORT=3000</textarea></div></div>
+<div><div class="pane"><strong>What Claude sees</strong><div class="out" id="out" aria-live="polite">Turn on JavaScript to try the demo.</div></div></div>
+</div>
+<p class="dim">This is a small illustration that runs in your browser. Nothing you type leaves this page, but please don't paste a real key into any website.</p>
+
+<section id="how"><h2>A vault between your secrets and the AI</h2>
+<p>A coding agent reads your files, runs your server and calls the internet. One hidden instruction in a web page or a README can trick it into sending your keys away. With ShieldVault, the keys it recognises are never there to send.</p>
+<div class="flow">
+<div class="card"><h3>Your computer</h3><p>Real keys, passwords and customer data stay in your files.</p></div><div class="arrow" aria-hidden="true">→</div>
+<div class="card mid"><h3>ShieldVault</h3><p>Holds the real values in an encrypted vault and hands out stand-ins like <mark>[API_KEY_7f3a]</mark></p></div><div class="arrow" aria-hidden="true">→</div>
+<div class="card"><h3>Claude</h3><p>Reads, writes and debugs as usual, using the stand-ins.</p></div></div>
+<div class="grid">
+<div class="card"><h3>Hides</h3><p>Secrets in files, command output, errors and your own messages become stand-ins.</p></div>
+<div class="card"><h3>Restores</h3><p>When Claude writes a stand-in into an approved project file, the real value lands on disk.</p></div>
+<div class="card"><h3>Lends</h3><p>A Stripe key can be used with Stripe, and only Stripe, without Claude seeing it.</p></div>
+<div class="card"><h3>Stops</h3><p>A protected value headed anywhere else is refused, and you see why.</p></div></div>
+</section>
+
+<section id="shieldnet"><h2>ShieldNet: a safety net for the app you ship</h2>
+<div class="cols"><div><p>ShieldVault protects you while you build. ShieldNet watches the app after it goes live. It is one file with no other packages, and Claude adds it only when you say yes.</p>
+<p>Open <b>/shieldnet</b> on your own site, enter your password, and see who is visiting, what is failing and who is poking around.</p></div>
+<ul><li>Live traffic, errors and busiest pages</li><li>Flags common attacks and scanners</li><li>Only watches by default, so your app behaves as before</li><li>Can refuse suspicious requests when you turn that on</li><li>Leaves form contents, cookies and full visitor addresses out of its log</li></ul></div>
+<p><a href="https://github.com/wakeawakee/ShieldVault/blob/main/docs/shieldnet.md">Read the ShieldNet guide</a></p></section>
+
+<section id="install"><h2>Install in one line</h2><p>You need Claude Code and Node.js 20 or newer. Run this in a terminal, then start a new Claude session.</p>
+<div class="cmd"><pre id="cmd">claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault</pre><button class="btn" id="copy">Copy</button></div>
+<p>The ShieldVault shield appears above your chat box. That means protection is on.</p></section>
+
+<section id="honest"><h2>What it can and can't do</h2><div class="cols">
+<div><h3>What we measured</h3><ul><li>Found 98.4% of 2,000 planted secrets and personal details, with no false alarms on 400 look-alikes. We generated this test data ourselves.</li><li>Adds about a tenth of a second to each step.</li><li>Runs on your computer. No account, no tracking.</li></ul></div>
+<div><h3>What it does not promise</h3><ul><li>No tool makes software unhackable, and this one doesn't either.</li><li>A secret in a shape it doesn't recognise can get through.</li><li>It does not replace updates, code review or good passwords.</li></ul></div></div></section>
+
+<section id="docs"><h2>Docs</h2><div class="grid">
+<div class="card"><h3><a href="https://github.com/wakeawakee/ShieldVault#readme">Full guide</a></h3><p>Every feature, every command and exactly what runs on your machine.</p></div>
+<div class="card"><h3><a href="https://github.com/wakeawakee/ShieldVault/blob/main/docs/shieldnet.md">ShieldNet</a></h3><p>Add the safety net and open its panel.</p></div>
+<div class="card"><h3><a href="https://github.com/wakeawakee/ShieldVault/blob/main/docs/troubleshooting.md">Troubleshooting</a></h3><p>No shield, a wrong block, or a word hidden by mistake.</p></div>
+<div class="card"><h3><a href="https://github.com/wakeawakee/ShieldVault/blob/main/SECURITY.md">Report a problem</a></h3><p>Found a hole? Tell us safely.</p></div></div>
+<div style="margin-top:28px">
+<details><summary>Does Claude get worse at its job?</summary><p>It works with a stand-in the way it works with any value. It can place it in a file or compare it. It just can't read or send the real one.</p></details>
+<details><summary>What if ShieldVault itself breaks?</summary><p>If a check fails, the content is held back and risky actions are refused. If it can't run at all, the bar above your chat turns red.</p></details>
+<details><summary>Is it made by Anthropic?</summary><p>No. ShieldVault is an independent, open plugin for Claude Code under the MIT license.</p></details></div></section>
+</main>
+<footer>ShieldVault is an independent project, not affiliated with Anthropic. <a href="https://github.com/wakeawakee/ShieldVault/issues">Ask a question</a></footer>
+</div>
+<script>
+const input=document.getElementById('in'),out=document.getElementById('out')
+const id=(s,n)=>{let h=n;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).padStart(4,'0').slice(-4)}
+function draw(){out.replaceChildren()
+for(const line of input.value.split('\n')){const m=/^(\s*[A-Z_]*(PASSWORD|KEY|SECRET|TOKEN)[A-Z_]*\s*=\s*)(\S.*)$/i.exec(line),e=/^(.*?)([\w.+-]+@[\w-]+\.[\w.]+)(.*)$/.exec(line)
+const put=(before,type,value,after)=>{const k=document.createElement('mark');k.textContent='['+type+'_'+id(value,7)+']';out.append(before,k,after,'\n')}
+if(m)put(m[1],/KEY/i.test(m[2])?'API_KEY':'SECRET',m[3],'');else if(e)put(e[1],'EMAIL',e[2],e[3]);else out.append(line+'\n')}}
+input.addEventListener('input',draw);draw()
+document.getElementById('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>{b.textContent='Copy'},2000)}
+</script>
+</body></html>

@@ -19,9 +19,12 @@ const SKILLS: [string, string][] = [
   ['permissions', 'what Claude may do without asking, MCP servers'], ['guardrails', 'set up or review protection rules'],
   ['precommit', 'block commits that add secrets'], ['rotate', 'playbook for a leaked key'],
   ['redact', 'safe copy of a file for sharing'], ['add-secret', 'give Claude a key without it entering the chat'],
+  ['launch-check', 'review a web app before it goes live'], ['shieldnet', 'add a traffic panel and safety net to your app'],
 ]
 const FX_MS = { shield: FX_FRAMES.shield * 60, block: FX_FRAMES.block * 60, restore: FX_FRAMES.restore * 60 }
 const PANE = 'shieldvault-report'
+// A page we control. If a custom domain is added to the site, this address forwards to it.
+const SITE = 'https://wakeawakee.github.io/ShieldVault/'
 // Origins that are the person themself. Anything else (another agent, a channel, a
 // scheduled prompt, a plugin) may not pause protection or trust a policy.
 const PERSON = new Set(['composer', 'bridge', 'sdk'])
@@ -204,7 +207,7 @@ async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
-const HELP = 'Usage: /shieldvault [status | stats | report | pause | resume | policy | policy trust | paste <file>]'
+const HELP = 'Usage: /shieldvault [status | stats | report | pause | resume | policy | policy trust | allow <word> | paste <file>]'
 
 /** Lifetime totals from the values-free audit log the hooks append to. */
 async function statsText($: EngineInterface): Promise<string> {
@@ -346,6 +349,18 @@ export const register: Register = on => {
       await $.fs.write(file, JSON.stringify(list, null, 1))
       return say(`Trusted ${projPolicy} as it is now (sha256 ${digest.slice(0, 12)}…). Any edit to it makes it untrusted again. Takes effect on the next tool call.`)
     }
+    if (sub === 'allow') {
+      const value = rest.join(' ')
+      if (!isPerson) return say(`Only you can mark a value as not secret (this request came from ${origin}).`)
+      if (!pointer) return say(statusText(null))
+      if (value.length < 4 || /^\[[A-Z_]+_[0-9a-z]{4}\]$/.test(value)) return say('Usage: /shieldvault allow <word>. Type the word itself, as it stands in your file, not its token. Never use this for a real secret.')
+      const file = `${pointer.data_dir}/allowed-values.json`
+      let list: string[] = []
+      try { list = JSON.parse(await $.fs.read(file)) } catch { /* first one */ }
+      if (!list.includes(value)) list.push(value)
+      await $.fs.write(file, JSON.stringify(list, null, 1))
+      return say(`"${value}" is no longer hidden from Claude, in every project. To undo, remove it from ${file}.`)
+    }
     if (sub === 'paste') {
       const file = rest.join(' ')
       if (!file) return say('Usage: /shieldvault paste <file inside the project>. Save the secret to that file first.')
@@ -363,7 +378,7 @@ export const register: Register = on => {
     // next(e) rejects only when nothing answers beneath (the test harness).
     const below = await next(e).catch(() => undefined)
     const s = await read($, snap)
-    const { Box, Text, Button } = $.ui.resolve(e)
+    const { Box, Text, Button, Link } = $.ui.resolve(e)
     const stack = (mine: any) => (below ? <Box flexDirection="column">{mine}{below}</Box> : mine)
     const waiting = !s && (await $.clock.now()) - startedAt < 8000
     if (waiting) return stack(<Box><Text dimColor>🛡 ShieldVault starting…</Text></Box>)
@@ -448,6 +463,7 @@ export const register: Register = on => {
           <Button key="stats" plain label="Stats" onPress={stats} />
           <Button key="report" plain label="Report" onPress={report} />
           <Button key="details" plain label="Details" onPress={toggle} />
+          {!terminal && <Link href={SITE} label="How it works ↗" />}
         </Box>
       ))
     }
@@ -478,7 +494,9 @@ export const register: Register = on => {
           <Button key="git" plain label="Git leaks" onPress={skill('git-leaks')} />
           <Button key="perms" plain label="Permissions" onPress={skill('permissions')} />
           <Button key="guard" plain label="Guardrails" onPress={skill('guardrails')} />
+          <Button key="launch" plain label="Launch check" onPress={skill('launch-check')} />
           <Box flexGrow={1} />
+          <Link href={SITE} label="How it works ↗" />
           <Button key="rescan" plain label="Rescan" onPress={() => { void scanProject($) }} />
           <Button key="stats" plain label="Stats" onPress={stats} />
           <Button key="report" plain label="Report" onPress={report} />
