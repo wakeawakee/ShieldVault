@@ -1,6 +1,6 @@
 # ShieldVault Security Skills
 
-Ten security skills for AI coding agents. Ask Claude what it can see in your project, whether your environment files are safe, whether a key was ever committed, and what Claude Code is allowed to do without asking, and get a ranked report with concrete fixes.
+Twelve security skills for AI coding agents. Ask Claude what it can see in your project, whether your environment files are safe, whether a key was ever committed, and what Claude Code is allowed to do without asking, and get a ranked report with concrete fixes.
 
 Every skill reports **names, counts and file locations, never secret values**. Claude is told to search in ways that return key names or file names only, and never to open a file that holds secrets.
 
@@ -18,6 +18,8 @@ Every skill reports **names, counts and file locations, never secret values**. C
 | `rotate` | Step-by-step rotation for a leaked key, without the new key entering the chat. |
 | `redact` | A redacted copy of a log or dataset, safe to share. |
 | `add-secret` | Give Claude a new key without it ever appearing in the chat. |
+| `launch-check` | Does my web app have common security mistakes before it goes live? |
+| `ai-safety` | Can the AI feature in my app be tricked, or leak data? |
 
 Use them by name (`/shieldvault-skills:audit`) or just ask in plain words, for example:
 
