@@ -13,8 +13,8 @@ Every skill reports **names, counts and file locations, never secret values**. C
 | `env-check` | Key names in every environment file, live-looking secrets, ignored by git or committed, missing from the example file. |
 | `git-leaks` | Secrets ever committed on any branch, even deleted ones, and which to rotate. |
 | `permissions` | What Claude may do without asking, which folders and connected tools it can reach, and what is risky. |
-| `guardrails` | Deny rules for sensitive files, git ignore rules, an example environment file, a check before each commit. |
-| `precommit` | Check staged changes now, or set up a check that blocks commits adding a secret. |
+| `guardrails` | What is missing to keep secrets away from the agent, and what you can change yourself. |
+| `precommit` | Do my staged changes contain a secret? |
 | `rotate` | Step-by-step rotation for a leaked key, without the new key entering the chat. |
 | `redact` | A redacted copy of a log or dataset, safe to share. |
 | `add-secret` | Give Claude a new key without it ever appearing in the chat. |
@@ -30,14 +30,14 @@ Use them by name (`/shieldvault-skills:audit`) or just ask in plain words, for e
 
 - Only Markdown instructions for Claude. No programs, servers or network access.
 - The skills use Claude Code's normal tools to search files and git history, so your usual permission prompts apply.
-- Nothing is written to your project unless you approve it (deny rules, git ignore rules, an example environment file, a check before each commit).
+- The skills only look and advise; you make every change yourself. The one exception is `redact`, which writes the redacted copy you ask for.
 
 ## Privacy
 
 This plugin collects nothing. It has no servers, no network access and no telemetry, and its author receives no data.
 
 - The skills read files in your project on your own computer through Claude Code's normal tools, to report key names, counts and file locations. They are told never to print secret values or personal data.
-- Nothing is stored by the plugin. Files it writes (a redacted copy, deny rules, git ignore rules, a check before each commit) are written only to your project, and only after you approve them.
+- Nothing is stored by the plugin. The only file it writes is the redacted copy you ask for, on your own computer.
 - What Claude itself does with your conversation is covered by your Claude plan's own privacy terms.
 
 ## Limits

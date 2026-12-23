@@ -16,4 +16,4 @@ description: "Make a redacted copy of a file, log or dataset with secrets and pe
 - Never print, quote or summarise a secret value: no keys, passwords, tokens, connection strings, card or ID numbers, not even partly. Report only the key name, the file and line, the kind of secret and its length.
 - Search in ways that return file names, key names or counts, never the matching text. Do not open a file that holds secrets.
 - If a value does reach the conversation by accident, say so plainly and recommend rotating it (the rotate skill).
-- Change nothing without asking first.
+- The only file to create is the redacted copy the user asked for. Change nothing else.

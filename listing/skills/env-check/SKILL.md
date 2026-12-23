@@ -17,4 +17,4 @@ description: "Check a project's environment files: key names, which look like li
 - Never print, quote or summarise a secret value: no keys, passwords, tokens, connection strings, card or ID numbers, not even partly. Report only the key name, the file and line, the kind of secret and its length.
 - Search in ways that return file names, key names or counts, never the matching text. Do not open a file that holds secrets.
 - If a value does reach the conversation by accident, say so plainly and recommend rotating it (the rotate skill).
-- Change nothing without asking first.
+- Only look and advise. Do not change files, configuration or git history; the user makes every change.
