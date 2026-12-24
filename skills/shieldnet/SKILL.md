@@ -25,7 +25,7 @@ Add it only when the user has asked for it or agreed to it. "Use ShieldNet" or "
    **Where it can't work:** serverless hosting (Vercel, Netlify and Cloudflare functions) and static hosting (GitHub Pages), where there is no lasting process to count in. If the project already lives there, say so and offer the choice: move to a host that runs a server, or go without. Do not move it unasked, and do not improvise a port.
 2. **Options.** In code, or as environment variables for the auto and proxy ways:
    - `guard: true` / `SHIELDNET_GUARD=1`: use this. It refuses only what no real visitor sends (probes for secret files, attack tools, floods) and flags the rest.
-   - `file` / `SHIELDNET_FILE`: use this so a restart does not clear the history, and so a crash is still in the log afterwards. Choose a path outside every public folder and outside folders a dev server watches, and add it to `.gitignore`. On hosts that wipe the disk on each deploy, it needs a lasting volume. Under PM2 or cluster each process keeps its own file and its own panel numbers.
+   - `file` / `SHIELDNET_FILE`: use this so a restart does not clear the history, and so a crash, or a kill for full memory, is still in the log and alerted after the restart. Choose a path outside every public folder and outside folders a dev server watches, and add it to `.gitignore`. On hosts that wipe the disk on each deploy, it needs a lasting volume. Under PM2 or Node's cluster each process keeps its own file (`<file>.<number>`, so ignore `<file>*` in git) and its own panel numbers.
    - `trustProxy: true` / `SHIELDNET_TRUST_PROXY=1`: only when exactly one proxy or load balancer is in front of the app; ask if the code does not show it. Render, Railway, Fly.io and Heroku put one there. Without it, visitors behind a proxy cannot be counted.
    - `SHIELDNET_NAME`: the app's name in alerts.
    - Leave `block` off.
@@ -34,7 +34,7 @@ Add it only when the user has asked for it or agreed to it. "Use ShieldNet" or "
 5. **Tell the user:**
    - **You:** set `SHIELDNET_PASSWORD` (12 or more characters) in the server's environment. Never ask for it in chat, choose it, or write it into code. Until it is set, the panel does not exist.
    - Then open `/shieldnet` on the site, type any user name and that password. Away from localhost it needs HTTPS.
-   - **You, for alerts:** create an incoming webhook in Slack or Discord and set it as `SHIELDNET_ALERT_URL` in the same place. It is a secret too. Alerts cover server errors, slow answers, crashes, restarts, attacks, and a full processor, memory or disk. They hold no visitor data.
+   - **You, for alerts:** create an incoming webhook in Slack or Discord and set it as `SHIELDNET_ALERT_URL` in the same place. It is a secret too. Alerts cover server errors, slow answers, crashes, restarts, attacks, a full processor, memory or disk, and an app killed for its memory (needs `file`). Any other sudden stop is only listed in the panel, because a normal deploy looks the same. They hold no visitor data.
    - **You, for downtime:** nothing inside a server can report that the whole server is off. Add `https://<site>/shieldnet/health` to a free uptime checker.
    - With several servers, each has its own panel. To see them together, let Prometheus, Grafana or Datadog read `/shieldnet/metrics` on each one, with the panel password.
    - It checks request addresses, not form or JSON contents. It is a safety net. Never call the app unhackable or fully secure.

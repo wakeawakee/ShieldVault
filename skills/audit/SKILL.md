@@ -11,7 +11,8 @@ Answer one question for the user: **what sensitive data and powers does the agen
 2. Call `shield_scan` with `check: "env"`.
 3. Call `shield_scan` with `check: "settings"`.
 4. Unless the user said `quick`, call `shield_scan` with `check: "git"`.
-5. Call `shield_status` to show what ShieldVault already kept out of the agent's context this session.
+5. Unless the user said `quick`, call `shield_scan` with `check: "packages"` (installed packages that behave like key stealers) and `check: "code"` (common security mistakes in the app itself). Look at each named line before you report it.
+6. Call `shield_status` to show what ShieldVault already kept out of the agent's context this session.
 
 Then write the report:
 

@@ -7,9 +7,18 @@
 ShieldVault is a free plugin for Claude Code. It swaps passwords, API keys and customer details for stand-ins before Claude reads them, and puts the real values back only where they belong. Everything runs on your computer.
 
 <p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/github/v/tag/wakeawakee/ShieldVault?label=version&color=2f6feb" alt="Latest version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6feb" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/for-Claude%20Code-2f6feb" alt="For Claude Code">
+  <img src="https://img.shields.io/badge/Node.js-20%2B-2f6feb" alt="Node.js 20 or newer">
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-2f6feb" alt="Contributions welcome"></a>
+</p>
+
+<p align="center">
   <a href="https://shieldvault-dev.pages.dev/"><b>See how it works</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#commands">Commands</a> ·
+  <a href="#how-it-is-built-and-tested">Testing</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#contributing">Contributing</a>
 </p>
@@ -44,6 +53,7 @@ To remove ShieldVault, run `claude plugin uninstall shieldvault@shieldvault`.
 - **Restores** the real value when Claude writes a stand-in into an approved project file.
 - **Lends** a key to its own provider, so a Stripe key works with Stripe and nowhere else.
 - **Stops** a protected value headed anywhere else, and says why.
+- **Points out** common security mistakes as Claude writes them, so they are fixed before your app goes live.
 
 ## The same work, with far less risk
 
@@ -53,6 +63,7 @@ To remove ShieldVault, run `claude plugin uninstall shieldvault@shieldvault`.
 | An error message prints a key | The key lands in the chat | The key is swapped out first |
 | A web page tricks Claude into sending your keys | The keys can leave | The call is refused, and you see why |
 | Claude is about to commit a key | It goes into your history | The commit is stopped |
+| Claude leaves a database open to everyone | You find out when someone else does | Claude is told right away and can fix it |
 
 ## Commands
 
@@ -73,7 +84,21 @@ Protection runs by itself. When you want more, type one of these in Claude Code.
 | `/security launch-check` | A security review before your app goes live |
 | `/security shieldnet` | ShieldNet, monitoring for your app: visitors, errors, speed, server health, alerts, attack guard and a private panel |
 
-`/shieldvault` controls protection: `status`, `stats`, `report`, `pause`, `resume`, `policy`, `allow <word>` and `paste <file>`.
+`/shieldvault` controls protection: `status`, `proof`, `stats`, `report`, `pause`, `resume`, `policy`, `allow <word>` and `paste <file>`.
+
+### See the proof yourself
+
+Type `/shieldvault proof` at any time. It compares every key and password ShieldVault holds with Claude Code's own record of your chat, and shows how often Claude received the stand-in and how often the real value:
+
+```
+✓ Claude received none of your 2 real values in this chat.
+
+Stand-in         Claude got it in    Claude got the real value in
+[API_KEY_zy2c]   4 messages          never
+[SECRET_z7po]    3 messages          never
+```
+
+Or ask Claude to write out the exact key you gave it. It can only answer with the stand-in, while your app keeps working with the real key.
 
 ### Pause and resume
 
@@ -83,6 +108,24 @@ Protection runs by itself. When you want more, type one of these in Claude Code.
 | `/shieldvault resume` | Turns protection back on. You can also press **Resume** in the red bar. |
 
 Pause only when ShieldVault stops something you know is safe, and resume right after. Only you can type these commands, and other sessions stay protected. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.
+
+## Mistakes AI agents make
+
+An app can work well and still be open to strangers. ShieldVault looks for mistakes that often slip into AI-written code, on your machine and with no AI call:
+
+| It looks for | OWASP Top 10 (2025) |
+|---|---|
+| Supabase tables without access rules, Firebase rules open to everyone | Broken access control (A01) |
+| Private keys in browser code, any website allowed to act for your visitors | Security misconfiguration (A02) |
+| Database queries and system commands built from what a visitor typed | Injection (A05) |
+| Sign-in tokens anyone could forge, passwords written in as a fallback | Authentication failures (A07) |
+| Payment messages accepted without checking who sent them | Integrity failures (A08) |
+| Answers from an AI model that run as code | Improper output handling (LLM05, from the list for AI apps) |
+| Installed packages that behave like key stealers | Supply chain (A03) |
+
+The clear cases are pointed out to Claude as it writes. For the full list, run `/security launch-check` before you go live and `/security audit` for your setup and packages.
+
+This does not replace a security review. Patterns cannot tell whether a visitor may open someone else's record, so `/security launch-check` also asks Claude to read your code for that.
 
 ## If something goes wrong
 
@@ -98,9 +141,20 @@ Pause only when ShieldVault stops something you know is safe, and resume right a
 - **Stores** an encrypted vault for each session in Claude Code's plugin data folder and deletes it when the session ends. Its log holds counts and types, never a real value.
 - **Runs** small Node.js programs that come with the plugin: when a session starts and ends, when you send a prompt, and around Claude's tool calls. It also starts one local helper for the commands above. Nothing extra is downloaded, and it never approves an action for you.
 
+## How it is built and tested
+
+- **More than 1,000 automated tests** run before every release: attacks that try to get a key out, and everyday work that must not be stopped.
+- **Tested the way you get it.** The exact files in this repository are tested again before they are published.
+- **Mac and Ubuntu Linux** run the full test suite. Windows is tested with Windows paths and PowerShell commands, not yet on a Windows computer.
+- **Fails safe.** If a check breaks, the content is held back instead of let through.
+- **Nothing extra to install.** The plugin has no packages to download, which leaves less for an attacker to target.
+- **Says what it can't do.** See [Limits](#limits) and the [security policy](SECURITY.md).
+
+Every version is listed in the [changelog](CHANGELOG.md).
+
 ## Limits
 
-No tool makes software unhackable. A secret in a shape ShieldVault does not recognise can get through, so can one that a program deliberately scrambles in a new way. Text that Claude Code attaches by itself, such as a selection in your editor or a file you changed after Claude read it, may reach Claude before ShieldVault can check it. It also does not replace updates, code review or good passwords.
+No tool makes software unhackable. A secret in a shape ShieldVault does not recognise can get through, so can one that a program deliberately scrambles in a new way. Text that Claude Code attaches by itself, such as a selection in your editor or a file you changed after Claude read it, may reach Claude before ShieldVault can check it. The same goes for a command you run yourself with `!` in the chat, or a step you interrupt with Esc. It also does not replace updates, code review or good passwords.
 
 ## FAQ
 
@@ -142,7 +196,7 @@ If a check fails, the content is held back and risky actions are refused. If it 
 <details>
 <summary><b>Which computers does it work on?</b></summary>
 
-We test it on a Mac. It is built to run anywhere Claude Code and Node.js 20 do. If something is off on Windows or Linux, please tell us.
+Mac, Windows and Linux: anything that runs Claude Code and Node.js 20 or newer. The full test suite runs on a Mac and on Ubuntu Linux. The Windows support is tested with Windows paths and PowerShell commands, not yet on a Windows computer. If something is off, please tell us.
 
 </details>
 
@@ -169,7 +223,15 @@ Contributions are welcome, and you don't need to write code to help.
 - **Suggest an idea:** a new command, a provider to support, or anything that was confusing.
 - **Improve the words:** pull requests for this README, the website text and the skills in `skills/` and `listing/` are welcome.
 
-This repository holds the built plugin, not its source code. For a change to how the protection works, please [open an issue](https://github.com/wakeawakee/ShieldVault/issues) first and we will build it with you. For a security hole, follow the [security policy](SECURITY.md) instead.
+This repository holds the built plugin, not its source code. For a change to how the protection works, please [open an issue](https://github.com/wakeawakee/ShieldVault/issues) first and we will build it with you. For a security hole, follow the [security policy](SECURITY.md) instead. The [contributing guide](CONTRIBUTING.md) has the details.
+
+## Who makes it
+
+ShieldVault is designed, built and maintained by [wakeawakee](https://github.com/wakeawakee), a security engineer working on security monitoring, detection and safer AI tools. Related projects:
+
+- [Detection Engineering and SIEM Attack Analysis](https://github.com/wakeawakee/Detection-Engineering-And-SIEM-Attack-Analysis): a lab that simulates password attacks and writes the rules that catch them.
+- [Wazuh SIEM Detection Lab](https://github.com/wakeawakee/wazuh-siem-detection-lab): a security monitoring setup built with Wazuh and Docker.
+- [TraceSOC AI](https://github.com/wakeawakee/TraceSOC-AI): sorts and scores security alerts from Linux, Windows and web logs.
 
 If ShieldVault saved one of your keys, a star helps other people find it.
 

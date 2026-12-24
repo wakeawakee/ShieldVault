@@ -9,7 +9,7 @@ export interface ShieldnetOptions {
   guard?: boolean
   /** refuse everything that looks like an attack (default false) */
   block?: boolean
-  /** keep the history in this file, so a restart does not clear it; one server process per file */
+  /** keep the history in this file, so a restart does not clear it; under PM2 or cluster each process adds its number to the name */
   file?: string
   /** how often to save the file, in milliseconds (default 10000) */
   saveEvery?: number

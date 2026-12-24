@@ -6,17 +6,19 @@ description: "Security review of a web app before it goes live: sign-in, access 
 
 Read the code and report. Change nothing until the user picks a fix.
 
-1. Map what is reachable from the internet: every route, form, webhook and admin page.
-2. For each, check in the code:
+1. Call `shield_scan` with `check: "code"`. If that tool is not available, run `node "${CLAUDE_PLUGIN_ROOT}/hooks/bin/scan.js" code` with Bash. It finds common mistakes by pattern (open database rules, keys in browser code, forgeable sign-in). Open every line it names: report what holds, drop what does not.
+2. Map what is reachable from the internet: every route, form, webhook and admin page.
+3. For each, check in the code, above all what patterns cannot see:
    - **Access:** the server checks who is asking *and* that the record belongs to them. A hidden button is not a check.
+   - **Limits:** sign-in, sign-up, password reset and anything that costs money per call cannot be tried without end.
    - **Input:** database queries use parameters; user text is escaped; uploads limit type and size; no user-supplied address is fetched by the server unchecked.
    - **Secrets:** none in browser code or public build variables. Call `shield_scan` with `check: "project"` for secrets in files.
    - **Sign-in:** passwords hashed with a slow algorithm, attempts limited, cookies HttpOnly, Secure and SameSite.
    - **Money and webhooks:** prices come from the server; webhook signatures are verified.
    - **AI features:** text from users or web pages is treated as data; the model cannot act without a server-side permission check; usage is capped.
-   - **Production:** debug output off, errors do not show internals, dependencies have no known serious holes (use the project's own audit command).
-3. Mark each finding **confirmed** (you can point to the line and say how it is abused) or **to verify**. Do not pad the list.
-4. If the app has its own supported server and no traffic monitoring, mention `/security shieldnet` once.
+   - **Production:** debug output off, errors do not show internals, dependencies have no known serious holes (use the project's own audit command). Call `shield_scan` with `check: "packages"` for installed packages that behave like key stealers. A package name nobody on the project recognises may be invented: check its page and age.
+4. Mark each finding **confirmed** (you can point to the line and say how it is abused) or **to verify**. Do not pad the list.
+5. If the app has its own supported server and no traffic monitoring, mention `/security shieldnet` once.
 
 End with what you did not check. Never say an app is unhackable or fully secure: this is a review, not a penetration test.
 

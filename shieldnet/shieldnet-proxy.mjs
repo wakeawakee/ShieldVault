@@ -3,7 +3,7 @@
 //   PORT=8080 node shieldnet-proxy.mjs 8000        // visitors use 8080, the app listens on 127.0.0.1:8000
 // Settings come from the environment: SHIELDNET_PASSWORD, and optionally SHIELDNET_GUARD=1,
 // SHIELDNET_TRUST_PROXY=1, SHIELDNET_FILE and SHIELDNET_ALERT_URL. Part of ShieldVault (MIT).
-import { createServer, request } from 'node:http'
+import { createServer, request, ServerResponse } from 'node:http'
 import { connect } from 'node:net'
 import { shieldnet } from './shieldnet.mjs'
 
@@ -33,7 +33,8 @@ function headersFor(req) {
   }
 }
 
-const server = createServer((req, res) => net(req, res, () => {
+/** Passes one request on to the app. `switched` runs when the app agrees to a WebSocket. */
+function pass(req, res, switched) {
   const up = request({ host: '127.0.0.1', port: app, method: req.method, path: req.url, headers: headersFor(req) }, answer => {
     res.writeHead(answer.statusCode, answer.statusMessage, answer.headers)
     answer.on('error', () => res.destroy())
@@ -45,18 +46,28 @@ const server = createServer((req, res) => net(req, res, () => {
     res.end('The app is not answering. Try again in a moment.')
   })
   res.on('close', () => up.destroy())
-  req.pipe(up)
-}))
+  if (!switched) return req.pipe(up)
+  up.on('upgrade', switched)
+  up.end()
+}
+const server = createServer((req, res) => net(req, res, () => pass(req, res)))
 
-// WebSockets go straight through; they are not in the log.
+// WebSockets. The first request is checked and logged like any other, and the line opens only when the app agrees:
+// otherwise one extra header would lead around the guard.
 server.on('upgrade', (req, socket, head) => {
-  const up = connect(app, '127.0.0.1', () => {
-    const lines = Object.entries(headersFor(req)).flatMap(([k, v]) => [v].flat().map(x => `${k}: ${x}`))
-    up.write(`${req.method} ${req.url} HTTP/1.1\r\n${lines.join('\r\n')}\r\n\r\n`)
-    up.write(head)
+  const res = new ServerResponse(req)
+  res.shouldKeepAlive = false
+  res.assignSocket(socket)
+  res.on('finish', () => socket.end())
+  socket.on('error', () => socket.destroy())
+  net(req, res, () => pass(req, res, (answer, up, first) => {
+    const end = () => { up.destroy(); socket.destroy(); res.emit('close') }
+    for (const s of [up, socket]) { s.on('error', end); s.on('close', end) }
+    res.writeHead(101, answer.statusMessage, answer.headers)
+    res.flushHeaders()
+    res.detachSocket(socket)
+    socket.write(first); up.write(head)
     up.pipe(socket).pipe(up)
-  })
-  const end = () => { up.destroy(); socket.destroy() }
-  for (const s of [up, socket]) { s.on('error', end); s.on('close', end) }
+  }))
 })
 server.listen(Number(PORT), () => console.log(`[shieldnet] watching port ${PORT}, app on 127.0.0.1:${app}`))

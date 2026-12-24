@@ -9,7 +9,7 @@ argument-hint: "[install|check]"
 
 **install** (default): call the `shield_guard` tool with `action: "install-precommit"`. If the tool is not available, run `node "${CLAUDE_PLUGIN_ROOT}/hooks/bin/scan.js" precommit-install` from the project root. Then tell the user:
 - every `git commit` now fails if staged changes add a secret, and prints file, type and fingerprint (never the value);
-- bypass once with `git commit --no-verify`;
+- only the user may skip it, once, with `git commit --no-verify` in their own terminal; never add that option yourself;
 - after updating the ShieldVault plugin, run this skill again (the hook points at the installed version).
 
 ## Rules for every ShieldVault skill

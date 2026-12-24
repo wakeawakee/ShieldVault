@@ -1,0 +1,26 @@
+name: False alarm
+description: Something harmless was hidden or stopped
+title: "False alarm: "
+body:
+  - type: markdown
+    attributes:
+      value: These are fixed first. Please don't paste a real key or password.
+  - type: textarea
+    id: what
+    attributes:
+      label: What was hidden or stopped?
+      placeholder: I asked Claude to run my tests, and it was refused with the message ...
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options: [Mac, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ShieldVault version
+      description: Run "claude plugin list" in a terminal to see it.

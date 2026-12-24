@@ -12,6 +12,8 @@ export type ShieldEvent = {
 export type Snapshot = {
   found: boolean
   paused: boolean
+  /** minutes since the pause, in steps of 5; null when on or unknown */
+  pausedFor: number | null
   shielded: Record<string, number>
   shieldedTotal: number
   restored: number

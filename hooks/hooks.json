@@ -27,7 +27,8 @@
             "timeout": 15,
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/bin/prompt-submit.js"
-            ]
+            ],
+            "onFailure": "block"
           }
         ]
       }
@@ -42,7 +43,8 @@
             "timeout": 15,
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-tool.js"
-            ]
+            ],
+            "onFailure": "block"
           }
         ]
       }
@@ -72,6 +74,22 @@
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/bin/session-end.js"
             ]
+          }
+        ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "timeout": 15,
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-tool.js"
+            ],
+            "onFailure": "block"
           }
         ]
       }

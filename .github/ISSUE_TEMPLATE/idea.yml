@@ -1,0 +1,10 @@
+name: Idea
+description: A new command, a provider to support, or something confusing
+title: "Idea: "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help you, and when?
+    validations:
+      required: true
