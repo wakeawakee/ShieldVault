@@ -48,6 +48,8 @@ The skills use pattern searches, so they can miss secrets in unusual formats and
 
 ## Support
 
+How it works: https://shieldvault-dev.pages.dev/
+
 Report a problem or ask a question: https://github.com/wakeawakee/ShieldVault/issues
 
 ## License
