@@ -91,7 +91,7 @@ Pause only when ShieldVault stops something you know is safe, and resume right a
 
 ## Limits
 
-No tool makes software unhackable. A secret in a shape ShieldVault does not recognise can get through, so can one that a program deliberately scrambles in a new way, and it does not replace updates, code review or good passwords.
+No tool makes software unhackable. A secret in a shape ShieldVault does not recognise can get through, so can one that a program deliberately scrambles in a new way. Text that Claude Code attaches by itself, such as a selection in your editor or a file you changed after Claude read it, may reach Claude before ShieldVault can check it. It also does not replace updates, code review or good passwords.
 
 ## FAQ
 
