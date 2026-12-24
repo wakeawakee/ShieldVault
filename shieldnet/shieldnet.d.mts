@@ -5,8 +5,16 @@ export interface ShieldnetOptions {
   path?: string
   /** default: the SHIELDNET_PASSWORD environment variable; the panel is off below 12 characters */
   password?: string
-  /** refuse requests that look like attacks (default false: only watch) */
+  /** refuse only what no real visitor sends: probes for secret files, attack tools, floods (default false: only watch) */
+  guard?: boolean
+  /** refuse everything that looks like an attack (default false) */
   block?: boolean
+  /** keep the history in this file, so a restart does not clear it; one server process per file */
+  file?: string
+  /** how often to save the file, in milliseconds (default 10000) */
+  saveEvery?: number
+  /** shieldnetFetch only: how to read the visitor's address on your platform */
+  ip?: (request: Request, ...rest: any[]) => string | null | undefined
   /** true behind one proxy or load balancer, so visitors are told apart */
   trustProxy?: boolean
   /** flag (with block: refuse) a visitor above this many requests a minute */

@@ -1,0 +1,56 @@
+// ShieldNet for apps in any language (Python, PHP, Ruby, Go, a folder of static files with its own server).
+// It stands in front of the app on this computer and passes every request on.
+//   PORT=8080 node shieldnet-proxy.mjs 8000        // visitors use 8080, the app listens on 127.0.0.1:8000
+// Settings come from the environment: SHIELDNET_PASSWORD, and optionally SHIELDNET_GUARD=1,
+// SHIELDNET_TRUST_PROXY=1 and SHIELDNET_FILE. Part of ShieldVault (MIT).
+import { createServer, request } from 'node:http'
+import { connect } from 'node:net'
+import { shieldnet } from './shieldnet.mjs'
+
+const { PORT = '8080', SHIELDNET_GUARD, SHIELDNET_TRUST_PROXY, SHIELDNET_FILE } = process.env
+const app = Number(process.argv[2])
+if (!Number.isInteger(app) || app < 1 || app > 65535 || app === Number(PORT)) {
+  console.error('Usage: PORT=8080 node shieldnet-proxy.mjs <port of your app>')
+  process.exit(1)
+}
+const trustProxy = SHIELDNET_TRUST_PROXY === '1'
+const net = shieldnet({ guard: SHIELDNET_GUARD === '1', trustProxy, file: SHIELDNET_FILE })
+
+/** The visitor's headers, with who they are and how they came. Claims from an unknown sender are replaced. */
+function headersFor(req) {
+  const h = req.headers, peer = req.socket.remoteAddress ?? ''
+  return {
+    ...h,
+    'x-forwarded-for': trustProxy && h['x-forwarded-for'] ? `${h['x-forwarded-for']}, ${peer}` : peer,
+    'x-forwarded-proto': (trustProxy && h['x-forwarded-proto']) || 'http',
+    'x-forwarded-host': (trustProxy && h['x-forwarded-host']) || h.host || '',
+  }
+}
+
+const server = createServer((req, res) => net(req, res, () => {
+  const up = request({ host: '127.0.0.1', port: app, method: req.method, path: req.url, headers: headersFor(req) }, answer => {
+    res.writeHead(answer.statusCode, answer.statusMessage, answer.headers)
+    answer.on('error', () => res.destroy())
+    answer.pipe(res)
+  })
+  up.on('error', () => {
+    if (res.headersSent) return res.destroy()
+    res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' })
+    res.end('The app is not answering. Try again in a moment.')
+  })
+  res.on('close', () => up.destroy())
+  req.pipe(up)
+}))
+
+// WebSockets go straight through; they are not in the log.
+server.on('upgrade', (req, socket, head) => {
+  const up = connect(app, '127.0.0.1', () => {
+    const lines = Object.entries(headersFor(req)).flatMap(([k, v]) => [v].flat().map(x => `${k}: ${x}`))
+    up.write(`${req.method} ${req.url} HTTP/1.1\r\n${lines.join('\r\n')}\r\n\r\n`)
+    up.write(head)
+    up.pipe(socket).pipe(up)
+  })
+  const end = () => { up.destroy(); socket.destroy() }
+  for (const s of [up, socket]) { s.on('error', end); s.on('close', end) }
+})
+server.listen(Number(PORT), () => console.log(`[shieldnet] watching port ${PORT}, app on 127.0.0.1:${app}`))

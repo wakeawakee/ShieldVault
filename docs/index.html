@@ -21,7 +21,7 @@
 <style>
 @font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{color-scheme:dark;--bg:#14100f;--panel:#1e1917;--ink:#f7efe9;--dim:#bdb0a8;--line:#3a302c;--clay:#ec9a78;--mint:#8fe0cc;--red:#ff8a7e;--display:Unbounded,ui-sans-serif,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(60vw 60vh at 78% 30%,#3a1f1566,transparent),radial-gradient(50vw 60vh at 10% 95%,#16352f55,transparent);pointer-events:none}
 #scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .5s}
@@ -30,13 +30,15 @@ a{color:var(--clay);text-underline-offset:3px}p{margin:0 0 16px;max-width:36em}.
 h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.035em;text-wrap:balance;margin:0 0 22px}
 h1{font-size:clamp(34px,4.7vw,66px);line-height:1.1}h2{font-size:clamp(27px,3.4vw,46px);line-height:1.16}
 h3{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
-nav{display:flex;align-items:center;gap:26px;padding:24px 0;flex-wrap:wrap}nav b{display:flex;align-items:center;gap:10px;margin-right:auto;font:500 17px var(--display);letter-spacing:-.02em}nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:4px 0}nav a:hover{color:var(--clay)}
-.btn{display:inline-block;background:var(--clay);color:#1c0f0a;text-decoration:none;font-weight:650;padding:14px 24px;border-radius:12px;border:1px solid var(--clay);font-size:16px;font-family:inherit;cursor:pointer;transition:background .2s,transform .2s}.btn:hover{background:#ffb597}.btn:active{transform:scale(.98)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:14px 0;background:#14100f;box-shadow:0 0 0 100vmax #14100f,0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}nav b{margin-right:auto}nav b a,.brand{display:flex;align-items:center;gap:10px;font:500 17px var(--display);letter-spacing:-.02em}nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:4px 0}nav a:hover{color:var(--clay)}
+nav .gh{display:flex;align-items:center;gap:9px;border:1px solid #6a564d;border-radius:10px;padding:8px 14px;font-weight:600}nav .gh:hover{border-color:var(--clay)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.i.f{fill:currentColor;stroke:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--clay);color:#1c0f0a;text-decoration:none;font-weight:650;padding:14px 24px;border-radius:12px;border:1px solid var(--clay);font-size:16px;font-family:inherit;cursor:pointer;transition:background .2s,transform .2s}.btn:hover{background:#ffb597}.btn:active{transform:scale(.98)}
 .btn.alt{background:#14100fb3;color:var(--ink);border-color:#6a564d}.btn.alt:hover{border-color:var(--clay);background:#2a201c}
 :is(a,button,textarea,summary,pre):focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
 .stage{display:grid;place-items:center;pointer-events:none}.stage svg{width:34%;max-width:170px;height:auto}.has3d .stage svg{display:none}
 .hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;min-height:calc(100svh - 90px);padding-bottom:40px}.hero .stage{height:min(74vh,600px)}
-.lead{font-size:20px;color:var(--dim);max-width:30em;margin-bottom:30px}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.lead{font-size:20px;color:var(--dim);max-width:28em;margin-bottom:30px}.acts{display:flex;gap:12px;flex-wrap:wrap}.facts{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;padding:0;margin:30px 0 0;color:var(--dim);font-size:16px}.facts li{display:flex;align-items:center;gap:8px;margin:0}.facts .i{color:var(--mint)}
 section{padding:110px 0}
 .demo{display:grid;grid-template-columns:1fr 250px 1fr;margin:34px 0 22px}.demo .stage{height:330px}
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;min-width:0}.pane.raw{border-top-color:var(--clay)}.pane.safe{border-top-color:var(--mint)}
@@ -44,7 +46,7 @@ section{padding:110px 0}
 textarea,.out{font:14.5px/1.85 var(--mono);width:100%;min-height:230px;margin:0;flex:1;background:#120e0d;color:var(--ink);border:0;border-radius:10px;padding:14px;resize:none;white-space:pre-wrap;overflow-wrap:anywhere}
 mark{background:#1c3b35;color:var(--mint);font:600 .92em var(--mono);border-radius:5px;padding:2px 6px}
 .story{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}.story .stage{position:sticky;top:14vh;height:72vh}
-.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center}.step:last-child{min-height:88vh}.step h3{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.035em;line-height:1.1;margin-bottom:16px}.step p{font-size:20px;color:var(--dim);max-width:25em}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center}.step:last-child{min-height:88vh}.step h3{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.035em;line-height:1.1;margin-bottom:16px}.step>.i{width:46px;height:46px;stroke-width:1.4;color:var(--mint);margin-bottom:18px}.step[data-mode=stop]>.i{color:var(--red)}.step p{font-size:20px;color:var(--dim);max-width:25em}
 .net{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;font-size:15px;box-shadow:0 30px 80px #0008}
 .panel header{display:flex;justify-content:space-between;margin-bottom:20px;color:var(--dim)}.panel header b{color:var(--ink)}
@@ -54,38 +56,40 @@ mark{background:#1c3b35;color:var(--mint);font:600 .92em var(--mono);border-radi
 ul{padding-left:20px;margin:8px 0 20px}li{margin:8px 0}
 .install{text-align:center;background:linear-gradient(160deg,#2b1a14,#1b1614 60%);border:1px solid #533a30;border-radius:28px;padding:64px clamp(20px,5vw,72px)}.install p{margin-inline:auto}
 pre{margin:0;background:#120e0d;border:1px solid var(--line);border-radius:12px;padding:15px 18px;overflow-x:auto;font:14.5px/1.6 var(--mono)}
-.cmd{display:flex;gap:10px;margin:30px 0 22px;text-align:left}.cmd pre{flex:1;min-width:0}
+.cmd{display:flex;gap:10px;margin:30px 0 34px;text-align:left}.go{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left;list-style:none;counter-reset:n;padding:0;margin:0 0 34px}.go li{counter-increment:n;margin:0;color:var(--dim)}.go li::before{content:counter(n);display:block;font:500 28px var(--display);color:var(--clay);margin-bottom:6px}.go b{display:block;color:var(--ink)}.cmd pre{flex:1;min-width:0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}.figure{font:500 clamp(54px,8vw,104px)/1 var(--display);letter-spacing:-.06em;color:var(--mint);margin:10px 0 14px}
 .links{list-style:none;padding:0;margin:26px 0 44px}.links li{margin:0;border-top:1px solid var(--line)}.links a{display:grid;grid-template-columns:1fr 1.6fr auto;gap:20px;align-items:baseline;padding:22px 4px;color:var(--ink);text-decoration:none;transition:padding .25s,color .2s}.links a:hover{color:var(--clay);padding-left:14px}.links b{font:500 19px var(--display);letter-spacing:-.02em}.links span{color:var(--dim)}
-.vs{width:100%;border-collapse:collapse;margin:26px 0 0}.vs th,.vs td{text-align:left;vertical-align:top;padding:18px 20px 18px 4px;border-top:1px solid var(--line)}.vs thead th{border:0;color:var(--dim);font-size:15px;font-weight:600}.vs tbody th{font-weight:600;width:28%}.vs td{color:var(--dim)}.vs td:last-child{color:var(--ink)}
-.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 48px;margin:34px 0 0}.asks dt{font:600 15px var(--mono);color:var(--mint);margin-bottom:6px}.asks dd{margin:0;color:var(--dim)}
-details{border-top:1px solid var(--line);padding:20px 4px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0;color:var(--dim)}
-footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--dim);font-size:16px}
+.vs{width:100%;border-collapse:collapse;margin:26px 0 0}.vs th,.vs td{text-align:left;vertical-align:top;padding:18px 20px 18px 4px;border-top:1px solid var(--line)}.vs thead th{border:0;color:var(--dim);font-size:15px;font-weight:600}.vs tbody th{font-weight:600;width:28%}.vs td{color:var(--dim)}.vs td:last-child{color:var(--ink)}.vs td .i{width:18px;height:18px;margin-right:10px;vertical-align:-3px;color:var(--red)}.vs td:last-child .i{color:var(--mint)}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:34px 0 0;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}.asks.two{grid-template-columns:1fr 1fr}.asks>div{background:var(--panel);padding:24px}.asks dt{font:600 15px var(--mono);color:var(--mint);margin-bottom:6px}.asks dd{margin:0;color:var(--dim)}
+details{border-top:1px solid var(--line);padding:20px 4px}summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:20px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font:400 24px/1 var(--display);color:var(--clay)}[open]>summary::after{content:"\2212"}summary:hover{color:var(--clay)}details p{margin:12px 0 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:56px 0 90px;color:var(--dim);font-size:16px}.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}.foot .brand{color:var(--ink);margin-bottom:12px}.foot h3{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:0;color:var(--ink);margin:0 0 8px}.foot ul{list-style:none;padding:0;margin:0}.foot li{margin:0}.foot li a{display:flex;align-items:center;gap:8px;padding:6px 0;color:var(--dim);text-decoration:none}.foot li a:hover{color:var(--clay)}.small{font-size:15px;max-width:none;margin:0 0 6px}
 #motion{position:fixed;right:18px;bottom:18px;background:#1e1917e6;color:var(--ink);border:1px solid #6a564d;border-radius:99px;padding:10px 16px;font:500 14px inherit;font-family:inherit;cursor:pointer}#motion[hidden]{display:none}#motion:hover{border-color:var(--clay)}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){html:not(.still) .rise{animation:rise both linear;animation-timeline:view();animation-range:entry 0% entry 45%}}}
 @keyframes rise{from{opacity:.15;transform:translateY(46px)}}
 @media(max-width:900px){
-body{font-size:17px}.wrap{padding:0 20px}nav{gap:8px 18px;padding:18px 0}nav b{width:100%}section{padding:76px 0}
+body{font-size:17px}.wrap{padding:0 20px}nav{gap:18px;padding:12px 0}section{padding:76px 0}
 .hero{grid-template-columns:1fr;min-height:0}.hero .stage{order:-1;height:320px}
 .demo{grid-template-columns:1fr}.demo .stage{height:230px}textarea,.out{min-height:170px;font-size:16px}.out{font-size:14.5px}
-.story{grid-template-columns:1fr;gap:0}.story .stage{order:-1;top:0;height:46vh}.step,.step:last-child{min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin:0 0 34vh;position:relative}.step:last-child{margin-bottom:0}.step p{font-size:18px;margin:0}
-#motion{position:absolute;top:18px;right:20px;bottom:auto}
-.net,.cols{grid-template-columns:1fr;gap:44px}.asks{grid-template-columns:1fr;gap:24px}.vs thead{display:none}.vs tr{display:block;border-top:1px solid var(--line);padding:16px 0}.vs th,.vs td,.vs tbody th{display:block;width:auto;border:0;padding:4px 0}.vs td::before{content:attr(data-l) ": ";font-weight:600}.cmd{flex-direction:column}.install{padding:44px 20px}.links a{grid-template-columns:1fr auto;gap:4px 16px}.links span:nth-child(2){grid-row:2}
+.story{grid-template-columns:1fr;gap:0}.story .stage{order:-1;top:60px;height:46vh}.step,.step:last-child{min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin:0 0 34vh;position:relative}.step:last-child{margin-bottom:0}.step p{font-size:18px;margin:0}
+#motion{position:absolute;top:76px;right:20px;bottom:auto}
+.net,.cols{grid-template-columns:1fr;gap:44px}.asks,.asks.two,.go{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot>:first-child{grid-column:1/-1}.vs thead{display:none}.vs tr{display:block;border-top:1px solid var(--line);padding:16px 0}.vs th,.vs td,.vs tbody th{display:block;width:auto;border:0;padding:4px 0}.vs td::before{content:attr(data-l) ": ";font-weight:600}.cmd{flex-direction:column}.install{padding:44px 20px}.links a{grid-template-columns:1fr auto;gap:4px 16px}.links span:nth-child(2){grid-row:2}
 }
+@media(max-width:760px){nav>a:not(.gh){display:none}}@media(max-width:359px){.gh span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="10 6 36 46"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></symbol></svg>
-<div class="wrap">
-<nav aria-label="Main"><b><svg width="26" height="33" aria-hidden="true"><use href="#logo"/></svg>ShieldVault</b>
-<a href="#how">How it works</a><a href="#commands">Commands</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Help</a><a href="https://github.com/wakeawakee/ShieldVault">GitHub</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="10 6 36 46"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></symbol><symbol id="github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="hide" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.5M6.3 7.7A15.600 15.600 0 0 0 2.500 12S6 18 12 18a9 9 0 0 0 4-.9M9.900 10a3 3 0 0 0 4.100 4.200"/></symbol><symbol id="restore" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9.500 14.500 12 17l2.500-2.500"/></symbol><symbol id="lend" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.200 11.800 20 3M16 7l3 3M13.500 9.500l2 2"/></symbol><symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/></symbol><symbol id="play" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9.200v5.600l5-2.800z"/></symbol></svg>
+<div class="wrap" id="top">
+<nav aria-label="Main"><b><a href="#top"><svg width="26" height="33" aria-hidden="true"><use href="#logo"/></svg>ShieldVault</a></b>
+<a href="#how">How it works</a><a href="#commands">Commands</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Help</a><a class="gh" aria-label="GitHub" data-hit="GitHub" href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a></nav>
 <main>
 <div class="hero"><div>
 <h1>Your AI writes the code. It never sees your keys.</h1>
 <p class="lead">ShieldVault is a free plugin for Claude Code. It swaps passwords, API keys and customer details for stand-ins before the AI reads them, and puts the real values back only where they belong.</p>
-<div class="acts"><a class="btn" href="#install">Install ShieldVault</a><a class="btn alt" href="#try">Try it here</a></div>
+<div class="acts"><a class="btn" href="#install">Install ShieldVault</a><a class="btn alt" href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a></div>
+<ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Free, MIT license</li><li><svg class="i" aria-hidden="true"><use href="#check"/></svg>Runs on your computer</li><li><svg class="i" aria-hidden="true"><use href="#check"/></svg>No account needed</li></ul>
 </div><div class="stage" aria-hidden="true"><svg viewBox="0 0 36 46"><use href="#logo"/></svg></div></div>
 
 <section id="try" data-mode="hide"><h2>Type a secret. Watch it disappear.</h2>
@@ -103,21 +107,21 @@ PORT=3000</textarea></div>
 <section id="how"><h2>A vault between your secrets and the AI</h2>
 <p class="dim">A coding agent reads your files, runs your server and calls the internet. One hidden instruction in a web page or a README can trick it into sending your keys away. With ShieldVault, the keys it recognises are never there to send.</p>
 <div class="story"><div>
-<div class="step" data-mode="hide"><h3>It hides</h3><p>Secrets in files, command output, errors and your own messages become stand-ins like <mark>[API_KEY_7f3a]</mark>. The real values wait in an encrypted vault on your computer.</p></div>
-<div class="step" data-mode="restore"><h3>It restores</h3><p>When Claude writes a stand-in into an approved project file, the real value lands on disk. Your code just works.</p></div>
-<div class="step" data-mode="lend"><h3>It lends</h3><p>A Stripe key can be used with Stripe, and only Stripe, without Claude seeing it.</p></div>
-<div class="step" data-mode="stop"><h3>It stops</h3><p>A protected value headed anywhere else is refused, and you see why.</p></div>
+<div class="step" data-mode="hide"><svg class="i" aria-hidden="true"><use href="#hide"/></svg><h3>It hides</h3><p>Secrets in files, command output, errors and your own messages become stand-ins like <mark>[API_KEY_7f3a]</mark>. The real values wait in an encrypted vault on your computer.</p></div>
+<div class="step" data-mode="restore"><svg class="i" aria-hidden="true"><use href="#restore"/></svg><h3>It restores</h3><p>When Claude writes a stand-in into an approved project file, the real value lands on disk. Your code just works.</p></div>
+<div class="step" data-mode="lend"><svg class="i" aria-hidden="true"><use href="#lend"/></svg><h3>It lends</h3><p>A Stripe key can be used with Stripe, and only Stripe, without Claude seeing it.</p></div>
+<div class="step" data-mode="stop"><svg class="i" aria-hidden="true"><use href="#stop"/></svg><h3>It stops</h3><p>A protected value headed anywhere else is refused, and you see why.</p></div>
 </div><div class="stage" aria-hidden="true"><svg viewBox="0 0 36 46"><use href="#logo"/></svg></div></div>
 </section>
 
 <section id="compare"><h2>The same work, with far less risk</h2>
-<table class="vs"><thead><tr><th scope="col">What happens</th><th scope="col">Without</th><th scope="col">With ShieldVault</th></tr></thead><tbody><tr><th scope="row">Claude opens your settings file</th><td data-l="Without">It reads every password in it</td><td data-l="With ShieldVault">It reads stand-ins</td></tr><tr><th scope="row">An error message prints a key</th><td data-l="Without">The key lands in the chat</td><td data-l="With ShieldVault">The key is swapped out first</td></tr><tr><th scope="row">A web page tricks Claude into sending your keys</th><td data-l="Without">The keys can leave</td><td data-l="With ShieldVault">The call is refused, and you see why</td></tr><tr><th scope="row">A script tries to send them quietly</th><td data-l="Without">Nothing checks the script</td><td data-l="With ShieldVault">The script is read before it runs</td></tr><tr><th scope="row">Claude is about to commit a key</th><td data-l="Without">It goes into your history</td><td data-l="With ShieldVault">The commit is stopped</td></tr></tbody></table></section>
+<table class="vs"><thead><tr><th scope="col">What happens</th><th scope="col">Without</th><th scope="col">With ShieldVault</th></tr></thead><tbody><tr><th scope="row">Claude opens your settings file</th><td data-l="Without"><svg class="i" aria-hidden="true"><use href="#cross"/></svg>It reads every password in it</td><td data-l="With ShieldVault"><svg class="i" aria-hidden="true"><use href="#check"/></svg>It reads stand-ins</td></tr><tr><th scope="row">An error message prints a key</th><td data-l="Without"><svg class="i" aria-hidden="true"><use href="#cross"/></svg>The key lands in the chat</td><td data-l="With ShieldVault"><svg class="i" aria-hidden="true"><use href="#check"/></svg>The key is swapped out first</td></tr><tr><th scope="row">A web page tricks Claude into sending your keys</th><td data-l="Without"><svg class="i" aria-hidden="true"><use href="#cross"/></svg>The keys can leave</td><td data-l="With ShieldVault"><svg class="i" aria-hidden="true"><use href="#check"/></svg>The call is refused, and you see why</td></tr><tr><th scope="row">A script tries to send them quietly</th><td data-l="Without"><svg class="i" aria-hidden="true"><use href="#cross"/></svg>Nothing checks the script</td><td data-l="With ShieldVault"><svg class="i" aria-hidden="true"><use href="#check"/></svg>The script is read before it runs</td></tr><tr><th scope="row">Claude is about to commit a key</th><td data-l="Without"><svg class="i" aria-hidden="true"><use href="#cross"/></svg>It goes into your history</td><td data-l="With ShieldVault"><svg class="i" aria-hidden="true"><use href="#check"/></svg>The commit is stopped</td></tr></tbody></table></section>
 
 <section id="commands"><h2>Ask it to check your work</h2>
 <p class="dim">Protection runs by itself. When you want more, type one of these in Claude Code.</p>
 <dl class="asks"><div><dt>/security audit</dt><dd>See what Claude can read and do in your project, and what to fix first.</dd></div><div><dt>/security launch-check</dt><dd>Review your web app before it goes live.</dd></div><div><dt>/security git-leaks</dt><dd>Find secrets that were ever committed, even deleted ones.</dd></div><div><dt>/security env-check</dt><dd>Check your settings files for live keys.</dd></div><div><dt>/security rotate</dt><dd>Replace a leaked key step by step.</dd></div><div><dt>/security redact</dt><dd>Make a copy of a file that is safe to share.</dd></div><div><dt>/security add-secret</dt><dd>Hand over a key without typing it in the chat.</dd></div><div><dt>/security precommit</dt><dd>Stop any commit that contains a secret.</dd></div><div><dt>/security shieldnet</dt><dd>Add a private traffic panel to your own app.</dd></div></dl>
 <h3 style="margin-top:44px">Pause and resume protection</h3>
-<dl class="asks"><div><dt>/shieldvault pause</dt><dd>Turns protection off for this session. Claude sees real values and nothing is stopped. The bar above your chat turns red so you don't forget.</dd></div><div><dt>/shieldvault resume</dt><dd>Turns protection back on. You can also press Resume in the red bar.</dd></div></dl>
+<dl class="asks two"><div><dt>/shieldvault pause</dt><dd>Turns protection off for this session. Claude sees real values and nothing is stopped. The bar above your chat turns red so you don't forget.</dd></div><div><dt>/shieldvault resume</dt><dd>Turns protection back on. You can also press Resume in the red bar.</dd></div></dl>
 <p class="dim" style="margin-top:28px">Pause only when ShieldVault stops something you know is safe, and resume right after. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.</p></section>
 
 <section id="shieldnet"><div class="net"><div><h2>ShieldNet: a safety net for the app you ship</h2>
@@ -131,15 +135,16 @@ PORT=3000</textarea></div>
 <div class="bars"><i style="--h:34%"></i><i style="--h:41%"></i><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:55%"></i><i style="--h:71%"></i><i class="r" style="--h:96%"></i><i class="r" style="--h:88%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:63%"></i><i style="--h:49%"></i><i style="--h:45%"></i><i style="--h:53%"></i><i style="--h:47%"></i></div>
 <ul class="log"><li><span>GET</span><span>/products</span><span class="ok">200</span></li><li><span>POST</span><span>/orders</span><span class="ok">201</span></li><li><span>GET</span><span>/wp-login.php</span><span class="no">scanner</span></li><li><span>GET</span><span>/../../etc/passwd</span><span class="no">file snooping</span></li></ul></div></div></section>
 
-<section id="install"><div class="install rise"><h2>Install in one line</h2><p class="dim">You need Claude Code and Node.js 20 or newer. Run this in a terminal, then start a new Claude session.</p>
+<section id="install"><div class="install rise"><h2>Install in one line</h2><p class="dim">You need Claude Code and Node.js 20 or newer.</p>
 <div class="cmd"><pre id="cmd" tabindex="0">claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault</pre><button class="btn" id="copy" data-hit="Copy install command">Copy</button></div>
-<p class="dim">The ShieldVault shield appears above your chat box. That means protection is on.</p></div></section>
+<ol class="go"><li><b>Paste the line</b>Run it in a terminal.</li><li><b>Start a new session</b>Open Claude Code again in your project.</li><li><b>Look for the shield</b>It appears above your chat box when protection is on.</li></ol><a class="btn alt" href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a></div></section>
 
 <section id="honest"><h2>What it can and can't do</h2><div class="cols">
 <div><p class="figure">98.4%</p><p>of 2,000 planted secrets and personal details found, with no false alarms on 400 look-alikes. We generated this test data ourselves.</p><ul class="dim"><li>Adds about a tenth of a second to each step.</li><li>Runs on your computer. The plugin needs no account and sends us nothing.</li></ul></div>
 <div><h3>What it does not promise</h3><ul class="dim"><li>No tool makes software unhackable, and this one doesn't either.</li><li>A secret in a shape it doesn't recognise can get through.</li><li>It catches the usual ways to disguise a key, not a program built to scramble one in a new way.</li><li>Text Claude Code attaches by itself, such as a selection in your editor, may not be checked.</li><li>It does not replace updates, code review or good passwords.</li></ul></div></div></section>
 
 <section id="docs"><h2>Help</h2><ul class="links">
+<li><a href="https://www.youtube.com/shorts/LLTGze6lkDU"><b>Watch the video</b><span>See it work in 32 seconds, on YouTube.</span><i aria-hidden="true">↗</i></a></li>
 <li><a href="https://github.com/wakeawakee/ShieldVault#readme"><b>Full guide</b><span>Install, commands and how your data is handled.</span><i aria-hidden="true">↗</i></a></li>
 <li><a href="https://github.com/wakeawakee/ShieldVault/blob/main/SECURITY.md"><b>Report a problem</b><span>Found a hole? Tell us safely.</span><i aria-hidden="true">↗</i></a></li></ul>
 <details><summary>Does Claude get worse at its job?</summary><p>It works with a stand-in the way it works with any value. It can place it in a file or compare it. It just can't read or send the real one.</p></details>
@@ -154,7 +159,10 @@ PORT=3000</textarea></div>
 <details><summary>How do I remove it?</summary><p>Run claude plugin uninstall shieldvault@shieldvault in a terminal. Your project files stay as they are.</p></details>
 <details><summary>Is it made by Anthropic?</summary><p>No. ShieldVault is an independent, open plugin for Claude Code under the MIT license.</p></details></section>
 </main>
-<footer>ShieldVault is an independent project, not affiliated with Anthropic. <a href="https://github.com/wakeawakee/ShieldVault/issues">Ask a question</a><p style="margin-top:14px;max-width:none">This website counts visits and clicks for its owner, with no cookies and without storing IP addresses. It never records what you type.</p></footer>
+<footer><div class="foot"><div><span class="brand"><svg width="26" height="33" aria-hidden="true"><use href="#logo"/></svg>ShieldVault</span><p>Your AI writes the code. It never sees your keys.</p></div>
+<div><h3>On this page</h3><ul><li><a href="#try">Live demo</a></li><li><a href="#how">How it works</a></li><li><a href="#commands">Commands</a></li><li><a href="#shieldnet">ShieldNet</a></li><li><a href="#install">Install</a></li></ul></div>
+<div><h3>Elsewhere</h3><ul><li><a href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg>GitHub</a></li><li><a href="https://www.youtube.com/shorts/LLTGze6lkDU"><svg class="i" aria-hidden="true"><use href="#play"/></svg>Video</a></li><li><a href="https://github.com/wakeawakee/ShieldVault/issues">Ask a question</a></li><li><a href="https://github.com/wakeawakee/ShieldVault/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="https://github.com/wakeawakee/ShieldVault/blob/main/LICENSE">MIT license</a></li></ul></div></div>
+<p class="small">ShieldVault is an independent project, not affiliated with Anthropic.</p><p class="small">This website counts visits and clicks for its owner, with no cookies and without storing IP addresses. It never records what you type.</p></footer>
 </div>
 <button id="motion" hidden>Pause motion</button>
 <script>
@@ -170,14 +178,17 @@ document.getElementById('copy').onclick=async e=>{const b=e.currentTarget;try{aw
 <script>
 // Visit counter for the site owner: page opened, sections reached, buttons clicked, seconds spent. Never the text in the demo.
 if(location.hostname!=='wakeawakee.github.io'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
-const hit=(kind,what='',source='')=>{navigator.sendBeacon('/hit',JSON.stringify({kind,what,source}))}
+const queue=[];let timer=0,timed=false
+const send=()=>{clearTimeout(timer);timer=0;while(queue.length)navigator.sendBeacon('/hit',JSON.stringify(queue.splice(0,8)))}
+const hit=(kind,what='',source='')=>{queue.push({kind,what,source});if(kind==='view')send();else timer||=setTimeout(send,3000)}
 let from='';try{const h=new URL(document.referrer).hostname;if(h!==location.hostname)from=h}catch{}
-hit('view','',from)
+// A page the browser loads ahead of time counts only once somebody opens it.
+if(document.prerendering)document.addEventListener('prerenderingchange',()=>hit('view','',from),{once:true});else hit('view','',from)
 addEventListener('click',e=>{const t=e.target.closest?.('a,button,summary');if(t)hit('click',(t.dataset.hit||(t.querySelector('b')||t).textContent).trim().slice(0,60))})
 input.addEventListener('input',()=>hit('demo'),{once:true})
 const seen=new IntersectionObserver(list=>{for(const s of list)if(s.isIntersecting){seen.unobserve(s.target);hit('section',s.target.id)}},{rootMargin:'-45% 0px'})
 for(const s of document.querySelectorAll('section[id]'))seen.observe(s)
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')hit('time',String(Math.min(99999,Math.round(performance.now()/1000))))},{once:true})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;if(!timed){timed=true;hit('time',String(Math.min(99999,Math.round(performance.now()/1000))))}send()})}
 </script>
 <script type="module" src="scene.js"></script>
 </body></html>
