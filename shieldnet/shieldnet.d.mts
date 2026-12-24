@@ -13,6 +13,12 @@ export interface ShieldnetOptions {
   file?: string
   /** how often to save the file, in milliseconds (default 10000) */
   saveEvery?: number
+  /** where alerts are posted, e.g. a Slack or Discord webhook. A secret: prefer the SHIELDNET_ALERT_URL environment variable */
+  alert?: string
+  /** the app's name in alerts (default: SHIELDNET_NAME, else the server's name) */
+  name?: string
+  /** for a ShieldNet that stands in front of the app: resolves to whether the app is up */
+  check?: () => Promise<boolean>
   /** shieldnetFetch only: how to read the visitor's address on your platform */
   ip?: (request: Request, ...rest: any[]) => string | null | undefined
   /** true behind one proxy or load balancer, so visitors are told apart */

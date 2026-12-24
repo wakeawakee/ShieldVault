@@ -1,7 +1,7 @@
 // ShieldNet for any Node web app, without touching its code: Next.js, Fastify, Koa, Nuxt, SvelteKit, NestJS...
 //   node --import ./shieldnet-auto.mjs server.js
 // Settings come from the environment: SHIELDNET_PASSWORD, and optionally SHIELDNET_GUARD=1,
-// SHIELDNET_TRUST_PROXY=1 and SHIELDNET_FILE. Part of ShieldVault (MIT).
+// SHIELDNET_TRUST_PROXY=1, SHIELDNET_FILE and SHIELDNET_ALERT_URL. Part of ShieldVault (MIT).
 import http from 'node:http'
 import https from 'node:https'
 import { shieldnet } from './shieldnet.mjs'

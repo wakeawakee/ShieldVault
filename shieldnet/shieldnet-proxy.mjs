@@ -2,7 +2,7 @@
 // It stands in front of the app on this computer and passes every request on.
 //   PORT=8080 node shieldnet-proxy.mjs 8000        // visitors use 8080, the app listens on 127.0.0.1:8000
 // Settings come from the environment: SHIELDNET_PASSWORD, and optionally SHIELDNET_GUARD=1,
-// SHIELDNET_TRUST_PROXY=1 and SHIELDNET_FILE. Part of ShieldVault (MIT).
+// SHIELDNET_TRUST_PROXY=1, SHIELDNET_FILE and SHIELDNET_ALERT_URL. Part of ShieldVault (MIT).
 import { createServer, request } from 'node:http'
 import { connect } from 'node:net'
 import { shieldnet } from './shieldnet.mjs'
@@ -14,7 +14,13 @@ if (!Number.isInteger(app) || app < 1 || app > 65535 || app === Number(PORT)) {
   process.exit(1)
 }
 const trustProxy = SHIELDNET_TRUST_PROXY === '1'
-const net = shieldnet({ guard: SHIELDNET_GUARD === '1', trustProxy, file: SHIELDNET_FILE })
+/** Does the app accept connections? Asked every few seconds, so a stopped app is noticed without visitors. */
+const check = () => new Promise(done => {
+  const s = connect({ port: app, host: '127.0.0.1', timeout: 3000 })
+  const end = ok => { s.destroy(); done(ok) }
+  s.on('connect', () => end(true)); s.on('error', () => end(false)); s.on('timeout', () => end(false))
+})
+const net = shieldnet({ guard: SHIELDNET_GUARD === '1', trustProxy, file: SHIELDNET_FILE, check })
 
 /** The visitor's headers, with who they are and how they came. Claims from an unknown sender are replaced. */
 function headersFor(req) {

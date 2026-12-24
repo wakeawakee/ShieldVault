@@ -62,7 +62,7 @@ Protection runs by itself. When you want more, type one of these in Claude Code.
 | `/security redact <file>` | A copy that is safe to share |
 | `/security add-secret <NAME>` | A way to hand over a key without typing it in chat |
 | `/security launch-check` | A security review before your app goes live |
-| `/security shieldnet` | ShieldNet, a safety net for your app: visitor counts, attack guard and a private panel |
+| `/security shieldnet` | ShieldNet, monitoring for your app: visitors, errors, speed, server health, alerts, attack guard and a private panel |
 
 `/shieldvault` controls protection: `status`, `stats`, `report`, `pause`, `resume`, `policy`, `allow <word>` and `paste <file>`.
 

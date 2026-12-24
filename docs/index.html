@@ -149,10 +149,10 @@ PORT=3000</textarea></div>
 <p class="dim" style="margin-top:28px">Pause only when ShieldVault stops something you know is safe, and resume right after. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.</p></section>
 
 <section id="shieldnet"><div class="net"><div><h2>ShieldNet: a safety net for the app you ship</h2>
-<p class="dim">ShieldVault protects you while you build. ShieldNet watches the app after it goes live. It runs inside your own server, sends nothing anywhere, and Claude adds it only when you say yes.</p>
-<p class="dim">Open <b>/shieldnet</b> on your own site, enter your password, and see how many people visited today, who is on the site now, and who is poking around.</p>
+<p class="dim">ShieldVault protects you while you build. ShieldNet watches the app after it goes live. It runs inside your own server, sends nothing anywhere unless you turn on alerts, and Claude adds it only when you say yes.</p>
+<p class="dim">Open <b>/shieldnet</b> on your own site, enter your password, and see how many people visited today, what is slow or failing, how the server is doing, and who is poking around.</p>
 <ul><li>Counts visitors and keeps the last 30 days</li><li>Flags common attacks and scanners</li><li>With guard on, refuses attack tools, floods and probes for secret files</li><li>Leaves form contents, cookies and full visitor addresses out of its log</li></ul>
-<p class="dim">To add it, type <b>/security shieldnet</b> in Claude Code. Choose a password of 12 or more characters.</p><p class="dim">Made for Express, Next.js, Fastify, Koa, Hono, Bun and Deno, and it can stand in front of Python, PHP, Ruby or Go. It needs your own running server, so plain static sites and serverless hosting are not supported.</p></div>
+<p class="dim">To add it, tell Claude <b>use ShieldNet for monitoring</b>, or type <b>/security shieldnet</b>. Choose a password of 12 or more characters.</p><p class="dim">Made for Express, Next.js, Fastify, Koa, Hono, Bun and Deno, and it can stand in front of Python, PHP, Ruby or Go. It needs your own running server, so plain static sites and serverless hosting are not supported.</p></div>
 <div class="panel rise" role="img" aria-label="Drawing of the ShieldNet panel with made-up numbers: visitors today, people on the site now and suspicious requests, a traffic chart and a short activity list">
 <header><b>Traffic</b><span>Example with made-up numbers</span></header>
 <div class="nums"><div><b>312</b>Visitors today</div><div><b>9</b>On the site now</div><div><b>7</b>Suspicious</div></div>
