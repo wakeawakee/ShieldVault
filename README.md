@@ -66,6 +66,15 @@ Protection runs by itself. When you want more, type one of these in Claude Code.
 
 `/shieldvault` controls protection: `status`, `stats`, `report`, `pause`, `resume`, `policy`, `allow <word>` and `paste <file>`.
 
+### Pause and resume
+
+| Type this | What it does |
+|---|---|
+| `/shieldvault pause` | Turns protection off for this session. Claude sees real values, nothing is stopped, and stand-ins are not swapped back in files. The bar above your chat turns red so you don't forget. |
+| `/shieldvault resume` | Turns protection back on. You can also press **Resume** in the red bar. |
+
+Pause only when ShieldVault stops something you know is safe, and resume right after. Only you can type these commands, and other sessions stay protected. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.
+
 ## If something goes wrong
 
 - **An ordinary word is being hidden:** run `/shieldvault allow <word>`. Never use it for a real secret.
