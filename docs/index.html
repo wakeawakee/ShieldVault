@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/'+location.hash)</script>
+<script>
+// The opening plays once per tab, never for a link to a section or for people who prefer less motion.
+{let show=!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches;try{if(sessionStorage.opened)show=false;sessionStorage.opened=1}catch{}
+const go=()=>document.documentElement.classList.add('opening');if(show)document.prerendering?document.addEventListener('prerenderingchange',go,{once:true}):go()}
+</script>
 <link rel="canonical" href="https://shieldvault-dev.pages.dev/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ShieldVault: your AI writes the code. It never sees your keys.</title>
@@ -66,6 +71,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px;color:var(--dim);fon
 #motion{position:fixed;right:18px;bottom:18px;background:#1e1917e6;color:var(--ink);border:1px solid #6a564d;border-radius:99px;padding:10px 16px;font:500 14px inherit;font-family:inherit;cursor:pointer}#motion[hidden]{display:none}#motion:hover{border-color:var(--clay)}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){html:not(.still) .rise{animation:rise both linear;animation-timeline:view();animation-range:entry 0% entry 45%}}}
 @keyframes rise{from{opacity:.15;transform:translateY(46px)}}
+#open{display:none}.opening #open{display:block;position:fixed;inset:0;z-index:20;overflow:hidden;cursor:pointer;animation:gone 0s 2.35s forwards}
+#open>i{position:absolute;top:0;bottom:0;width:50.1%;background:radial-gradient(70vw 70vh at var(--x) 50%,#33201a,#14100f 70%)}#open>i:nth-child(1){--x:100%;left:0;border-right:1px solid #6a3a28;animation:left .8s 1.5s cubic-bezier(.75,0,.2,1) forwards}#open>i:nth-child(2){--x:0%;right:0;border-left:1px solid #6a3a28;animation:right .8s 1.5s cubic-bezier(.75,0,.2,1) forwards}
+.core{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:34px;animation:lift .45s 1.45s cubic-bezier(.5,0,.9,.4) forwards}.core svg{width:132px;height:169px;overflow:visible}
+.edge{fill:#c8623c00;stroke:var(--clay);stroke-width:.7;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s .05s cubic-bezier(.6,0,.2,1) forwards,fill .35s .6s forwards}
+.lock{opacity:0;animation:show .25s .65s forwards}.hasp{transform:translateY(-4px);animation:snap .16s 1s cubic-bezier(.6,0,1,.6) forwards}
+.ring{fill:none;stroke:var(--mint);stroke-width:.5;opacity:0;transform-origin:28px 29px;animation:ring .6s 1.12s ease-out}
+.core p{font:600 clamp(15px,4.4vw,20px) var(--mono);margin:0;color:var(--dim);white-space:pre;animation:show .3s both}.core p b{color:var(--clay);font-weight:600}.core p b.safe{color:var(--mint)}
+#skip{position:absolute;right:20px;bottom:20px;background:none;border:1px solid #6a564d;border-radius:99px;color:var(--ink);font:500 14px inherit;font-family:inherit;padding:10px 18px;cursor:pointer;animation:lift .3s 1.45s forwards}#skip:hover{border-color:var(--clay)}
+@keyframes gone{to{visibility:hidden}}@keyframes left{to{transform:translateX(-101%)}}@keyframes right{to{transform:translateX(101%)}}@keyframes lift{to{opacity:0;transform:scale(1.18)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fill{to{fill:#c8623c}}@keyframes show{from{opacity:0}to{opacity:1}}@keyframes snap{to{transform:none}}@keyframes ring{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(2.6)}}
+#menu{display:none}nav a[aria-current]{color:var(--clay)}
 @media(max-width:900px){
 body{font-size:17px}.wrap{padding:0 20px}nav{gap:18px;padding:12px 0}section{padding:76px 0}
 .hero{grid-template-columns:1fr;min-height:0}.hero .stage{order:-1;height:320px}
@@ -74,16 +89,25 @@ body{font-size:17px}.wrap{padding:0 20px}nav{gap:18px;padding:12px 0}section{pad
 #motion{position:absolute;top:76px;right:20px;bottom:auto}
 .net,.cols{grid-template-columns:1fr;gap:44px}.asks,.asks.two,.go{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot>:first-child{grid-column:1/-1}.vs thead{display:none}.vs tr{display:block;border-top:1px solid var(--line);padding:16px 0}.vs th,.vs td,.vs tbody th{display:block;width:auto;border:0;padding:4px 0}.vs td::before{content:attr(data-l) ": ";font-weight:600}.cmd{flex-direction:column}.install{padding:44px 20px}.links a{grid-template-columns:1fr auto;gap:4px 16px}.links span:nth-child(2){grid-row:2}
 }
-@media(max-width:760px){nav>a:not(.gh){display:none}}@media(max-width:359px){.gh span{display:none}}
+#pages{position:fixed;inset:66px 20px auto auto;margin:0;background:var(--panel);border:1px solid #6a564d;border-radius:14px;padding:8px;min-width:200px;box-shadow:0 20px 60px #000a}#pages a{display:block;padding:11px 14px;font-size:17px}
+@media(max-width:760px){nav>a:not(.gh){display:none}#menu{display:grid;place-items:center;width:44px;height:42px;background:none;border:1px solid #6a564d;border-radius:10px;color:var(--ink);cursor:pointer}}@media(max-width:359px){.gh span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="open"><i></i><i></i><div class="core" aria-hidden="true"><svg viewBox="10 6 36 46"><circle class="ring" cx="28" cy="29" r="22"/><path class="edge" pathLength="1" d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z"/><g class="lock"><path class="hasp" d="M24 27.500v-3.500a4 4 0 0 1 8 0v3.500" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="21.500" y="27" width="13" height="10" rx="2" fill="#fff"/></g></svg><p>API_KEY=<b id="key">sunflower-river</b></p></div><button id="skip">Skip</button></div>
+<script>
+if(document.documentElement.classList.contains('opening')){const box=document.getElementById('open'),key=document.getElementById('key'),raw=key.textContent,safe='[API_KEY_7f3a]',odd='#$%&@?!*+=<>'
+const end=()=>{clearInterval(tick);document.documentElement.classList.remove('opening');for(const e of ['keydown','wheel','touchmove'])removeEventListener(e,end);dispatchEvent(new Event('opened'))}
+const t0=performance.now(),tick=setInterval(()=>{const p=(performance.now()-t0-750)/480;if(p<0)return
+key.className=p>=1?'safe':'';key.textContent=p>=1?safe:[...safe].map((c,i)=>i<p*safe.length?c:raw[i]&&Math.random()>p?raw[i]:odd[Math.random()*odd.length|0]).join('')},40)
+box.onclick=end;for(const e of ['keydown','wheel','touchmove'])addEventListener(e,end,{passive:true});setTimeout(end,2350)}
+</script>
 <canvas id="scene" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="10 6 36 46"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></symbol><symbol id="github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="hide" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.5M6.3 7.7A15.600 15.600 0 0 0 2.500 12S6 18 12 18a9 9 0 0 0 4-.9M9.900 10a3 3 0 0 0 4.100 4.200"/></symbol><symbol id="restore" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9.500 14.500 12 17l2.500-2.500"/></symbol><symbol id="lend" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.200 11.800 20 3M16 7l3 3M13.500 9.500l2 2"/></symbol><symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/></symbol><symbol id="play" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9.200v5.600l5-2.800z"/></symbol></svg>
 <div class="wrap" id="top">
 <nav aria-label="Main"><b><a href="#top"><svg width="26" height="33" aria-hidden="true"><use href="#logo"/></svg>ShieldVault</a></b>
-<a href="#how">How it works</a><a href="#commands">Commands</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Help</a><a class="gh" aria-label="GitHub" data-hit="GitHub" href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a></nav>
+<a href="#how">How it works</a><a href="#commands">Commands</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Help</a><a class="gh" aria-label="GitHub" data-hit="GitHub" href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a><button id="menu" popovertarget="pages" aria-label="Menu"><svg class="i" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><div id="pages" popover><a href="#try">Live demo</a><a href="#how">How it works</a><a href="#commands">Commands</a><a href="#shieldnet">ShieldNet</a><a href="#install">Install</a><a href="#docs">Help</a></div></nav>
 <main>
 <div class="hero"><div>
 <h1>Your AI writes the code. It never sees your keys.</h1>
@@ -119,21 +143,21 @@ PORT=3000</textarea></div>
 
 <section id="commands"><h2>Ask it to check your work</h2>
 <p class="dim">Protection runs by itself. When you want more, type one of these in Claude Code.</p>
-<dl class="asks"><div><dt>/security audit</dt><dd>See what Claude can read and do in your project, and what to fix first.</dd></div><div><dt>/security launch-check</dt><dd>Review your web app before it goes live.</dd></div><div><dt>/security git-leaks</dt><dd>Find secrets that were ever committed, even deleted ones.</dd></div><div><dt>/security env-check</dt><dd>Check your settings files for live keys.</dd></div><div><dt>/security rotate</dt><dd>Replace a leaked key step by step.</dd></div><div><dt>/security redact</dt><dd>Make a copy of a file that is safe to share.</dd></div><div><dt>/security add-secret</dt><dd>Hand over a key without typing it in the chat.</dd></div><div><dt>/security precommit</dt><dd>Stop any commit that contains a secret.</dd></div><div><dt>/security shieldnet</dt><dd>Add a private traffic panel to your own app.</dd></div></dl>
+<dl class="asks"><div><dt>/security audit</dt><dd>See what Claude can read and do in your project, and what to fix first.</dd></div><div><dt>/security launch-check</dt><dd>Review your web app before it goes live.</dd></div><div><dt>/security git-leaks</dt><dd>Find secrets that were ever committed, even deleted ones.</dd></div><div><dt>/security env-check</dt><dd>Check your settings files for live keys.</dd></div><div><dt>/security rotate</dt><dd>Replace a leaked key step by step.</dd></div><div><dt>/security redact</dt><dd>Make a copy of a file that is safe to share.</dd></div><div><dt>/security add-secret</dt><dd>Hand over a key without typing it in the chat.</dd></div><div><dt>/security precommit</dt><dd>Stop any commit that contains a secret.</dd></div><div><dt>/security shieldnet</dt><dd>See visitors and stop attacks on your own app.</dd></div></dl>
 <h3 style="margin-top:44px">Pause and resume protection</h3>
 <dl class="asks two"><div><dt>/shieldvault pause</dt><dd>Turns protection off for this session. Claude sees real values and nothing is stopped. The bar above your chat turns red so you don't forget.</dd></div><div><dt>/shieldvault resume</dt><dd>Turns protection back on. You can also press Resume in the red bar.</dd></div></dl>
 <p class="dim" style="margin-top:28px">Pause only when ShieldVault stops something you know is safe, and resume right after. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.</p></section>
 
 <section id="shieldnet"><div class="net"><div><h2>ShieldNet: a safety net for the app you ship</h2>
-<p class="dim">ShieldVault protects you while you build. ShieldNet watches the app after it goes live. It is one file with no other packages, and Claude adds it only when you say yes.</p>
-<p class="dim">Open <b>/shieldnet</b> on your own site, enter your password, and see who is visiting, what is failing and who is poking around.</p>
-<ul><li>Flags common attacks and scanners</li><li>Only watches by default, so your app behaves as before</li><li>Can refuse suspicious requests when you turn that on</li><li>Leaves form contents, cookies and full visitor addresses out of its log</li></ul>
-<p class="dim">To add it, type <b>/security shieldnet</b> in Claude Code. Choose a password of 12 or more characters.</p></div>
-<div class="panel rise" role="img" aria-label="Drawing of the ShieldNet panel with made-up numbers: visits, failures and suspicious requests, a traffic chart and a short activity list">
+<p class="dim">ShieldVault protects you while you build. ShieldNet watches the app after it goes live. It runs inside your own server, sends nothing anywhere, and Claude adds it only when you say yes.</p>
+<p class="dim">Open <b>/shieldnet</b> on your own site, enter your password, and see how many people visited today, who is on the site now, and who is poking around.</p>
+<ul><li>Counts visitors and keeps the last 30 days</li><li>Flags common attacks and scanners</li><li>With guard on, refuses attack tools, floods and probes for secret files</li><li>Leaves form contents, cookies and full visitor addresses out of its log</li></ul>
+<p class="dim">To add it, type <b>/security shieldnet</b> in Claude Code. Choose a password of 12 or more characters.</p><p class="dim">Made for Express, Next.js, Fastify, Koa, Hono, Bun and Deno, and it can stand in front of Python, PHP, Ruby or Go. It needs your own running server, so plain static sites and serverless hosting are not supported.</p></div>
+<div class="panel rise" role="img" aria-label="Drawing of the ShieldNet panel with made-up numbers: visitors today, people on the site now and suspicious requests, a traffic chart and a short activity list">
 <header><b>Traffic</b><span>Example with made-up numbers</span></header>
-<div class="nums"><div><b>2,418</b>Requests</div><div><b>11</b>Failures</div><div><b>7</b>Suspicious</div></div>
+<div class="nums"><div><b>312</b>Visitors today</div><div><b>9</b>On the site now</div><div><b>7</b>Suspicious</div></div>
 <div class="bars"><i style="--h:34%"></i><i style="--h:41%"></i><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:55%"></i><i style="--h:71%"></i><i class="r" style="--h:96%"></i><i class="r" style="--h:88%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:63%"></i><i style="--h:49%"></i><i style="--h:45%"></i><i style="--h:53%"></i><i style="--h:47%"></i></div>
-<ul class="log"><li><span>GET</span><span>/products</span><span class="ok">200</span></li><li><span>POST</span><span>/orders</span><span class="ok">201</span></li><li><span>GET</span><span>/wp-login.php</span><span class="no">scanner</span></li><li><span>GET</span><span>/../../etc/passwd</span><span class="no">file snooping</span></li></ul></div></div></section>
+<ul class="log"><li><span>GET</span><span>/products</span><span class="ok">200</span></li><li><span>POST</span><span>/orders</span><span class="ok">201</span></li><li><span>GET</span><span>/wp-login.php</span><span class="no">flagged</span></li><li><span>GET</span><span>/.env</span><span class="no">refused</span></li></ul></div></div></section>
 
 <section id="install"><div class="install rise"><h2>Install in one line</h2><p class="dim">You need Claude Code and Node.js 20 or newer.</p>
 <div class="cmd"><pre id="cmd" tabindex="0">claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault</pre><button class="btn" id="copy" data-hit="Copy install command">Copy</button></div>
@@ -173,6 +197,10 @@ for(const line of input.value.split('\n')){const m=/^(\s*[A-Z_]*(PASSWORD|KEY|SE
 const put=(before,type,value,after)=>{const k=document.createElement('mark');k.textContent='['+type+'_'+id(value,7)+']';out.append(before,k,after,'\n')}
 if(m)put(m[1],/KEY/i.test(m[2])?'API_KEY':'SECRET',m[3],'');else if(e)put(e[1],'EMAIL',e[2],e[3]);else out.append(line+'\n')}}
 input.addEventListener('input',draw);draw()
+document.getElementById('pages').onclick=e=>{if(e.target.closest('a'))e.currentTarget.hidePopover()}
+// Mark the part of the page being read.
+{const links=[...document.querySelectorAll('nav>a[href^="#"]')],spy=new IntersectionObserver(list=>{for(const s of list)if(s.isIntersecting)for(const a of links)a.hash==='#'+s.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')},{rootMargin:'-45% 0px -54%'})
+for(const s of document.querySelectorAll('section[id],.hero'))spy.observe(s)}
 document.getElementById('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>{b.textContent='Copy'},2000)}
 </script>
 <script>
