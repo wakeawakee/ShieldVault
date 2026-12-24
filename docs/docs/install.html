@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/install'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install and update | ShieldVault docs</title><meta name="description" content="Set up ShieldVault, check that it is on, update it, or remove it.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/install">
+<meta property="og:title" content="Install and update | ShieldVault docs"><meta property="og:description" content="Set up ShieldVault, check that it is on, update it, or remove it."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install" aria-current="page">Install and update</a></li><li><a href="/docs/how-it-works">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Start here</p><h1>Install and update</h1><p class="about">Set up ShieldVault, check that it is on, update it, or remove it.</p>
+<h2 id="what-you-need"><a href="#what-you-need">What you need</a></h2>
+<ul><li>Claude Code, in the terminal, the desktop app or VS Code.</li><li>Node.js 20 or newer. Type <code>node -v</code> to see yours.</li></ul>
+<p>It works on Mac, Windows and Linux.</p>
+<h2 id="install"><a href="#install">Install</a></h2>
+<p>Run this in a terminal:</p>
+<div class="code"><pre tabindex="0"><code>claude plugin marketplace add wakeawakee/ShieldVault &amp;&amp; claude plugin install shieldvault@shieldvault</code></pre><button type="button" class="copy">Copy</button></div>
+<p>Then <strong>start a new Claude Code session</strong>. Plugins load when a session starts, so an open one will not have it yet.</p>
+<h2 id="check-that-it-is-on"><a href="#check-that-it-is-on">Check that it is on</a></h2>
+<p>Look above the chat box. You should see the ShieldVault bar with a green <strong>On</strong>. For a fuller check, type:</p>
+<div class="code"><pre tabindex="0"><code>/shieldvault status</code></pre><button type="button" class="copy">Copy</button></div>
+<p>If the bar is red or missing, go to <a href="/docs/troubleshooting">Troubleshooting</a>.</p>
+<h2 id="try-it"><a href="#try-it">Try it</a></h2>
+<ol><li>Put a made-up password in a <code>.env</code> file, for example <code>DB_PASSWORD=blue-lantern-42</code>.</li><li>Ask Claude: <em>&quot;What is in my .env file?&quot;</em></li><li>Claude answers with a stand-in. Your file still holds the real value.</li><li>Type <code>/shieldvault proof</code> to see what Claude received.</li></ol>
+<h2 id="update"><a href="#update">Update</a></h2>
+<p>Paste this into Claude Code and approve the command:</p>
+<div class="code"><pre tabindex="0"><code>Update my ShieldVault plugin to the latest version. Run: claude plugin marketplace update shieldvault &amp;&amp; claude plugin update shieldvault@shieldvault</code></pre><button type="button" class="copy">Copy</button></div>
+<p>Start a new session afterwards. The <a href="https://github.com/wakeawakee/ShieldVault/blob/main/CHANGELOG.md">changelog</a> lists what changed.</p>
+<h2 id="remove"><a href="#remove">Remove</a></h2>
+<div class="code"><pre tabindex="0"><code>claude plugin uninstall shieldvault@shieldvault</code></pre><button type="button" class="copy">Copy</button></div>
+<p>Your project files stay as they are, with their real values.</p>
+<nav class="turn" aria-label="More pages"><a href="/docs/"><span>Before</span>Introduction</a><a class="next" href="/docs/how-it-works"><span>Next</span>How it works</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#check-that-it-is-on">Check that it is on</a></li><li><a href="#try-it">Try it</a></li><li><a href="#update">Update</a></li><li><a href="#remove">Remove</a></li></ul></nav></div></body></html>

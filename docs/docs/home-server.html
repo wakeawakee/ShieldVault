@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/home-server'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home servers and your network | ShieldVault docs</title><meta name="description" content="Let Claude look after your own machines without friction.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/home-server">
+<meta property="og:title" content="Home servers and your network | ShieldVault docs"><meta property="og:description" content="Let Claude look after your own machines without friction."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install">Install and update</a></li><li><a href="/docs/how-it-works">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server" aria-current="page">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Using it</p><h1>Home servers and your network</h1><p class="about">Let Claude look after your own machines without friction.</p>
+<p>Your own machines are not strangers. ShieldVault lets Claude work with them freely and still keeps the real values out of the chat.</p>
+<h2 id="what-counts-as-yours"><a href="#what-counts-as-yours">What counts as yours</a></h2>
+<ul><li><code>localhost</code> and everything else on this computer</li><li>private network addresses, such as <code>192.168.1.20</code> or <code>10.0.0.5</code></li><li>names ending in <code>.local</code>, and Tailscale addresses</li><li>servers you had already used with SSH before the session began</li></ul>
+<h2 id="what-this-looks-like"><a href="#what-this-looks-like">What this looks like</a></h2>
+<p>You ask Claude to call your smart home. It writes:</p>
+<div class="code"><pre tabindex="0"><code>curl -H &quot;Authorization: Bearer [SECRET_k2x9]&quot; http://homeassistant.local:8123/api/states</code></pre><button type="button" class="copy">Copy</button></div>
+<p>The command runs with your real token. Your lights answer. Claude sees the reply, and the token stays a stand-in.</p>
+<p>These run without a question too:</p>
+<div class="code"><pre tabindex="0"><code>scp .env pi@192.168.1.20:/srv/app/.env
+ssh myserver &quot;cd /srv/app &amp;&amp; docker compose up -d&quot;
+rsync -avz ./ pi@raspberrypi.local:/srv/app/</code></pre><button type="button" class="copy">Copy</button></div>
+<h2 id="new-servers"><a href="#new-servers">New servers</a></h2>
+<p>The first time you use a new server in the middle of a session, ShieldVault asks once. From the next session on, it knows the server. This is on purpose: otherwise a tricked agent could add its own server to your list and send your files there.</p>
+<nav class="turn" aria-label="More pages"><a href="/docs/everyday"><span>Before</span>Everyday use</a><a class="next" href="/docs/commands"><span>Next</span>Commands</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-counts-as-yours">What counts as yours</a></li><li><a href="#what-this-looks-like">What this looks like</a></li><li><a href="#new-servers">New servers</a></li></ul></nav></div></body></html>

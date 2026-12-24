@@ -5,7 +5,7 @@ argument-hint: "[show|setup]"
 ---
 # Guardrails
 
-ShieldVault's built-in guardrails are always on: tokenize sensitive output, restore only into approved project files, deny network egress of protected values, block typed secrets, block commits that add credentials.
+ShieldVault's built-in guardrails are always on: tokenize sensitive output, restore only into approved project files, ask the user before a protected value goes to an outside address or a real key is committed, and swap out secrets typed in the chat.
 
 **show** (default): run `/shieldvault policy` and read `.shieldvault/policy.yaml` if it exists. Explain each rule in plain words, and which ones are not trusted yet (a project policy can only tighten until the user runs `/shieldvault policy trust`).
 

@@ -17,8 +17,17 @@ Read the code and report. Change nothing until the user picks a fix.
    - **Money and webhooks:** prices come from the server; webhook signatures are verified.
    - **AI features:** text from users or web pages is treated as data; the model cannot act without a server-side permission check; usage is capped.
    - **Production:** debug output off, errors do not show internals, dependencies have no known serious holes (use the project's own audit command). Call `shield_scan` with `check: "packages"` for installed packages that behave like key stealers. A package name nobody on the project recognises may be invented: check its page and age.
-4. Mark each finding **confirmed** (you can point to the line and say how it is abused) or **to verify**. Do not pad the list.
-5. If the app has its own supported server and no traffic monitoring, mention `/security shieldnet` once.
+4. If the user expects many people, or asks about scale, production systems or a number of users, also check what breaks first under load. Report these apart from the security findings:
+   - **Database:** every list has a page size; fields that are searched or joined have an index; no query runs once per row of a list; connections are pooled and capped.
+   - **State:** sign-ins, uploads and counters do not live in one server's memory or disk, so a second server can be added.
+   - **Slow work:** emails, image work, reports and AI calls run in a queue, not while a visitor waits; calls to other services have a time limit and retry safely.
+   - **Doing it twice:** payments, orders and webhooks survive being sent again without a second charge.
+   - **Limits per user:** not only per address; anything that costs money has a ceiling and an alert.
+   - **Keys:** production keys differ from development keys, live in the host's secret store, carry the fewest rights, and can be replaced without downtime.
+   - **Recovery:** backups exist and a restore was tried; a deploy can be undone; errors and answer times are watched.
+   Say which numbers you could not measure. Do not promise a number of users the app can carry: that takes a load test.
+5. Mark each finding **confirmed** (you can point to the line and say how it is abused) or **to verify**. Do not pad the list.
+6. If the app has its own supported server and no traffic monitoring, mention `/security shieldnet` once.
 
 End with what you did not check. Never say an app is unhackable or fully secure: this is a review, not a penetration test.
 

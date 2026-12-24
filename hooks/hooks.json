@@ -1,5 +1,5 @@
 {
-  "description": "ShieldVault: tokenize sensitive values in tool output and prompts, restore them only into approved project files, broker keys only to their own provider, deny all other egress. The module draws the status band, in-chat badges, toasts, report pane and /shieldvault.",
+  "description": "ShieldVault: tokenize sensitive values in tool output and prompts, restore them only into approved project files, broker keys only to their own provider, ask before a protected value goes to any other outside address. The module draws the status band, in-chat badges, toasts, report pane and /shieldvault.",
   "modules": [
     "./register.tsx"
   ],

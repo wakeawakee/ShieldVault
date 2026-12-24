@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/settings'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings and team rules | ShieldVault docs</title><meta name="description" content="Change what is hidden, where values may go, and which names your team uses.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/settings">
+<meta property="og:title" content="Settings and team rules | ShieldVault docs"><meta property="og:description" content="Change what is hidden, where values may go, and which names your team uses."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install">Install and update</a></li><li><a href="/docs/how-it-works">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings" aria-current="page">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Using it</p><h1>Settings and team rules</h1><p class="about">Change what is hidden, where values may go, and which names your team uses.</p>
+<p>The defaults suit most projects. If you need something else, write it in a small file called a policy.</p>
+<h2 id="where-the-file-goes"><a href="#where-the-file-goes">Where the file goes</a></h2>
+<ul><li><strong>For one project:</strong> <code>.shieldvault/policy.yaml</code> in the project folder. You can commit it, so your team shares it.</li><li><strong>For all your projects:</strong> type <code>/shieldvault policy</code> to see the path of your personal file.</li></ul>
+<h2 id="make-it-stricter"><a href="#make-it-stricter">Make it stricter</a></h2>
+<p>These work at once, in any project:</p>
+<div class="code"><pre tabindex="0"><code># files that must never receive a real value
+never_restore:
+  - &quot;**/fixtures/**&quot;
+  - &quot;public/**&quot;
+
+# other programs of yours that reach the internet
+network_commands_extra: [&quot;httpie&quot;, &quot;xh&quot;]
+
+# never lend a key, not even to its own company
+broker: false</code></pre><button type="button" class="copy">Copy</button></div>
+<h2 id="hide-your-own-kind-of-data"><a href="#hide-your-own-kind-of-data">Hide your own kind of data</a></h2>
+<p>Employee numbers, customer codes, project names: anything with a pattern.</p>
+<div class="code"><pre tabindex="0"><code>custom_detectors:
+  - type: EMPLOYEE_ID
+    pattern: &quot;EMP-[0-9]{6}&quot;
+    secret: false</code></pre><button type="button" class="copy">Copy</button></div>
+<p>Claude then reads <code>[EMPLOYEE_ID_k3f9]</code>.</p>
+<h2 id="lend-keys-to-another-company"><a href="#lend-keys-to-another-company">Lend keys to another company</a></h2>
+<div class="code"><pre tabindex="0"><code>broker_bindings:
+  - prefix: &quot;acme_live_&quot;
+    hosts: [&quot;api.acme.example&quot;]</code></pre><button type="button" class="copy">Copy</button></div>
+<p>Keys that start with <code>acme_live_</code> now work with that address and no other.</p>
+<h2 id="trusting-a-project-s-rules"><a href="#trusting-a-project-s-rules">Trusting a project's rules</a></h2>
+<p>A project's policy can always make protection stricter. Custom patterns, lending and anything that loosens protection wait until you type:</p>
+<div class="code"><pre tabindex="0"><code>/shieldvault policy trust</code></pre><button type="button" class="copy">Copy</button></div>
+<p>Whoever controls a repository controls its policy file, so read the file before you trust it. If it changes later, you are asked to trust it again.</p>
+<aside class="note"><b>Good to know</b><p>Is an ordinary word being hidden? You do not need a policy for that. Type <code>/shieldvault allow</code> and the word.</p></aside>
+<nav class="turn" aria-label="More pages"><a href="/docs/commands"><span>Before</span>Commands</a><a class="next" href="/docs/building"><span>Next</span>Building safer apps</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#where-the-file-goes">Where the file goes</a></li><li><a href="#make-it-stricter">Make it stricter</a></li><li><a href="#hide-your-own-kind-of-data">Hide your own kind of data</a></li><li><a href="#lend-keys-to-another-company">Lend keys to another company</a></li><li><a href="#trusting-a-project-s-rules">Trusting a project's rules</a></li></ul></nav></div></body></html>

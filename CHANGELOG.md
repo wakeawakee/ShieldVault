@@ -2,6 +2,17 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.11.0
+
+- **Claude works as usual:** builds, combined commands and copies to your own server or home network run without questions.
+- **Asks instead of refusing:** when a key or personal data is about to go to an outside address, you get one question that says what and where. Turning ShieldVault off and opening its vault stay closed to Claude.
+- **Commits:** a secret file that Git ignores is now also noticed when it is added by force.
+- **You see what was captured:** a short note appears under the step, such as "Captured 1 API key, 2 emails".
+- **A calmer bar:** one plain sentence, three buttons, no overlapping words.
+- **[Docs](https://shieldvault-dev.pages.dev/docs/)** on the website, and Pip, a small guide bot that answers questions by text or voice.
+- **ShieldNet for busy apps:** visitor counts keep going past 100,000 a day, and a crowd can no longer hide a flood.
+- **`/security launch-check`** also looks at what breaks first when many people arrive.
+
 ## 1.10.0
 
 - **See the proof:** `/shieldvault proof` shows how often Claude received a stand-in and how often a real value.

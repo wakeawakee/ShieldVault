@@ -19,6 +19,8 @@ export type Snapshot = {
   restored: number
   brokered: number
   blockedCount: number
+  /** times the person was asked before something left */
+  asked: number
   failClosed: number
   failReasons: string[]
   lastEvent: string

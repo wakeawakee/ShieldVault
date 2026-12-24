@@ -18,6 +18,7 @@ ShieldVault is a free plugin for Claude Code. It swaps passwords, API keys and c
   <a href="https://shieldvault-dev.pages.dev/"><b>See how it works</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#commands">Commands</a> ·
+  <a href="https://shieldvault-dev.pages.dev/docs/">Docs</a> ·
   <a href="#how-it-is-built-and-tested">Testing</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#contributing">Contributing</a>
@@ -52,7 +53,7 @@ To remove ShieldVault, run `claude plugin uninstall shieldvault@shieldvault`.
 - **Hides** secrets in files, command output, errors and your own messages.
 - **Restores** the real value when Claude writes a stand-in into an approved project file.
 - **Lends** a key to its own provider, so a Stripe key works with Stripe and nowhere else.
-- **Stops** a protected value headed anywhere else, and says why.
+- **Asks** you before a protected value goes to an outside address, and says what and where.
 - **Points out** common security mistakes as Claude writes them, so they are fixed before your app goes live.
 
 ## The same work, with far less risk
@@ -61,8 +62,8 @@ To remove ShieldVault, run `claude plugin uninstall shieldvault@shieldvault`.
 |---|---|---|
 | Claude opens your settings file | It reads every password in it | It reads stand-ins |
 | An error message prints a key | The key lands in the chat | The key is swapped out first |
-| A web page tricks Claude into sending your keys | The keys can leave | The call is refused, and you see why |
-| Claude is about to commit a key | It goes into your history | The commit is stopped |
+| A web page tricks Claude into sending your keys | The keys can leave | It waits, and you decide |
+| Claude is about to commit a key | It goes into your history | You are asked before it is saved |
 | Claude leaves a database open to everyone | You find out when someone else does | Claude is told right away and can fix it |
 
 ## Commands
@@ -104,10 +105,10 @@ Or ask Claude to write out the exact key you gave it. It can only answer with th
 
 | Type this | What it does |
 |---|---|
-| `/shieldvault pause` | Turns protection off for this session. Claude sees real values, nothing is stopped, and stand-ins are not swapped back in files. The bar above your chat turns red so you don't forget. |
+| `/shieldvault pause` | Turns protection off for this session. Claude sees real values, nothing is checked, and stand-ins are not swapped back in files. The bar above your chat turns red so you don't forget. |
 | `/shieldvault resume` | Turns protection back on. You can also press **Resume** in the red bar. |
 
-Pause only when ShieldVault stops something you know is safe, and resume right after. Only you can type these commands, and other sessions stay protected. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.
+You should rarely need this. Pause only for something you know is safe, and resume right after. Only you can type these commands, and other sessions stay protected. A new session always starts protected. Resuming can't take back what Claude saw during the pause, so don't open files with keys while paused.
 
 ## Mistakes AI agents make
 
@@ -130,7 +131,8 @@ This does not replace a security review. Patterns cannot tell whether a visitor 
 ## If something goes wrong
 
 - **An ordinary word is being hidden:** run `/shieldvault allow <word>`. Never use it for a real secret.
-- **A harmless action was refused:** read the reason under the action. You can run the command yourself, or use `/shieldvault pause` for this session. While paused, nothing is protected.
+- **ShieldVault asked about something harmless:** choose Allow. You won't be asked about the same thing again in this session.
+- **More help:** see [Troubleshooting](https://shieldvault-dev.pages.dev/docs/troubleshooting) in the docs.
 - **A real secret reached Claude:** treat it as leaked and run `/security rotate`.
 
 ## Privacy and data handling
@@ -175,7 +177,7 @@ It works with a stand-in the way it works with any value. It can place it in a f
 <details>
 <summary><b>Will it get in the way while I build?</b></summary>
 
-It is made to stay quiet. You can run your app, test it on `localhost` and install packages as usual. If it refuses something harmless, please [tell us](https://github.com/wakeawakee/ShieldVault/issues): fixing false alarms comes first.
+It is made to stay quiet. You can run your app, test it on `localhost`, install packages and copy it to your own server as usual. When a real secret is about to go to an outside address, you get one question. If it asks about something harmless, please [tell us](https://github.com/wakeawakee/ShieldVault/issues): fixing false alarms comes first.
 
 </details>
 
@@ -203,7 +205,7 @@ Mac, Windows and Linux: anything that runs Claude Code and Node.js 20 or newer. 
 <details>
 <summary><b>What is the difference from ShieldVault Security Skills?</b></summary>
 
-The skills plugin in Claude's plugin directory checks your project and gives advice. This one also hides your keys and stops leaks while you work. You can use both.
+The skills plugin in Claude's plugin directory checks your project and gives advice. This one also hides your keys and guards against leaks while you work. You can use both.
 
 </details>
 
@@ -218,7 +220,7 @@ No. ShieldVault is an independent plugin for Claude Code.
 
 Contributions are welcome, and you don't need to write code to help.
 
-- **Report a false alarm:** tell us which ordinary word or harmless action was stopped.
+- **Report a false alarm:** tell us which ordinary word was hidden, or which harmless action it asked about.
 - **Report a miss:** tell us what kind of secret got through. Describe its shape and **never paste a real one**.
 - **Suggest an idea:** a new command, a provider to support, or anything that was confusing.
 - **Improve the words:** pull requests for this README, the website text and the skills in `skills/` and `listing/` are welcome.

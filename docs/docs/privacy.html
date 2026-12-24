@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/privacy'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy and your data | ShieldVault docs</title><meta name="description" content="What is read, what is stored, and what never leaves your computer.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/privacy">
+<meta property="og:title" content="Privacy and your data | ShieldVault docs"><meta property="og:description" content="What is read, what is stored, and what never leaves your computer."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install">Install and update</a></li><li><a href="/docs/how-it-works">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy" aria-current="page">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Trust</p><h1>Privacy and your data</h1><p class="about">What is read, what is stored, and what never leaves your computer.</p>
+<p><strong>ShieldVault sends us nothing.</strong> The plugin has no account and no tracking, and makes no network requests of its own.</p>
+<h2 id="what-it-reads"><a href="#what-it-reads">What it reads</a></h2>
+<p>Your project's <code>.env</code> files, environment variables with secret-looking names, your messages, and what goes in and out of Claude's tools. It has to read these to protect them.</p>
+<h2 id="what-it-stores"><a href="#what-it-stores">What it stores</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">How long</th></tr></thead><tbody><tr><td>The vault with real values, encrypted</td><td>On your computer, in Claude Code's plugin folder</td><td>Until the session ends</td></tr><tr><td>A log with times, types and counts, never a value</td><td>The same place</td><td>Until you delete it</td></tr><tr><td>Words you allowed and policies you trusted</td><td>The same place</td><td>Until you delete them</td></tr></tbody></table></div>
+<h2 id="what-it-changes"><a href="#what-it-changes">What it changes</a></h2>
+<ul><li>What Claude sees: secrets become stand-ins.</li><li>Files and commands Claude writes: stand-ins become real values where they belong.</li><li>Calls to a key's own company: the real key is added to that one call.</li></ul>
+<p>It never approves an action for you. Claude Code's own permission questions work as before.</p>
+<h2 id="what-claude-s-side-receives"><a href="#what-claude-s-side-receives">What Claude's side receives</a></h2>
+<p>Claude Code sends your conversation to the AI model, as it always does. With ShieldVault, that conversation holds stand-ins in place of the values it recognised.</p>
+<h2 id="this-website"><a href="#this-website">This website</a></h2>
+<p>The website counts visits and clicks, without cookies and without storing IP addresses. It never records what you type.</p>
+<nav class="turn" aria-label="More pages"><a href="/docs/limits"><span>Before</span>What it can and can't do</a><a class="next" href="/docs/troubleshooting"><span>Next</span>Troubleshooting</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-stores">What it stores</a></li><li><a href="#what-it-changes">What it changes</a></li><li><a href="#what-claude-s-side-receives">What Claude's side receives</a></li><li><a href="#this-website">This website</a></li></ul></nav></div></body></html>

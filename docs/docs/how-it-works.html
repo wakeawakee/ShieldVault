@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/how-it-works'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works | ShieldVault docs</title><meta name="description" content="The life of one key, from your settings file to the place it is used.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/how-it-works">
+<meta property="og:title" content="How it works | ShieldVault docs"><meta property="og:description" content="The life of one key, from your settings file to the place it is used."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install">Install and update</a></li><li><a href="/docs/how-it-works" aria-current="page">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Start here</p><h1>How it works</h1><p class="about">The life of one key, from your settings file to the place it is used.</p>
+<p>ShieldVault sits between your computer and Claude. It checks what goes in and what comes out. All of it happens on your machine.</p>
+<h2 id="1-it-hides"><a href="#1-it-hides">1. It hides</a></h2>
+<p>You ask Claude to fix a payment bug. Claude opens your settings file.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Your file says</th><th scope="col">Claude reads</th></tr></thead><tbody><tr><td><code>PAYMENT_KEY=demo-8815-orchid</code></td><td><code>PAYMENT_KEY=[API_KEY_7f3a]</code></td></tr></tbody></table></div>
+<p>The same happens in command output, error messages and the messages you type yourself. The real value goes into an encrypted vault on your computer.</p>
+<h2 id="2-it-puts-back"><a href="#2-it-puts-back">2. It puts back</a></h2>
+<p>Claude writes a new settings file and uses <code>[API_KEY_7f3a]</code> in it. What lands on your disk is the real key, so your app starts normally.</p>
+<p>The same goes for commands on your own computer and network. Claude writes the stand-in, the command runs with the real value, and Claude gets the answer with the value hidden again.</p>
+<h2 id="3-it-lends"><a href="#3-it-lends">3. It lends</a></h2>
+<p>A Stripe key works with Stripe. A GitHub token works with GitHub. When Claude calls the company a key belongs to, ShieldVault adds the real key to that one call. This is built in for Stripe, OpenAI, Anthropic, GitHub, Slack and SendGrid.</p>
+<h2 id="4-it-asks"><a href="#4-it-asks">4. It asks</a></h2>
+<p>Something real is about to leave for an address ShieldVault does not know. You get one question that says what would be sent and where. You decide.</p>
+<aside class="note"><b>Good to know</b><p>ShieldVault does not use an AI model of its own. It follows fixed rules, so it cannot be sweet-talked, and it adds about a tenth of a second to each step.</p></aside>
+<h2 id="see-the-proof"><a href="#see-the-proof">See the proof</a></h2>
+<p>Type <code>/shieldvault proof</code>. It goes through Claude Code's own record of your chat and counts how often Claude received each stand-in, and how often the real value:</p>
+<div class="code"><pre tabindex="0"><code>✓ Claude received none of your 2 real values in this chat.
+
+Stand-in         Claude got it in    Claude got the real value in
+[API_KEY_zy2c]   4 messages          never
+[SECRET_z7po]    3 messages          never</code></pre><button type="button" class="copy">Copy</button></div>
+<nav class="turn" aria-label="More pages"><a href="/docs/install"><span>Before</span>Install and update</a><a class="next" href="/docs/everyday"><span>Next</span>Everyday use</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-it-hides">1. It hides</a></li><li><a href="#2-it-puts-back">2. It puts back</a></li><li><a href="#3-it-lends">3. It lends</a></li><li><a href="#4-it-asks">4. It asks</a></li><li><a href="#see-the-proof">See the proof</a></li></ul></nav></div></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/shieldnet'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShieldNet | ShieldVault docs</title><meta name="description" content="Monitoring and a safety net for the app you put online.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/shieldnet">
+<meta property="og:title" content="ShieldNet | ShieldVault docs"><meta property="og:description" content="Monitoring and a safety net for the app you put online."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install">Install and update</a></li><li><a href="/docs/how-it-works">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet" aria-current="page">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Going live</p><h1>ShieldNet</h1><p class="about">Monitoring and a safety net for the app you put online.</p>
+<p>ShieldVault protects you while you build. ShieldNet takes over when the app is live. It runs inside your own server and gives you a private panel at <code>/shieldnet</code> on your own site.</p>
+<h2 id="add-it"><a href="#add-it">Add it</a></h2>
+<p>Tell Claude, in your own words:</p>
+<div class="code"><pre tabindex="0"><code>Use ShieldNet for monitoring in this app</code></pre><button type="button" class="copy">Copy</button></div>
+<p>It works with Express, Next.js, Fastify, Koa, Hono, Bun and Deno, and can stand in front of apps in Python, PHP, Ruby or Go. It needs a server that keeps running, so plain static sites and serverless hosting are not supported.</p>
+<h2 id="open-the-panel"><a href="#open-the-panel">Open the panel</a></h2>
+<ol><li>Set <code>SHIELDNET_PASSWORD</code> on your server, with 12 characters or more. Without it, the panel does not exist.</li><li>Restart the app and open <code>https://your-site/shieldnet</code>.</li><li>Type any user name, and your password.</li></ol>
+<h2 id="what-you-see"><a href="#what-you-see">What you see</a></h2>
+<p>First, whether anything needs you. Then visitors, busiest pages, errors, slow answers, server health and suspicious requests. Click a problem to see the exact requests behind it, and press <strong>Copy request for Claude Code</strong> to get help fixing it.</p>
+<h2 id="for-production"><a href="#for-production">For production</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">You want</th><th scope="col">Do this</th></tr></thead><tbody><tr><td>A message when something breaks</td><td>Set <code>SHIELDNET_ALERT_URL</code> to a Slack or Discord webhook</td></tr><tr><td>To know when the whole server is down</td><td>Point a free uptime checker at <code>/shieldnet/health</code></td></tr><tr><td>Everything in Grafana or Datadog</td><td>Let it read <code>/shieldnet/metrics</code> with your panel password</td></tr><tr><td>A history that survives restarts</td><td>Set the <code>file</code> option</td></tr><tr><td>Attack tools and floods turned away</td><td>Set <code>guard: true</code></td></tr></tbody></table></div>
+<h2 id="what-it-leaves-out"><a href="#what-it-leaves-out">What it leaves out</a></h2>
+<p>The log holds no form contents, no cookies and no full visitor addresses. Nothing leaves your server unless you turn on alerts or let another tool read the metrics.</p>
+<aside class="note"><b>Good to know</b><p>ShieldNet looks at the address of each request, not at form contents. It is a safety net, not a full firewall.</p></aside>
+<nav class="turn" aria-label="More pages"><a href="/docs/building"><span>Before</span>Building safer apps</a><a class="next" href="/docs/scale"><span>Next</span>Large and busy systems</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add-it">Add it</a></li><li><a href="#open-the-panel">Open the panel</a></li><li><a href="#what-you-see">What you see</a></li><li><a href="#for-production">For production</a></li><li><a href="#what-it-leaves-out">What it leaves out</a></li></ul></nav></div></body></html>

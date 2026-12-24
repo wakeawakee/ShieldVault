@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/docs/troubleshooting'+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting | ShieldVault docs</title><meta name="description" content="Quick fixes for the things people run into.">
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/docs/troubleshooting">
+<meta property="og:title" content="Troubleshooting | ShieldVault docs"><meta property="og:description" content="Quick fixes for the things people run into."><meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/docs/docs.css"><script src="/docs/docs.js" defer></script></head>
+<body><a class="skip" href="#content">Skip to the text</a>
+<header><a class="brand" href="/"><svg width="24" height="30" viewBox="10 6 36 46" aria-hidden="true"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>ShieldVault</a><a class="here" href="/docs/">Docs</a>
+<div class="find"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" aria-controls="hits"><kbd aria-hidden="true">/</kbd><div id="hits" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+<a class="gh" href="https://github.com/wakeawakee/ShieldVault">GitHub</a><button id="menu" aria-expanded="false" aria-controls="side">Menu</button></header>
+<div class="page"><nav id="side" aria-label="Documentation"><h2>Start here</h2><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/install">Install and update</a></li><li><a href="/docs/how-it-works">How it works</a></li></ul><h2>Using it</h2><ul><li><a href="/docs/everyday">Everyday use</a></li><li><a href="/docs/home-server">Home servers and your network</a></li><li><a href="/docs/commands">Commands</a></li><li><a href="/docs/settings">Settings and team rules</a></li></ul><h2>Going live</h2><ul><li><a href="/docs/building">Building safer apps</a></li><li><a href="/docs/shieldnet">ShieldNet</a></li><li><a href="/docs/scale">Large and busy systems</a></li></ul><h2>Trust</h2><ul><li><a href="/docs/limits">What it can and can't do</a></li><li><a href="/docs/privacy">Privacy and your data</a></li></ul><h2>Help</h2><ul><li><a href="/docs/troubleshooting" aria-current="page">Troubleshooting</a></li><li><a href="/docs/faq">Questions and answers</a></li></ul></nav>
+<main id="content"><p class="crumb">Help</p><h1>Troubleshooting</h1><p class="about">Quick fixes for the things people run into.</p>
+<h2 id="there-is-no-bar-above-the-chat"><a href="#there-is-no-bar-above-the-chat">There is no bar above the chat</a></h2>
+<p>Start a new session. Plugins load only at the start. Then check that <code>node -v</code> shows 20 or newer, and that <code>claude plugin list</code> shows ShieldVault as enabled.</p>
+<h2 id="the-bar-is-red"><a href="#the-bar-is-red">The bar is red</a></h2>
+<p><strong>Paused</strong> means protection was turned off for this session. Press <strong>Resume</strong> or type <code>/shieldvault resume</code>. A paused session stays paused when you open it again; a new one starts protected.</p>
+<p><strong>Off</strong> means ShieldVault could not start. Install Node.js 20 or newer and start a new session.</p>
+<h2 id="an-ordinary-word-is-being-hidden"><a href="#an-ordinary-word-is-being-hidden">An ordinary word is being hidden</a></h2>
+<p>Type <code>/shieldvault allow</code> and the word, as it stands in your file. Never do this for a real secret.</p>
+<h2 id="it-keeps-asking-about-an-address-i-trust"><a href="#it-keeps-asking-about-an-address-i-trust">It keeps asking about an address I trust</a></h2>
+<p>A yes counts for the rest of the session. For one of your own servers, connect once with SSH and start a new session, and ShieldVault will know it. For a company's API, add it under <a href="/docs/settings">Settings</a>.</p>
+<h2 id="my-app-says-the-key-is-wrong"><a href="#my-app-says-the-key-is-wrong">My app says the key is wrong</a></h2>
+<p>Open the file yourself. If you see something like <code>[API_KEY_7f3a]</code> in it, the stand-in was not swapped back. This happens in source code files, where keys should not live. Move the key to <code>.env</code> and read it from there. It also happens when Claude wrote the file while ShieldVault was paused.</p>
+<h2 id="a-commit-brings-up-a-question"><a href="#a-commit-brings-up-a-question">A commit brings up a question</a></h2>
+<p>The message names the file that holds something like a secret. Move the value to <code>.env</code> and make sure <code>.gitignore</code> lists <code>.env</code>. If it is a made-up test value, say yes.</p>
+<h2 id="every-step-brings-up-a-question"><a href="#every-step-brings-up-a-question">Every step brings up a question</a></h2>
+<p>A mistake in a policy file does this. The message names the file. Fix the line, or remove the file.</p>
+<h2 id="i-need-it-out-of-the-way-for-a-moment"><a href="#i-need-it-out-of-the-way-for-a-moment">I need it out of the way for a moment</a></h2>
+<p>Type <code>/shieldvault pause</code>, do the thing, then type <code>/shieldvault resume</code>. While paused, Claude sees real values, and resuming cannot take back what it saw.</p>
+<h2 id="still-stuck"><a href="#still-stuck">Still stuck?</a></h2>
+<p><a href="https://github.com/wakeawakee/ShieldVault/issues">Open an issue</a> and say what you did, what you expected and what happened. Please leave real keys out of it.</p>
+<nav class="turn" aria-label="More pages"><a href="/docs/privacy"><span>Before</span>Privacy and your data</a><a class="next" href="/docs/faq"><span>Next</span>Questions and answers</a></nav>
+<footer><p>Something unclear or wrong? <a href="https://github.com/wakeawakee/ShieldVault/issues">Tell us</a>.</p><p>ShieldVault is an independent project under the MIT license, not affiliated with Anthropic.</p></footer></main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#there-is-no-bar-above-the-chat">There is no bar above the chat</a></li><li><a href="#the-bar-is-red">The bar is red</a></li><li><a href="#an-ordinary-word-is-being-hidden">An ordinary word is being hidden</a></li><li><a href="#it-keeps-asking-about-an-address-i-trust">It keeps asking about an address I trust</a></li><li><a href="#my-app-says-the-key-is-wrong">My app says the key is wrong</a></li><li><a href="#a-commit-brings-up-a-question">A commit brings up a question</a></li><li><a href="#every-step-brings-up-a-question">Every step brings up a question</a></li><li><a href="#i-need-it-out-of-the-way-for-a-moment">I need it out of the way for a moment</a></li><li><a href="#still-stuck">Still stuck?</a></li></ul></nav></div></body></html>
