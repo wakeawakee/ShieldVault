@@ -26,8 +26,17 @@ claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install sh
 
 Then start a new session. The ShieldVault shield appears above the chat box, which means protection is on. If the bar is red, protection is paused or Node.js is missing.
 
-- **Update:** `claude plugin marketplace update shieldvault`
-- **Remove:** `claude plugin uninstall shieldvault@shieldvault`
+### Update from the chat
+
+Paste this into Claude Code and approve the command if it asks:
+
+```text
+Update my ShieldVault plugin to the latest version. Run: claude plugin marketplace update shieldvault && claude plugin update shieldvault@shieldvault
+```
+
+Then start a new session, because the new version loads only there. You can also run the command yourself in a terminal.
+
+To remove ShieldVault, run `claude plugin uninstall shieldvault@shieldvault`.
 
 ## What it does
 
