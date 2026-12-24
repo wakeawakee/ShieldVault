@@ -11,6 +11,7 @@ Useful reports: a secret reaching the model, a protected value leaving the machi
 ## What is outside the promise
 
 - Values ShieldVault does not recognise as sensitive.
+- A program written to scramble a key in a new way, or to send it through a compiled program or an installed package.
 - Anything done while protection is paused.
 - Someone who already controls your computer or your user account.
 - ShieldNet looks at request addresses only, not form or JSON contents.

@@ -2,12 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==='wakeawakee.github.io')location.replace('https://shieldvault-dev.pages.dev/'+location.hash)</script>
+<link rel="canonical" href="https://shieldvault-dev.pages.dev/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ShieldVault: your AI writes the code. It never sees your keys.</title>
 <meta name="description" content="ShieldVault is a free Claude Code plugin that swaps your secrets for stand-ins before the AI reads them, and puts the real values back only where they belong.">
 <meta name="theme-color" content="#14100f">
 <meta property="og:title" content="ShieldVault: your AI writes the code. It never sees your keys.">
 <meta property="og:description" content="A free, local safety layer for Claude Code. See it work in ten seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shieldvault-dev.pages.dev/">
+<meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
+<meta property="og:image:alt" content="ShieldVault: your AI writes the code. It never sees your keys.">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3Crect x='21.5' y='27' width='13' height='10' rx='2' fill='%23fff'/%3E%3Cpath d='M24 27v-3a4 4 0 0 1 8 0v3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,6 +57,8 @@ pre{margin:0;background:#120e0d;border:1px solid var(--line);border-radius:12px;
 .cmd{display:flex;gap:10px;margin:30px 0 22px;text-align:left}.cmd pre{flex:1;min-width:0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}.figure{font:500 clamp(54px,8vw,104px)/1 var(--display);letter-spacing:-.06em;color:var(--mint);margin:10px 0 14px}
 .links{list-style:none;padding:0;margin:26px 0 44px}.links li{margin:0;border-top:1px solid var(--line)}.links a{display:grid;grid-template-columns:1fr 1.6fr auto;gap:20px;align-items:baseline;padding:22px 4px;color:var(--ink);text-decoration:none;transition:padding .25s,color .2s}.links a:hover{color:var(--clay);padding-left:14px}.links b{font:500 19px var(--display);letter-spacing:-.02em}.links span{color:var(--dim)}
+.vs{width:100%;border-collapse:collapse;margin:26px 0 0}.vs th,.vs td{text-align:left;vertical-align:top;padding:18px 20px 18px 4px;border-top:1px solid var(--line)}.vs thead th{border:0;color:var(--dim);font-size:15px;font-weight:600}.vs tbody th{font-weight:600;width:28%}.vs td{color:var(--dim)}.vs td:last-child{color:var(--ink)}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 48px;margin:34px 0 0}.asks dt{font:600 15px var(--mono);color:var(--mint);margin-bottom:6px}.asks dd{margin:0;color:var(--dim)}
 details{border-top:1px solid var(--line);padding:20px 4px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0;color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--dim);font-size:16px}
 #motion{position:fixed;right:18px;bottom:18px;background:#1e1917e6;color:var(--ink);border:1px solid #6a564d;border-radius:99px;padding:10px 16px;font:500 14px inherit;font-family:inherit;cursor:pointer}#motion[hidden]{display:none}#motion:hover{border-color:var(--clay)}
@@ -61,7 +70,7 @@ body{font-size:17px}.wrap{padding:0 20px}nav{gap:8px 18px;padding:18px 0}nav b{w
 .demo{grid-template-columns:1fr}.demo .stage{height:230px}textarea,.out{min-height:170px;font-size:16px}.out{font-size:14.5px}
 .story{grid-template-columns:1fr;gap:0}.story .stage{order:-1;top:0;height:46vh}.step,.step:last-child{min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin:0 0 34vh;position:relative}.step:last-child{margin-bottom:0}.step p{font-size:18px;margin:0}
 #motion{position:absolute;top:18px;right:20px;bottom:auto}
-.net,.cols{grid-template-columns:1fr;gap:44px}.cmd{flex-direction:column}.install{padding:44px 20px}.links a{grid-template-columns:1fr auto;gap:4px 16px}.links span:nth-child(2){grid-row:2}
+.net,.cols{grid-template-columns:1fr;gap:44px}.asks{grid-template-columns:1fr;gap:24px}.vs thead{display:none}.vs tr{display:block;border-top:1px solid var(--line);padding:16px 0}.vs th,.vs td,.vs tbody th{display:block;width:auto;border:0;padding:4px 0}.vs td::before{content:attr(data-l) ": ";font-weight:600}.cmd{flex-direction:column}.install{padding:44px 20px}.links a{grid-template-columns:1fr auto;gap:4px 16px}.links span:nth-child(2){grid-row:2}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -71,7 +80,7 @@ body{font-size:17px}.wrap{padding:0 20px}nav{gap:8px 18px;padding:18px 0}nav b{w
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="10 6 36 46"><path d="M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z" fill="#c8623c"/><rect x="21.5" y="27" width="13" height="10" rx="2" fill="#fff"/><path d="M24 27v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></symbol></svg>
 <div class="wrap">
 <nav aria-label="Main"><b><svg width="26" height="33" aria-hidden="true"><use href="#logo"/></svg>ShieldVault</b>
-<a href="#how">How it works</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Help</a><a href="https://github.com/wakeawakee/ShieldVault">GitHub</a></nav>
+<a href="#how">How it works</a><a href="#commands">Commands</a><a href="#shieldnet">ShieldNet</a><a href="#docs">Help</a><a href="https://github.com/wakeawakee/ShieldVault">GitHub</a></nav>
 <main>
 <div class="hero"><div>
 <h1>Your AI writes the code. It never sees your keys.</h1>
@@ -101,6 +110,13 @@ PORT=3000</textarea></div>
 </div><div class="stage" aria-hidden="true"><svg viewBox="0 0 36 46"><use href="#logo"/></svg></div></div>
 </section>
 
+<section id="compare"><h2>The same work, with far less risk</h2>
+<table class="vs"><thead><tr><th scope="col">What happens</th><th scope="col">Without</th><th scope="col">With ShieldVault</th></tr></thead><tbody><tr><th scope="row">Claude opens your settings file</th><td data-l="Without">It reads every password in it</td><td data-l="With ShieldVault">It reads stand-ins</td></tr><tr><th scope="row">An error message prints a key</th><td data-l="Without">The key lands in the chat</td><td data-l="With ShieldVault">The key is swapped out first</td></tr><tr><th scope="row">A web page tricks Claude into sending your keys</th><td data-l="Without">The keys can leave</td><td data-l="With ShieldVault">The call is refused, and you see why</td></tr><tr><th scope="row">A script tries to send them quietly</th><td data-l="Without">Nothing checks the script</td><td data-l="With ShieldVault">The script is read before it runs</td></tr><tr><th scope="row">Claude is about to commit a key</th><td data-l="Without">It goes into your history</td><td data-l="With ShieldVault">The commit is stopped</td></tr></tbody></table></section>
+
+<section id="commands"><h2>Ask it to check your work</h2>
+<p class="dim">Protection runs by itself. When you want more, type one of these in Claude Code.</p>
+<dl class="asks"><div><dt>/security audit</dt><dd>See what Claude can read and do in your project, and what to fix first.</dd></div><div><dt>/security launch-check</dt><dd>Review your web app before it goes live.</dd></div><div><dt>/security git-leaks</dt><dd>Find secrets that were ever committed, even deleted ones.</dd></div><div><dt>/security env-check</dt><dd>Check your settings files for live keys.</dd></div><div><dt>/security rotate</dt><dd>Replace a leaked key step by step.</dd></div><div><dt>/security redact</dt><dd>Make a copy of a file that is safe to share.</dd></div><div><dt>/security add-secret</dt><dd>Hand over a key without typing it in the chat.</dd></div><div><dt>/security precommit</dt><dd>Stop any commit that contains a secret.</dd></div><div><dt>/security shieldnet</dt><dd>Add a private traffic panel to your own app.</dd></div></dl></section>
+
 <section id="shieldnet"><div class="net"><div><h2>ShieldNet: a safety net for the app you ship</h2>
 <p class="dim">ShieldVault protects you while you build. ShieldNet watches the app after it goes live. It is one file with no other packages, and Claude adds it only when you say yes.</p>
 <p class="dim">Open <b>/shieldnet</b> on your own site, enter your password, and see who is visiting, what is failing and who is poking around.</p>
@@ -118,7 +134,7 @@ PORT=3000</textarea></div>
 
 <section id="honest"><h2>What it can and can't do</h2><div class="cols">
 <div><p class="figure">98.4%</p><p>of 2,000 planted secrets and personal details found, with no false alarms on 400 look-alikes. We generated this test data ourselves.</p><ul class="dim"><li>Adds about a tenth of a second to each step.</li><li>Runs on your computer. The plugin needs no account and sends us nothing.</li></ul></div>
-<div><h3>What it does not promise</h3><ul class="dim"><li>No tool makes software unhackable, and this one doesn't either.</li><li>A secret in a shape it doesn't recognise can get through.</li><li>It does not replace updates, code review or good passwords.</li></ul></div></div></section>
+<div><h3>What it does not promise</h3><ul class="dim"><li>No tool makes software unhackable, and this one doesn't either.</li><li>A secret in a shape it doesn't recognise can get through.</li><li>It catches the usual ways to disguise a key, not a program built to scramble one in a new way.</li><li>It does not replace updates, code review or good passwords.</li></ul></div></div></section>
 
 <section id="docs"><h2>Help</h2><ul class="links">
 <li><a href="https://github.com/wakeawakee/ShieldVault#readme"><b>Full guide</b><span>Install, commands and how your data is handled.</span><i aria-hidden="true">↗</i></a></li>
@@ -128,9 +144,14 @@ PORT=3000</textarea></div>
 <details><summary>There is no shield above my chat box.</summary><p>Start a new session after installing, and check that Node.js 20 or newer is installed.</p></details>
 <details><summary>An ordinary word is being hidden.</summary><p>Type /shieldvault allow followed by the word. Never do this for a real secret.</p></details>
 <details><summary>A harmless action was refused.</summary><p>Read the reason under the action. You can run the command yourself, or type /shieldvault pause for this session. While paused, nothing is protected.</p></details>
+<details><summary>What does it cost?</summary><p>Nothing. ShieldVault is free and needs no account. You only need Claude Code.</p></details>
+<details><summary>Will it get in the way while I build?</summary><p>It is made to stay quiet. You can run your app, test it on localhost and install packages as usual. It speaks up when a real secret is about to go somewhere it shouldn't.</p></details>
+<details><summary>Where are my keys kept?</summary><p>On your computer, in an encrypted vault that is deleted when the session ends. Your files keep the real values, so your app runs as before.</p></details>
+<details><summary>Which computers does it work on?</summary><p>We test it on a Mac. It is built to run anywhere Claude Code and Node.js 20 do. If something is off on Windows or Linux, please tell us.</p></details>
+<details><summary>How do I remove it?</summary><p>Run claude plugin uninstall shieldvault@shieldvault in a terminal. Your project files stay as they are.</p></details>
 <details><summary>Is it made by Anthropic?</summary><p>No. ShieldVault is an independent, open plugin for Claude Code under the MIT license.</p></details></section>
 </main>
-<footer>ShieldVault is an independent project, not affiliated with Anthropic. <a href="https://github.com/wakeawakee/ShieldVault/issues">Ask a question</a><p style="margin-top:14px;max-width:none">On shieldvault.dev this website counts visits and clicks for its owner, with no cookies and without storing IP addresses. It never records what you type.</p></footer>
+<footer>ShieldVault is an independent project, not affiliated with Anthropic. <a href="https://github.com/wakeawakee/ShieldVault/issues">Ask a question</a><p style="margin-top:14px;max-width:none">This website counts visits and clicks for its owner, with no cookies and without storing IP addresses. It never records what you type.</p></footer>
 </div>
 <button id="motion" hidden>Pause motion</button>
 <script>

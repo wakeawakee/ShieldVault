@@ -63,8 +63,8 @@ Then start a new session. The ShieldVault shield appears above the chat box, whi
 
 ## Limits
 
-No tool makes software unhackable. A secret in a shape ShieldVault does not recognise can get through, and it does not replace updates, code review or good passwords.
+No tool makes software unhackable. A secret in a shape ShieldVault does not recognise can get through, so can one that a program deliberately scrambles in a new way, and it does not replace updates, code review or good passwords.
 
-[Website](https://wakeawakee.github.io/ShieldVault/) · [Report a security problem](SECURITY.md) · [Ask a question](https://github.com/wakeawakee/ShieldVault/issues)
+[Website](https://shieldvault-dev.pages.dev/) · [Report a security problem](SECURITY.md) · [Ask a question](https://github.com/wakeawakee/ShieldVault/issues)
 
 ShieldVault is an independent project, not affiliated with Anthropic. MIT licensed.
