@@ -18,7 +18,7 @@ Every skill reports **names, counts and file locations, never secret values**. C
 | `rotate` | Step-by-step rotation for a leaked key, without the new key entering the chat. |
 | `redact` | A redacted copy of a log or dataset, safe to share. |
 | `add-secret` | Give Claude a new key without it ever appearing in the chat. |
-| `launch-check` | Does my web app have common security mistakes before it goes live? |
+| `launch-check` | Does my web app have common security mistakes before it goes live, and what breaks first with many users? |
 | `ai-safety` | Can the AI feature in my app be tricked, or leak data? |
 
 Use them by name (`/shieldvault-skills:audit`) or just ask in plain words, for example:

@@ -2,6 +2,13 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.11.1
+
+- **Pip goes along with your mouse** on the website and explains the thing you point at. The × sends it back to its corner.
+- **Talk with Pip:** ask by voice, hear the answer, and keep talking. On a phone, tap something to read about it.
+- **Docs** are now in the top bar on phones too.
+- **ShieldVault Security Skills 1.3.3:** the launch check also looks at what breaks first with many users.
+
 ## 1.11.0
 
 - **Claude works as usual:** builds, combined commands and copies to your own server or home network run without questions.

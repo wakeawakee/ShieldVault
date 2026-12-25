@@ -1,6 +1,6 @@
 ---
 name: launch-check
-description: "Review a web app's code for common security mistakes before it goes live: access rules, sign-in, input handling, uploads, payments and secrets in browser code. Use when the user asks whether an app is safe to launch or wants a check before going public."
+description: "Review a web app's code for common security mistakes before it goes live: access rules, sign-in, input handling, uploads, payments and secrets in browser code. Also looks at what breaks first with many users. Use when the user asks whether an app is safe to launch, is ready for many users, or wants a check before going public."
 ---
 
 # Launch check
@@ -17,9 +17,16 @@ This is a review only. Read the code and report; the user makes every change.
    - a price or an account role is accepted from the browser instead of decided on the server;
    - a payment notification is trusted without checking its signature;
    - error pages show internal details.
-3. Mark each finding as confirmed, with the file, the line and how it could be abused, or as something to verify. Leave out guesses.
-4. Give the result first, then a short table ordered by risk, then a numbered list of recommended fixes.
-5. Say what was not checked. This is a code review, not a penetration test, so never describe an app as fully secure.
+3. If the user expects many people, also look for what usually breaks first, and report it apart from the security findings:
+   - lists without a page size, searched fields without an index, or a database question asked once per row;
+   - sign-ins, uploads or counters kept inside one server, so a second server cannot be added;
+   - slow work done while a visitor waits, or calls to other services without a time limit;
+   - payments, orders or notifications that do harm when they arrive twice;
+   - backups that were never tried out, and no way to undo a release.
+   Do not promise a number of users the app can carry. Only a load test can show that.
+4. Mark each finding as confirmed, with the file, the line and how it could be abused, or as something to verify. Leave out guesses.
+5. Give the result first, then a short table ordered by risk, then a numbered list of recommended fixes.
+6. Say what was not checked. This is a code review, not a penetration test, so never describe an app as fully secure.
 
 ## Rules for every step
 
