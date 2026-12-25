@@ -2,6 +2,12 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.11.2
+
+- **Pip thinks before it answers.** The guide on the website now understands your question, remembers what you said before, and answers in its own words from the docs.
+- **Talking with Pip works in every modern browser.** Press the microphone and speak. Pip answers aloud and listens again. Press it again to interrupt.
+- The [privacy page](https://shieldvault-dev.pages.dev/docs/privacy) says where your question goes. The plugin itself did not change.
+
 ## 1.11.1
 
 - **Pip goes along with your mouse** on the website and explains the thing you point at. The × sends it back to its corner.

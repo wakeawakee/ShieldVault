@@ -1,10 +1,11 @@
-// What Pip, the website's guide, says. No AI model: it matches the question to these answers, then to the documentation.
+// What Pip, the website's guide, knows by heart. The model behind Pip gets these as facts;
+// when it is not available, Pip matches the question to these answers, then to the documentation.
 // Every claim here must be true in the docs too: test/guide.spec.ts checks the questions people are likely to ask.
 export const TOKEN = '[SECRET_k3f9]'
 /** id, words that point to it (each match counts), answer, page, what to ask next. */
 export const TOPICS = [
   ['hello', [/^(?:hi|hey|hello|yo|namaste|good (?:morning|evening|afternoon))\b/], 'Hi! I’m Pip. Ask me what ShieldVault does, what it means for a live product, or try to get my secret out of me.', '', ['what', 'production', 'steal']],
-  ['who', [/who (?:are|r) you/, /\byour name\b/, /are you (?:an? )?(?:ai|bot|human|real|robot)/, /what are you\b/], 'I’m Pip, the guide of this site. I’m a small bot, not a big AI model: I answer from ShieldVault’s documentation, right here in your browser. What you type to me stays on this page.', '', ['what', 'steal']],
+  ['who', [/who (?:are|r) you/, /\byour name\b/, /are you (?:an? )?(?:ai|bot|human|real|robot)/, /what are you\b/], 'I’m Pip, the guide of this site. An AI model helps me answer from ShieldVault’s documentation, so I can be wrong. I don’t keep what you ask me.', '', ['what', 'steal']],
   ['what', [/what(?:’s|'s| is| does| do)? .*(?:shieldvault|it|this|plugin|you) ?(?:do|does|for|about)?\b/, /\bexplain\b/, /tell me (?:more )?about (?:shieldvault|it|this)/, /\bshieldvault do/], 'ShieldVault lets AI write your code without seeing your keys. When Claude opens a file with a password in it, it reads a stand-in instead. The real value goes back in at the last moment, on your computer. Your app works, and Claude never holds the key.', '/docs/', ['how', 'production', 'install']],
   ['how', [/how (?:does|do|is|did) .*(?:works?|hide|protect|keep)/, /how it works/, /\bstand-?ins?\b/, /what (?:does|will|can) (?:claude|the ai|ai) see/, /\btokens?\b/], 'Four moments. It hides your keys before Claude reads them. It puts them back in your files and commands. It lends a Stripe key to Stripe and to nobody else. And when something real is about to leave for an unknown address, it asks you first.', '/docs/how-it-works', ['steal', 'block', 'limits']],
   ['production', [/\bproduction\b/, /\b(?:impact|benefits?|advantages?|value)\b/, /\bgo(?:es|ing)? live\b/, /\blive (?:app|product|site)/, /\blaunch/, /\bdeploy/, /\bcustomers?\b/, /real (?:users?|business)/], 'One leaked key can mean a surprise bill, stolen customer data and a very long weekend. ShieldVault keeps recognised keys out of the chat while you build, asks before a commit or a deploy would carry one away, and reviews your app for common holes before launch. After launch, ShieldNet watches the running app.', '/docs/building', ['scale', 'shieldnet', 'mistakes']],
@@ -106,6 +107,14 @@ export const HINTS = [
 export const clean = s => s.toLowerCase().replace(/[’`]/g, "'").replace(/\b(?:shield|she'll|shells?|skill) ?(?:vault|wall|world|bolt|volt|fault|walt)\b/g, 'shieldvault').replace(/\b(?:shield|shell) ?(?:net|nets|matt)\b/g, 'shieldnet').replace(/\bcloud(?= (?:code|see|read|know))/g, 'claude').replace(/\s+/g, ' ').trim()
 const STOP = new Set('the a an is are do does did can could will would i you it to of for and or in on my me your with what how why when where who which that this be if not no yes about tell please have has there shieldvault claude'.split(' '))
 
+/** The parts of the documentation that fit the question, best first. */
+export function search(question, parts) {
+  const words = (clean(question).match(/[a-z0-9.]{3,}/g) ?? []).filter(w => !STOP.has(w))
+  return parts.map(p => {
+    const title = `${p.p} ${p.h}`.toLowerCase(), text = p.t.toLowerCase()
+    return { p, s: words.reduce((n, w) => n + (title.includes(w) ? 3 : 0) + (text.includes(w) ? 1 : 0), 0) / Math.max(1, words.length) }
+  }).filter(r => r.s > 0).sort((a, b) => b.s - a.s)
+}
 /** The best answer to a question. `parts` is the documentation, `turn` how often the secret was asked for. */
 export function reply(question, parts = [], turn = 0) {
   const q = clean(question)
@@ -118,13 +127,7 @@ export function reply(question, parts = [], turn = 0) {
   }
   if (best?.id === 'steal') return { ...best, text: DODGE[turn % DODGE.length] }
   if (best && (best.id !== 'what' || /shieldvault|\bit\b|this|plugin|you\b|explain/.test(q))) return best
-  const words = (q.match(/[a-z0-9.]{3,}/g) ?? []).filter(w => !STOP.has(w))
-  let found = null, most = 0
-  for (const p of parts) {
-    const title = `${p.p} ${p.h}`.toLowerCase(), text = p.t.toLowerCase()
-    const s = words.reduce((n, w) => n + (title.includes(w) ? 3 : 0) + (text.includes(w) ? 1 : 0), 0) / Math.max(1, words.length)
-    if (s > most) { most = s; found = p }
-  }
+  const { p: found, s: most } = search(question, parts)[0] ?? {}
   if (found && most >= 1) return { id: 'docs', text: (found.t.match(/[^.?!]+[.?!]+/g) ?? [found.t]).slice(0, 3).join('').trim(), url: found.u, next: ['what', 'install'] }
   return { id: 'unknown', text: 'I don’t know that one, and I’d rather say so than guess. The docs may have it, or you can ask a person on GitHub.', url: 'https://github.com/wakeawakee/ShieldVault/issues', next: ['what', 'how', 'production'] }
 }
