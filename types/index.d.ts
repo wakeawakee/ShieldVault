@@ -21,6 +21,8 @@ export type Snapshot = {
   blockedCount: number
   /** times the person was asked before something left */
   asked: number
+  /** ordinary steps settled without a question */
+  handled?: number
   failClosed: number
   failReasons: string[]
   lastEvent: string

@@ -177,7 +177,7 @@ It works with a stand-in the way it works with any value. It can place it in a f
 <details>
 <summary><b>Will it get in the way while I build?</b></summary>
 
-It is made to stay quiet. You can run your app, test it on `localhost`, install packages and copy it to your own server as usual. When a real secret is about to go to an outside address, you get one question. If it asks about something harmless, please [tell us](https://github.com/wakeawakee/ShieldVault/issues): fixing false alarms comes first.
+It is made to stay quiet. You can run your app, test it on `localhost`, install packages and copy it to your own server as usual. When a real secret is about to go to an outside address, you get one question. Steps that only look risky are settled without one, and you can see them in the report. It also asks before a command that would wipe your home folder or a disk. If it asks about something harmless, please [tell us](https://github.com/wakeawakee/ShieldVault/issues): fixing false alarms comes first.
 
 </details>
 

@@ -2,6 +2,13 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.5
+
+- **Asks only when it matters.** A test, a page or a lock file that merely looks as if it held a secret no longer stops your work, and neither does a service's own key going to that service's own address. ShieldVault settles these itself, tells you in a short message, and lists them in the report.
+- **New: asks before a command that would wreck your computer**, such as deleting your whole home folder, erasing a disk or changing the access rights of system folders. Cleaning a project, installing and building go through as before.
+- **Details shows every number in its own column**: what was hidden, put back, asked, handled and stopped, then tokens written, tokens read, from cache, API price and work time. The bar keeps its size.
+- **Fixed:** a color code in a command could make a check fail and ask you for nothing.
+
 ## 1.12.4
 
 - **Tokens, cost and working time are on the bar**, for example "142k tokens · ≈ $4.12 · 18 min". Details explains them. They are counted on your computer, from Claude Code's own record of the chat, and use no tokens themselves.
