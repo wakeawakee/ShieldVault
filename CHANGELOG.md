@@ -2,6 +2,12 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.3
+
+- **The bar above the chat is one slim line.** It is less than half as high as before and has no frame. Small flat buttons, one sentence, and the numbers in a single row under Details.
+- **How it works** is back on the bar and opens the website.
+- **Check this chat always answers.** If something goes wrong, it now says what, instead of staying silent.
+
 ## 1.12.2
 
 - **Uses about a third fewer tokens.** The introduction, the skill list and the tool texts take roughly 1,400 tokens per chat instead of 2,100. Ordinary messages and steps add none.
