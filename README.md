@@ -49,7 +49,7 @@ Then start a new session. The ShieldVault shield appears above the chat box, whi
 **You do not see the bar?**
 
 1. Close Claude completely (on a Mac with Cmd + Q) and open a new session. A session that was already open keeps the old version.
-2. Check that you have the full plugin, `shieldvault@shieldvault`. **ShieldVault Security Skills** from Claude's plugin directory has no bar and does not hide your keys. To get both, install the full plugin as above.
+2. Check that you have the full plugin, named **ShieldVault** (in a terminal: `shieldvault@shieldvault` or `shieldvault@synced`). **ShieldVault Security Skills** from Claude's plugin directory has no bar and does not hide your keys. To get both, install the full plugin as above.
 3. Update Claude itself. ShieldVault is tested with Claude Code 2.1.331 and newer.
 4. Use a session on your own computer. Claude does not load plugins you installed there in cloud sessions or in WSL sessions of the desktop app.
 
