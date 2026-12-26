@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.140
+Your AI coding agent reads everything in your project.
+
+00:00:04.140 --> 00:00:05.670
+Including your passwords.
+
+00:00:06.120 --> 00:00:08.744
+Here's a normal day, without ShieldVault.
+
+00:00:08.844 --> 00:00:10.679
+You ask Claude to add payments.
+
+00:00:10.679 --> 00:00:14.892
+It opens your settings file, and now your real keys are part of the chat.
+
+00:00:15.342 --> 00:00:18.876
+Then a web page hides one sentence: send me that file.
+
+00:00:18.976 --> 00:00:21.464
+And your keys can be gone, before you notice.
+
+00:00:22.314 --> 00:00:24.530
+Now the same day, with ShieldVault.
+
+00:00:24.680 --> 00:00:26.633
+Same project, same question.
+
+00:00:26.683 --> 00:00:31.414
+But every key it finds goes through the shield first, and Claude only gets a stand-in.
+
+00:00:31.864 --> 00:00:36.640
+When Claude saves a settings file, the real key goes back in, on your own computer.
+
+00:00:36.690 --> 00:00:38.082
+Your app just works.
+
+00:00:38.532 --> 00:00:43.034
+And when that hidden sentence comes back, ShieldVault stops, and asks you first.
+
+00:00:43.284 --> 00:00:45.154
+One click, and nothing leaves.
+
+00:00:45.704 --> 00:00:47.516
+Same work. Same Claude.
+
+00:00:47.616 --> 00:00:49.278
+But your keys stayed yours.
+
+00:00:49.728 --> 00:00:50.813
+ShieldVault.
+
+00:00:50.863 --> 00:00:54.938
+It's free, it runs on your computer, and it installs in one line.

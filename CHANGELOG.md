@@ -2,6 +2,13 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.11.3
+
+- **Just say ShieldNet.** "Build a shop with ShieldNet", "add shield net to my site", even a misspelled one: Claude now always sets it up in your app.
+- **ShieldNet works on Cloudflare Workers**, with a log that survives restarts. Your app keeps answering if ShieldNet fails.
+- **Fixed:** on hosts that do not tell how much memory is in use, ShieldNet's checks and alerts did not run.
+- **The website** has a one-minute film, before and after ShieldVault, and is watched by ShieldNet itself.
+
 ## 1.11.2
 
 - **Pip thinks before it answers.** The guide on the website now understands your question, remembers what you said before, and answers in its own words from the docs.

@@ -20,7 +20,7 @@ const go=()=>document.documentElement.classList.add('opening');if(show)document.
 <meta property="og:image" content="https://shieldvault-dev.pages.dev/share.png">
 <meta property="og:image:alt" content="ShieldVault: your AI writes the code. It never sees your keys.">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 48 50'%3E%3Cpath d='M28 8 L44 14.5 V29 C44 39.5 37 47 28 50.5 C19 47 12 39.5 12 29 V14.5 Z' fill='%23c8623c'/%3E%3Crect x='21.5' y='27' width='13' height='10' rx='2' fill='%23fff'/%3E%3Cpath d='M24 27v-3a4 4 0 0 1 8 0v3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -46,6 +46,7 @@ nav .gh{display:flex;align-items:center;gap:9px;border:1px solid #6a564d;border-
 .hero{position:relative;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;min-height:calc(100svh - 190px);padding-top:20px}.stage{display:grid;place-items:center;pointer-events:none;height:min(70vh,600px)}.stage svg{width:34%;max-width:170px;height:auto}.has3d .stage svg{display:none}
 .lead{font-size:20px;color:var(--dim);max-width:28em;margin-bottom:30px}.acts{display:flex;gap:12px;flex-wrap:wrap}.facts{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;padding:0;margin:30px 0 0;color:var(--dim);font-size:16px}.facts li{display:flex;align-items:center;gap:8px}.facts .i{color:var(--mint)}
 .band{display:block;width:100%;height:120px;position:relative}
+.reel{position:relative;margin-top:36px;border-radius:20px;overflow:hidden;background:var(--night);aspect-ratio:16/9;box-shadow:0 40px 80px -40px #14211d99}.reel video{display:block;width:100%;height:100%}.reel button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding:0 0 3%;font-family:inherit;font-size:19px;font-weight:650;color:#1c0f0a}.reel button span{display:flex;align-items:center;gap:12px;background:var(--clay);border-radius:99px;padding:18px 30px;transition:transform .2s}.reel button:hover span{transform:scale(1.05)}.reel button:focus-visible{outline-offset:-6px;outline-color:var(--mint);border-radius:20px}.reel button[hidden]{display:none}.watching #pip{visibility:hidden}
 .micro{position:relative;overflow:hidden;white-space:nowrap;font:600 9px/18px var(--mono);letter-spacing:.12em;color:var(--pine);background:var(--paper);user-select:none}
 #motion{position:absolute;right:28px;bottom:18px;z-index:2;background:#1e1917e6;color:var(--cream);border:1px solid #6a564d;border-radius:99px;padding:10px 16px;font:500 14px/1.4 inherit;font-family:inherit;cursor:pointer}#motion[hidden]{display:none}#motion:hover{border-color:var(--clay)}
 /* a value, its seal, its stand-in */
@@ -84,7 +85,7 @@ footer{position:relative;padding:64px 0 60px;font-size:16px}.night.foot,.foot p{
 body{font-size:17px}.wrap{padding:0 20px}nav .wrap{gap:18px;padding-top:12px;padding-bottom:12px}section{padding:76px 0}section.on,#docs{padding-top:0}
 .hero{grid-template-columns:1fr;min-height:0;padding-bottom:20px}.stage{order:-1;height:320px}#motion{top:14px;right:20px;bottom:auto}
 .pass,#try .pass,.step .pass{grid-template-columns:1fr;justify-items:center}.pass>.slip{width:100%}.pass canvas,#try .pass canvas,.step .pass canvas{width:190px;height:190px;margin:-34px 0}#try .pass canvas{width:230px;height:230px}
-textarea{font-size:16px;min-height:200px}.text{min-height:170px}.step{padding:40px 0}
+textarea{font-size:16px;min-height:200px}.reel{margin:28px -20px 0;border-radius:0}.reel button{place-items:center;padding:0;font-size:17px;background:#14100f66}.reel button span{padding:14px 24px}.text{min-height:170px}.step{padding:40px 0}
 .asks,.go,.cols{grid-template-columns:1fr;gap:40px}.go{gap:24px}.foot .cells{grid-template-columns:1fr 1fr}.foot .cells>:first-child{grid-column:1/-1}
 .vs thead{display:none}.vs tr{display:block;border-top:1px solid var(--rule);padding:16px 0}.vs th,.vs td,.vs tbody th{display:block;width:auto;border:0;padding:4px 0}.vs td::before{content:attr(data-l) ": ";font-weight:600}.cmd{flex-direction:column}.term{padding:20px;min-height:380px;font-size:15px}.links a{grid-template-columns:1fr auto;gap:4px 16px}.links span{grid-row:2}
 }
@@ -114,6 +115,11 @@ box.onclick=end;for(const e of ['keydown','wheel','touchmove'])addEventListener(
 </div><div class="stage" aria-hidden="true"><svg viewBox="0 0 36 46"><use href="#logo"/></svg></div></div>
 <canvas class="band" data-band="night" aria-hidden="true"></canvas><button id="motion" hidden>Pause motion</button></div>
 <div class="micro" aria-hidden="true"></div>
+
+<section id="film"><div class="wrap"><h2>The same day, with and without ShieldVault</h2>
+<p class="sub">One project, one question to Claude, two endings. It takes less than a minute.</p>
+<div class="reel"><video controls playsinline preload="none" poster="film.jpg" width="1920" height="1080" aria-label="Film: what happens to your keys without ShieldVault, and with it"><source src="film.mp4" type="video/mp4"><track kind="captions" src="film.vtt" srclang="en" label="English"></video><button id="playfilm" data-hit="Play the film" hidden><span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.500v19L19 11z" fill="currentColor"/></svg>Play the film</span></button></div>
+</div></section>
 
 <section id="try"><div class="wrap"><h2>Type a secret. Watch it disappear.</h2>
 <p class="sub">Every secret gets its own stand-in. The seal in the middle is drawn from your secrets and changes with every letter.</p>
@@ -149,7 +155,7 @@ PORT=3000</textarea></div><canvas id="own" aria-hidden="true"></canvas><div clas
 <p class="sub">ShieldVault protects you while you build. ShieldNet takes over when the app goes live. It runs inside your own server and sends nothing anywhere unless you turn on alerts.</p>
 <ul><li>Visitors, errors, slow pages and server health in one place</li><li>Refuses attack tools, floods and probes for secret files</li><li>Alerts in Slack or Discord when something breaks</li><li>Leaves form contents, cookies and full visitor addresses out of its log</li></ul>
 <p>Tell Claude <b>use ShieldNet for monitoring</b>, set a password on your server, and open <b>/shieldnet</b> on your own site.</p>
-<p>Made for Express, Next.js, Fastify, Koa, Hono, Bun and Deno, and it can stand in front of Python, PHP, Ruby or Go. It needs your own running server, so plain static sites and serverless hosting are not supported.</p></div>
+<p>Made for Express, Next.js, Fastify, Koa, Hono, Bun, Deno and Cloudflare Workers, and it can stand in front of Python, PHP, Ruby or Go. Vercel, Netlify and GitHub Pages are not supported. This website runs it too.</p></div>
 <figure class="shot"><img src="shieldnet.jpg" width="1222" height="899" loading="lazy" alt="The ShieldNet panel: a status line at the top, then visitors, requests, errors and answer times with charts"><figcaption>The real panel, showing made-up traffic.</figcaption></figure></div></section>
 
 <section id="install" class="clay"><div class="wrap"><h2>Install in one line</h2><p class="sub">You need Claude Code and Node.js 20 or newer.</p>
@@ -179,7 +185,7 @@ PORT=3000</textarea></div><canvas id="own" aria-hidden="true"></canvas><div clas
 <footer class="night foot"><div class="wrap"><div class="cells"><div><span class="brand"><svg width="26" height="33" aria-hidden="true"><use href="#logo"/></svg>ShieldVault</span><p>Your AI writes the code. It never sees your keys.</p></div>
 <div><h3>On this page</h3><ul><li><a href="#try">Live demo</a></li><li><a href="#how">How it works</a></li><li><a href="#attack">Attack it</a></li><li><a href="#commands">Commands</a></li><li><a href="#shieldnet">ShieldNet</a></li><li><a href="#install">Install</a></li></ul></div>
 <div><h3>Elsewhere</h3><ul><li><a href="/docs/">Docs</a></li><li><a href="https://github.com/wakeawakee/ShieldVault"><svg class="i f" aria-hidden="true"><use href="#github"/></svg>GitHub</a></li><li><a href="https://www.youtube.com/shorts/LLTGze6lkDU"><svg class="i" aria-hidden="true"><use href="#play"/></svg>Video</a></li><li><a href="https://github.com/wakeawakee/ShieldVault/issues">Ask a question</a></li><li><a href="https://github.com/wakeawakee/ShieldVault/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="https://github.com/wakeawakee/ShieldVault/blob/main/LICENSE">MIT license</a></li></ul></div></div>
-<p class="small">ShieldVault is an independent project, not affiliated with Anthropic.</p><p class="small">This website counts visits and clicks for its owner, with no cookies and without storing IP addresses. It never records what you type.</p></div></footer>
+<p class="small">ShieldVault is an independent project, not affiliated with Anthropic.</p><p class="small">© 2026 ShieldVault</p></div></footer>
 <script>
 // Line patterns in the manner of banknotes: one thread opens into many. A seal is drawn from a number, so each secret gets its own.
 const TAU=Math.PI*2,still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -207,6 +213,7 @@ function play(cv,ms,draw){cancelAnimationFrame(cv.run);if(still()){draw(1);retur
 const seen=new IntersectionObserver(l=>{for(const s of l)if(s.isIntersecting){seen.unobserve(s.target);s.target.ready=true;play(s.target,1500,p=>show(s.target)(ease(p)))}},{rootMargin:'0px 0px -18%'})
 for(const c of all){show(c)(0);seen.observe(c)}
 let w=innerWidth;addEventListener('resize',()=>{if(w===innerWidth)return;w=innerWidth;for(const c of all)show(c)(c.ready?1:0);seal(own,mine,1)})}
+{const b=document.getElementById('playfilm'),v=b.previousElementSibling;b.hidden=false;v.controls=false;b.onclick=()=>{b.hidden=true;v.controls=true;v.focus();v.play()};v.onplay=v.onpause=()=>document.documentElement.classList.toggle('watching',!v.paused);v.onended=()=>{v.controls=false;b.hidden=false;v.load()}}
 document.querySelector('.micro').textContent=Array.from({length:60},(_,i)=>'['+['API_KEY','EMAIL','SECRET','PHONE','CARD'][i%5]+'_'+hash('x'+i).toString(36).slice(-4)+']').join(' ')
 
 const input=document.getElementById('in'),out=document.getElementById('out'),own=document.getElementById('own');let mine
