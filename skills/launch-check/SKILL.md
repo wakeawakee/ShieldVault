@@ -1,6 +1,6 @@
 ---
 name: launch-check
-description: "Security review of a web app before it goes live: sign-in, access rules, input handling, secrets in browser code, uploads, payments and AI features. Use when the user asks 'is my app safe to launch', 'check before deploy', or runs /shieldvault:launch-check."
+description: "Security review of a web app before it goes live: sign-in, access rules, input, browser secrets, uploads, payments, AI features. Use for 'is my app safe to launch', 'check before deploy'."
 ---
 # Check an app before launch
 

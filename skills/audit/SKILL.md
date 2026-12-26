@@ -1,6 +1,6 @@
 ---
 name: audit
-description: "Full security audit of this project for an AI agent: which secrets, credential files and personal data the agent can read, what is committed to git, which .env files are exposed, and what the agent is allowed to do without asking. Use when the user asks for a security audit, 'what can the agent see', 'is my repo safe', or runs /shieldvault:audit."
+description: "Full security audit of this project for an AI agent: readable secrets and personal data, git and .env exposure, and what the agent may do. Use for 'security audit', 'what can the agent see', 'is my repo safe'."
 argument-hint: "[quick]"
 ---
 # Security audit

@@ -2,6 +2,10 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.2
+
+- **Uses about a third fewer tokens.** The introduction, the skill list and the tool texts take roughly 1,400 tokens per chat instead of 2,100. Ordinary messages and steps add none.
+
 ## 1.12.1
 
 - **The bar above the chat is small again.** Details now takes about half the height it did, a warning stays on the first line, and Paused and Off are one line.
