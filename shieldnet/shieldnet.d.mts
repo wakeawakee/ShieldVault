@@ -5,6 +5,16 @@ export interface ShieldnetOptions {
   path?: string
   /** default: the SHIELDNET_PASSWORD environment variable; the panel is off below 12 characters */
   password?: string
+  /** the owner's address: "Forgot password?" sends a code there (default: SHIELDNET_EMAIL). Needs `file`, or Cloudflare */
+  email?: string
+  /** a Resend key that may send mail (default: SHIELDNET_MAIL_KEY). A secret: prefer the environment variable */
+  mailKey?: string
+  /** the sender (default: SHIELDNET_MAIL_FROM, else Resend's test address, which only reaches the owner of the Resend account) */
+  mailFrom?: string
+  /** sends the mail yourself instead, with any service */
+  mail?: (message: { to: string; subject: string; text: string }) => Promise<unknown>
+  /** what the sign-in page calls the server password, when it has another name in your app */
+  passwordName?: string
   /** refuse only what no real visitor sends: probes for secret files, attack tools, floods (default false: only watch) */
   guard?: boolean
   /** refuse everything that looks like an attack (default false) */

@@ -33,7 +33,7 @@
 import { createHmac } from 'node:crypto'
 import { inspector } from './shieldnet.mjs'
 
-const PANEL = /^\/shieldnet(?:\/(?:data|metrics|health))?\/?$/
+const PANEL = /^\/shieldnet(?:\/(?:data|metrics|health|enter))?\/?$/
 const GONE = ['content-encoding', 'content-length', 'transfer-encoding', 'connection'] // no longer true once the answer was unpacked here
 
 /** Proves to the hub that a report comes from somebody who knows the password, without sending it. */
@@ -61,7 +61,7 @@ function guard({ site, ...options }) {
     try {
       const { pathname, search, hostname } = new URL(request.url), h = request.headers
       hub = hubOf(site ?? hostname, env)
-      if (hub && PANEL.test(pathname)) return await panel(hub, request, pathname, ip)
+      if (hub && PANEL.test(pathname)) return await panel(hub, request, pathname + search, ip)
       const ua = h.get('user-agent'), { kind, refuse, refuseCode } = inspect(pathname + search, ua, ip, false)
       seen = { method: request.method, url: pathname + search, ip, ua, kind, refused: refuse, code: refuseCode, ms: 0 }
       if (refuse) {
@@ -85,7 +85,7 @@ async function panel(hub, request, path, ip) {
   const headers = { 'x-shieldnet-ip': ip }
   for (const k of ['authorization', 'cookie']) if (request.headers.has(k)) headers[k] = request.headers.get(k)
   try {
-    const r = await hub(path, { method: request.method === 'HEAD' ? 'GET' : request.method, headers }, 10000)
+    const r = await hub(path, { method: request.method === 'HEAD' ? 'GET' : request.method, headers, ...(request.method === 'POST' && { body: (await request.text()).slice(0, 4001) }) }, 10000)
     const kept = new Headers(r.headers)
     for (const k of GONE) kept.delete(k)
     return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, headers: kept })

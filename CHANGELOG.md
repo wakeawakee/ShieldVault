@@ -2,6 +2,13 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.6
+
+- **ShieldNet has its own sign-in page**, instead of the browser's password box. The first visit asks once for the server password, to show that the site is yours, and then you choose your own user name and password. There is a **Sign out** button too.
+- **Forgot your password?** ShieldNet can mail an 8-digit code to the owner's address. It works once, for 10 minutes. This needs `SHIELDNET_EMAIL` and a free Resend key in `SHIELDNET_MAIL_KEY`; without them, the server password sets a new sign-in.
+- The new page appears where ShieldNet keeps a history: with the `file` option, on Cloudflare, and through the hub. Elsewhere, and for `/shieldnet/metrics`, the server password works as before.
+- **To get it in an app you already have**, update the plugin, then ask Claude: "Update ShieldNet in this app".
+
 ## 1.12.5
 
 - **Asks only when it matters.** A test, a page or a lock file that merely looks as if it held a secret no longer stops your work, and neither does a service's own key going to that service's own address. ShieldVault settles these itself, tells you in a short message, and lists them in the report.

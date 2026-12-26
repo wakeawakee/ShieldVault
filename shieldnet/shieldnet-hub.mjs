@@ -15,7 +15,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { shieldnetCloudflare } from './shieldnet-cloudflare.mjs'
 import { signature } from './shieldnet-edge.mjs'
 
-const PANEL = /^\/shieldnet(?:\/(?:data|metrics|health))?\/?$/
+const PANEL = /^\/shieldnet(?:\/(?:data|metrics|health|enter))?\/?$/
 const text = (status, body) => new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } })
 const isOwn = host => /(?:\.workers\.dev|^localhost|^127\.0\.0\.1)$/.test(host) // else it is a domain with a route to here
 const nameOf = address => { const u = new URL(address); return (u.host + u.pathname).replace(/\/+$/, '') }
@@ -57,6 +57,9 @@ async function seen(request, env) {
   return text(202, 'ok')
 }
 
+/** The sign-in form of a panel, passed on; it is never longer than this. */
+const passed = async request => ({ method: request.method, headers: request.headers, ...(request.method === 'POST' && { body: (await request.text()).slice(0, 4001) }) })
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), h = request.headers
@@ -66,11 +69,11 @@ export default {
       if (!matches(h.get('x-shieldnet-key'), signature(env.SHIELDNET_PASSWORD))) return text(403, 'SHIELDNET_PASSWORD is not the same here as in the hub.')
       const name = decodeURIComponent(h.get('x-shieldnet-site') ?? '').slice(0, 100)
       if (url.pathname === '/report' && request.method === 'POST') { await net.report(env, name, await request.json()); return text(202, 'ok') }
-      return PANEL.test(url.pathname) ? net.ask(env, name, h.get('x-shieldnet-ip'), request.url, { method: request.method, headers: h }) : text(404, 'Not found')
+      return PANEL.test(url.pathname) ? net.ask(env, name, h.get('x-shieldnet-ip'), request.url, await passed(request)) : text(404, 'Not found')
     }
     if (url.pathname === '/seen' && request.method === 'POST') return seen(request, env)
     const named = env.SITES?.find(s => url.pathname.startsWith(`/${s}/`) && PANEL.test(url.pathname.slice(s.length + 1)))
-    if (named) return net.ask(env, named, h.get('cf-connecting-ip'), url.origin + url.pathname.slice(named.length + 1), { method: request.method, headers: h })
+    if (named) return net.ask(env, named, h.get('cf-connecting-ip'), url.origin + url.pathname.slice(named.length + 1) + url.search, await passed(request))
     return env.ORIGIN ? net.fetch(request, env, ctx) : text(200, 'The ShieldNet hub is running. Open /shieldnet on your site.')
   },
 }

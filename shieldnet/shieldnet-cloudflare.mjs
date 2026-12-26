@@ -33,7 +33,7 @@ export function shieldnetCloudflare(app, options = {}, site = () => 'website') {
         const log = await state.storage.get('log')
         if (log) fs.writeFileSync(this.file, log)
         const working = (_, id, go) => new Promise(done => { this.open.set(id, { done, at: Date.now() }); go() })
-        this.options = { password: env.SHIELDNET_PASSWORD, alert: env.SHIELDNET_ALERT_URL, ip: r => r.headers.get(IP), ...more, file: this.file, sleeps: true }
+        this.options = { password: env.SHIELDNET_PASSWORD, email: env.SHIELDNET_EMAIL, mailKey: env.SHIELDNET_MAIL_KEY, mailFrom: env.SHIELDNET_MAIL_FROM, alert: env.SHIELDNET_ALERT_URL, ip: r => r.headers.get(IP), ...more, file: this.file, sleeps: true }
         this.net = shieldnetFetch(working, this.options)
         if (!more.file) fs.rmSync(this.file, { force: true }) // it is read by now
       })
@@ -85,7 +85,7 @@ export function shieldnetCloudflare(app, options = {}, site = () => 'website') {
   function ask(env, name, ip, url, init) {
     const headers = new Headers(init.headers)
     headers.set(SITE, encodeURIComponent(name).replace(/%2F/g, '/')); headers.set(IP, ip ?? '')
-    return env.SHIELDNET.get(env.SHIELDNET.idFromName(name)).fetch(new Request(url, { ...init, headers }))
+    return env.SHIELDNET.get(env.SHIELDNET.idFromName(name)).fetch(new Request(url, { ...init, headers, redirect: 'manual' }))
   }
 
   // shortcut: one object takes about 1,000 requests a second; the app answers the rest without ShieldNet, use several objects then
@@ -93,7 +93,10 @@ export function shieldnetCloudflare(app, options = {}, site = () => 'website') {
     let id = null
     const name = site(request, env), ip = request.headers.get('cf-connecting-ip')
     try {
-      const answer = await ask(env, name, ip, request.url, { method: request.method, headers: request.headers })
+      // Only the sign-in form of the panel is read here; every other body goes to the app alone.
+      const base = String((typeof options === 'function' ? options(env) : options).path ?? '/shieldnet').replace(/^\/+|\/+$/g, '')
+      const isForm = request.method === 'POST' && new URL(request.url).pathname.replace(/\/$/, '') === `/${base}/enter` && Number(request.headers.get('content-length') ?? 1e9) <= 4000
+      const answer = await ask(env, name, ip, request.url, { method: request.method, headers: request.headers, ...(isForm && { body: await request.clone().text() }) })
       id = answer.headers.get(GO)
       if (!id) return answer
     } catch (err) { console.error('[shieldnet] answering without it:', err?.message) } // it may never take the app down
