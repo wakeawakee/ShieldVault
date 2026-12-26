@@ -2,6 +2,11 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.8
+
+- **Keep updated:** one press in the bar turns on Claude's own auto-update for ShieldVault, and new versions arrive by themselves. The button is there only while you have not decided, and nothing changes without your press.
+- **Install steps:** how to add ShieldVault from Claude's Plugins page for all your devices, and what to do when the bar looks old.
+
 ## 1.12.7
 
 - **The bar shows on older Claude versions again.** Since the last redesign, an older Claude refused the bar's small buttons, and the whole bar disappeared without a word. ShieldVault now draws simpler buttons there, and a plain line if even those are refused.

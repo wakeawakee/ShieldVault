@@ -30,11 +30,12 @@ ShieldVault is a free plugin for Claude Code. It swaps passwords, API keys and c
 
 You need Node.js 20 or newer on your computer.
 
-**In Claude, for all your devices** (new versions arrive by themselves):
+**In Claude, for all your devices:**
 
 1. Open **Plugins** in the Claude app or on [claude.ai](https://claude.ai/customize/plugins). If you do not see it, open **Customize**, then **Plugins**.
 2. Choose **Add**, then **Add marketplace**, and type `wakeawakee/ShieldVault`.
 3. Choose **ShieldVault**, then **Add**.
+4. Open the menu beside the marketplace and turn on **Sync automatically**, so new versions arrive by themselves.
 
 **Or in a terminal, for this computer only:**
 
@@ -42,13 +43,14 @@ You need Node.js 20 or newer on your computer.
 claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault
 ```
 
-To get new versions by themselves with a terminal install, type `/plugin` in Claude Code, open **Marketplaces**, choose **shieldvault** and turn on auto-update.
+Then press **Keep updated** in the ShieldVault bar once. It turns on Claude's own auto-update for ShieldVault, and new versions arrive by themselves.
 
-Then start a new session. The ShieldVault shield appears above the chat box, which means protection is on. If the bar is red, protection is paused or Node.js is missing.
+Start a new session. The ShieldVault shield appears above the chat box, which means protection is on. If the bar is red, protection is paused or Node.js is missing.
 
 **You do not see the bar?**
 
 1. Close Claude completely (on a Mac with Cmd + Q) and open a new session. A session that was already open keeps the old version.
+   If the bar is there but looks old, update it as below. If a device has both kinds of install, the terminal one wins, so update that one.
 2. Check that you have the full plugin, named **ShieldVault** (in a terminal: `shieldvault@shieldvault` or `shieldvault@synced`). **ShieldVault Security Skills** from Claude's plugin directory has no bar and does not hide your keys. To get both, install the full plugin as above.
 3. Update Claude itself. ShieldVault is tested with Claude Code 2.1.331 and newer.
 4. Use a session on your own computer. Claude does not load plugins you installed there in cloud sessions or in WSL sessions of the desktop app.
@@ -157,6 +159,7 @@ This does not replace a security review. Patterns cannot tell whether a visitor 
 - **Runs locally.** ShieldVault has no account and no telemetry, and makes no network requests of its own.
 - **Reads** your project's `.env` files, secret-named environment variables, your prompts, and the input and output of Claude's tools, in order to protect them.
 - **Changes** what Claude sees (secrets become stand-ins), files Claude writes in your project (stand-ins become real values), and a `curl` to a key's own provider (the real key is added for that one call).
+- **Updates** only through Claude Code, and only by itself if you press **Keep updated**. That press adds one switch, `autoUpdate`, to Claude Code's settings for ShieldVault and changes nothing else there.
 - **Stores** an encrypted vault for each session in Claude Code's plugin data folder and deletes it when the session ends. Its log holds counts and types, never a real value.
 - **Runs** small Node.js programs that come with the plugin: when a session starts and ends, when you send a prompt, and around Claude's tool calls. It also starts one local helper for the commands above. Nothing extra is downloaded, and it never approves an action for you.
 

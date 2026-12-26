@@ -44,6 +44,6 @@ export type Use = { usd: number | null; written: number; read: number; reread: n
 
 declare module 'claude-code' {
   interface PluginState {
-    shieldvault: { snap: Shaped<Snapshot | null>; fx: Fx | null; exposure: Exposure | null; use: Use | null; details: boolean; busy: string }
+    shieldvault: { snap: Shaped<Snapshot | null>; fx: Fx | null; exposure: Exposure | null; use: Use | null; details: boolean; busy: string; stale: boolean }
   }
 }
