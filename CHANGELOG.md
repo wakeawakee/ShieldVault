@@ -2,6 +2,12 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.1
+
+- **The bar above the chat is small again.** Details now takes about half the height it did, a warning stays on the first line, and Paused and Off are one line.
+- Clearer buttons, in one row. All-time stats, Rules, Scan again and the link to the docs moved into **Report**.
+- ShieldNet on Cloudflare no longer loses a few visits, or repeats an alert, when it goes to sleep right after an alert.
+
 ## 1.12.0
 
 - **ShieldNet works wherever your site is hosted.** Vercel, Netlify, Cloudflare Pages, GitHub Pages, or any host with your own domain. The panel opens at `/shieldnet` on your site.
