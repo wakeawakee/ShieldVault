@@ -1,6 +1,6 @@
 // ShieldNet for Cloudflare Workers. Workers keep nothing between visits, so ShieldNet lives in one Durable Object:
-// a program that stays on around the clock and has its own storage. Works on the free plan. Your app runs where it
-// always did: ShieldNet looks at the address and headers of each request first, and hears afterwards how it went.
+// a program with its own storage, which wakes with a request and sleeps again when nobody visits. Works on the
+// free plan. Your app runs where it always did: ShieldNet looks at the address and headers of each request first, and hears afterwards how it went.
 //
 //   import { shieldnetCloudflare } from './shieldnet-cloudflare.mjs'
 //   const net = shieldnetCloudflare(app.fetch, { guard: true, name: 'My shop' })
@@ -15,7 +15,7 @@
 import fs from 'node:fs'
 import { shieldnetFetch } from './shieldnet.mjs'
 
-const BEAT = 30000 // an object nobody calls is switched off after about a minute, so it calls itself
+const BEAT = 10000 // how soon a request is stored. Then no timer is left, and Cloudflare puts it to sleep: awake all day would use most of the free plan
 const LOST = 300000 // no word about a request for this long: the visitor left, or the Worker was stopped
 const DONE = 'https://shieldnet.internal/' // only this file can call this address
 const GO = 'x-shieldnet-go'
@@ -30,15 +30,17 @@ export function shieldnetCloudflare(app, options = {}) {
       this.open = new Map() // requests the app is working on
       state.blockConcurrencyWhile(async () => {
         // Files here last only as long as this object runs, so the log is kept in its storage as well.
-        this.kept = await state.storage.get('log')
-        if (this.kept) fs.writeFileSync(this.file, this.kept)
+        const log = await state.storage.get('log')
+        if (log) fs.writeFileSync(this.file, log)
         const working = (_, id, go) => new Promise(done => { this.open.set(id, { done, at: Date.now() }); go() })
-        this.net = shieldnetFetch(working, { password: env.SHIELDNET_PASSWORD, alert: env.SHIELDNET_ALERT_URL, ip: r => r.headers.get('cf-connecting-ip'), ...more, file: this.file })
-        await state.storage.setAlarm(Date.now() + BEAT)
+        this.net = shieldnetFetch(working, { password: env.SHIELDNET_PASSWORD, alert: env.SHIELDNET_ALERT_URL, ip: r => r.headers.get('cf-connecting-ip'), ...more, file: this.file, sleeps: true })
       })
     }
 
+    plan() { this.timer ??= setTimeout(() => this.beat().catch(err => console.error('[shieldnet] could not store the log:', err?.message)), BEAT) }
+
     async fetch(request) {
+      this.plan()
       if (request.url.startsWith(DONE)) {
         const [, id, status] = new URL(request.url).pathname.split('/')
         this.finish(id, Number(status), request.headers)
@@ -54,12 +56,13 @@ export function shieldnetCloudflare(app, options = {}) {
       this.open.delete(id)
     }
 
-    async alarm() {
-      await this.state.storage.setAlarm(Date.now() + BEAT)
+    async beat() {
+      this.timer = null
       for (const [id, { at }] of this.open) if (at < Date.now() - LOST) this.finish(id, 499)
-      const log = fs.existsSync(this.file) ? fs.readFileSync(this.file, 'utf8') : ''
+      const { log, again } = this.net.tick()
+      if (again || this.open.size) this.plan()
       // shortcut: one stored value holds 2 MB, enough for about 100,000 visitors a day; split it for a busier site
-      if (log && log !== this.kept) { await this.state.storage.put('log', log); this.kept = log }
+      if (log) await this.state.storage.put('log', log)
     }
   }
 

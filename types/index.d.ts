@@ -39,6 +39,6 @@ export type Exposure = { files: number; secrets: number; pii: number; credential
 
 declare module 'claude-code' {
   interface PluginState {
-    shieldvault: { snap: Shaped<Snapshot | null>; fx: Fx | null; exposure: Exposure | null; details: boolean }
+    shieldvault: { snap: Shaped<Snapshot | null>; fx: Fx | null; exposure: Exposure | null; details: boolean; busy: string }
   }
 }

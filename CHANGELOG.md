@@ -2,6 +2,14 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.11.4
+
+- **A clearer banner.** One tidy card in your app's own colors, light or dark, with bigger text. The buttons sit in two named groups, answer the moment you press them, and move below the text in a narrow window.
+- **Check this chat** is now one press away: it tells you whether Claude received any of your real values.
+- **Paused or off is hard to miss:** a red card with one button that helps.
+- **ShieldNet on Cloudflare sleeps while nobody visits** and wakes with the next request, so several small apps fit in the free plan. It keeps the last hour and open problems while it sleeps.
+- **Types for TypeScript** apps on Cloudflare Workers.
+
 ## 1.11.3
 
 - **Just say ShieldNet.** "Build a shop with ShieldNet", "add shield net to my site", even a misspelled one: Claude now always sets it up in your app.
