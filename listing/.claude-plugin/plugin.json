@@ -1,8 +1,8 @@
 {
   "name": "shieldvault-skills",
   "displayName": "ShieldVault Security Skills",
-  "version": "1.3.3",
-  "description": "Twelve security skills for AI coding agents: audit what the agent can read, check environment files, scan git history for leaked keys, review what Claude may do without asking, recommend guardrails, plan key rotation, share redacted files, and review a web app or its AI features before launch. Reports names, counts and locations, never secret values.",
+  "version": "1.3.4",
+  "description": "Twelve security skills for AI coding agents: audit what the agent can read, check environment files, scan git history for leaked keys, review what Claude may do without asking, recommend guardrails, plan key rotation, share redacted files, and review a web app or its AI features before launch. Reports names, counts and locations, never secret values. Advice only: hiding your keys while you work, and the status bar, are in the full ShieldVault plugin, a separate install.",
   "author": {
     "name": "wakeawakee"
   },

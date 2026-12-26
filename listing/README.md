@@ -4,6 +4,12 @@ Twelve security skills for AI coding agents. Ask Claude what it can see in your 
 
 Every skill reports **names, counts and file locations, never secret values**. Claude is told to search in ways that return key names or file names only, and never to open a file that holds secrets.
 
+## Looking for the ShieldVault bar?
+
+This plugin gives advice only. It has no bar and does not hide your keys. Both are in the full **ShieldVault** plugin, a separate install that you add yourself: https://github.com/wakeawakee/ShieldVault
+
+You need only one of them. The full plugin has almost all of these skills too.
+
 ## Skills
 
 | Skill | Answers |
