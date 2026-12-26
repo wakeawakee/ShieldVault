@@ -1,7 +1,7 @@
 {
   "name": "shieldvault",
   "displayName": "ShieldVault",
-  "version": "1.12.6",
+  "version": "1.12.7",
   "icon": "./.claude-plugin/icon.png",
   "description": "The confidentiality layer for AI coding agents. Captures your .env and secret environment variables into an encrypted vault, tokenizes sensitive values in tool output and in what you type in chat (OTPs, env keys, passwords), restores them only into approved project files, brokers keys only to their own provider API, asks you before a protected value goes to any other outside address, and adds 12 security skills (/security audit, env-check, git-leaks, permissions...) with a live animated status band. Local, deterministic, zero extra model usage.",
   "author": {

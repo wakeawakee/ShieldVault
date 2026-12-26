@@ -13,6 +13,8 @@ export interface ShieldnetOptions {
   mailFrom?: string
   /** sends the mail yourself instead, with any service */
   mail?: (message: { to: string; subject: string; text: string }) => Promise<unknown>
+  /** until this moment the first visitor may choose the sign-in without the server password. Keep it short: a stranger could be first */
+  openSetupUntil?: string | number | Date
   /** what the sign-in page calls the server password, when it has another name in your app */
   passwordName?: string
   /** refuse only what no real visitor sends: probes for secret files, attack tools, floods (default false: only watch) */

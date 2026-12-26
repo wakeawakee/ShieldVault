@@ -2,6 +2,12 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.7
+
+- **The bar shows on older Claude versions again.** Since the last redesign, an older Claude refused the bar's small buttons, and the whole bar disappeared without a word. ShieldVault now draws simpler buttons there, and a plain line if even those are refused.
+- **README:** what to do when you do not see the bar.
+- ShieldNet: a new option, `openSetupUntil`, lets the owner choose the first sign-in without the server password for a short time. It is off unless you set it.
+
 ## 1.12.6
 
 - **ShieldNet has its own sign-in page**, instead of the browser's password box. The first visit asks once for the server password, to show that the site is yours, and then you choose your own user name and password. There is a **Sign out** button too.
