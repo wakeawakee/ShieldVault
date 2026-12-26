@@ -227,14 +227,6 @@ Contributions are welcome, and you don't need to write code to help.
 
 This repository holds the built plugin, not its source code. For a change to how the protection works, please [open an issue](https://github.com/wakeawakee/ShieldVault/issues) first and we will build it with you. For a security hole, follow the [security policy](SECURITY.md) instead. The [contributing guide](CONTRIBUTING.md) has the details.
 
-## Who makes it
-
-ShieldVault is designed, built and maintained by [wakeawakee](https://github.com/wakeawakee), a security engineer working on security monitoring, detection and safer AI tools. Related projects:
-
-- [Detection Engineering and SIEM Attack Analysis](https://github.com/wakeawakee/Detection-Engineering-And-SIEM-Attack-Analysis): a lab that simulates password attacks and writes the rules that catch them.
-- [Wazuh SIEM Detection Lab](https://github.com/wakeawakee/wazuh-siem-detection-lab): a security monitoring setup built with Wazuh and Docker.
-- [TraceSOC AI](https://github.com/wakeawakee/TraceSOC-AI): sorts and scores security alerts from Linux, Windows and web logs.
-
 If ShieldVault saved one of your keys, a star helps other people find it.
 
 [Website](https://shieldvault-dev.pages.dev/) · [Report a security problem](SECURITY.md) · [Ask a question](https://github.com/wakeawakee/ShieldVault/issues)

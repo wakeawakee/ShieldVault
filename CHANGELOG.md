@@ -2,6 +2,12 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.0
+
+- **ShieldNet works wherever your site is hosted.** Vercel, Netlify, Cloudflare Pages, GitHub Pages, or any host with your own domain. The panel opens at `/shieldnet` on your site.
+- These hosts remember nothing between visits, so a small **hub** in your own free Cloudflare account does. One hub serves all your sites. If it is ever unreachable, your sites carry on.
+- What each host can and cannot show is listed [in the docs](https://shieldvault-dev.pages.dev/docs/shieldnet).
+
 ## 1.11.4
 
 - **A clearer banner.** One tidy card in your app's own colors, light or dark, with bigger text. The buttons sit in two named groups, answer the moment you press them, and move below the text in a narrow window.

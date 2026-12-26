@@ -1,0 +1,18 @@
+// Settings of the ShieldNet hub. Save as wrangler.jsonc next to shieldnet-hub.mjs.
+{
+  "name": "shieldnet-hub",
+  "main": "shieldnet-hub.mjs",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "SHIELDNET", "class_name": "ShieldNet" }] },
+  "migrations": [{ "tag": "shieldnet", "new_sqlite_classes": ["ShieldNet"] }],
+  // Your own domain, its DNS at Cloudflare, the site on any host:
+  // "routes": [{ "pattern": "shop.example/*", "zone_name": "shop.example" }],
+  "vars": {
+    // A GitHub Pages site shown, protected, at the hub's own address:
+    // "ORIGIN": "https://me.github.io/blog",
+    // Sites whose pages report with shieldnet-page.js:
+    "SITES": []
+  }
+}
