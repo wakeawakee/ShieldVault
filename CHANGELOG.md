@@ -2,6 +2,11 @@
 
 What changed for you in each version. To update, see [the README](README.md#update-from-the-chat).
 
+## 1.12.4
+
+- **Tokens, cost and working time are on the bar**, for example "142k tokens · ≈ $4.12 · 18 min". Details explains them. They are counted on your computer, from Claude Code's own record of the chat, and use no tokens themselves.
+- **The thin frame is back**, and the bar is still one line. It turns yellow when something needs a look.
+
 ## 1.12.3
 
 - **The bar above the chat is one slim line.** It is less than half as high as before and has no frame. Small flat buttons, one sentence, and the numbers in a single row under Details.

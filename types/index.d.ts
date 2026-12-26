@@ -37,8 +37,11 @@ export type Fx = { seq: number; kind: 'shield' | 'block' | 'restore'; delta: num
 /** The project scan the band shows: counts only, from `scan.js summary`. */
 export type Exposure = { files: number; secrets: number; pii: number; credentialFiles: number; committed: number; notIgnored: number }
 
+/** What this chat used. `usd` is the app's own estimate; the rest is counted from its record of the chat. */
+export type Use = { usd: number | null; written: number; read: number; reread: number; ms: number }
+
 declare module 'claude-code' {
   interface PluginState {
-    shieldvault: { snap: Shaped<Snapshot | null>; fx: Fx | null; exposure: Exposure | null; details: boolean; busy: string }
+    shieldvault: { snap: Shaped<Snapshot | null>; fx: Fx | null; exposure: Exposure | null; use: Use | null; details: boolean; busy: string }
   }
 }
