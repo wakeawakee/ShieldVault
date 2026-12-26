@@ -28,17 +28,21 @@ ShieldVault is a free plugin for Claude Code. It swaps passwords, API keys and c
 
 ## Install
 
-You need Node.js 20 or newer. Run this in a terminal:
+You need Node.js 20 or newer on your computer.
+
+**In Claude, for all your devices** (new versions arrive by themselves):
+
+1. Open **Plugins** in the Claude app or on [claude.ai](https://claude.ai/customize/plugins). If you do not see it, open **Customize**, then **Plugins**.
+2. Choose **Add**, then **Add marketplace**, and type `wakeawakee/ShieldVault`.
+3. Choose **ShieldVault**, then **Add**.
+
+**Or in a terminal, for this computer only:**
 
 ```bash
 claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault
 ```
 
-**No terminal? In the Claude desktop app:**
-
-1. Click **+** next to the message box and choose **Add plugins** (or **Plugins**, then **Browse plugins**).
-2. Choose **Add marketplace** and type `wakeawakee/ShieldVault`.
-3. Choose **ShieldVault**, then **Add plugin**.
+To get new versions by themselves with a terminal install, type `/plugin` in Claude Code, open **Marketplaces**, choose **shieldvault** and turn on auto-update.
 
 Then start a new session. The ShieldVault shield appears above the chat box, which means protection is on. If the bar is red, protection is paused or Node.js is missing.
 
