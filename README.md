@@ -34,13 +34,20 @@ You need Node.js 20 or newer. Run this in a terminal:
 claude plugin marketplace add wakeawakee/ShieldVault && claude plugin install shieldvault@shieldvault
 ```
 
+**No terminal? In the Claude desktop app:**
+
+1. Click **+** next to the message box and choose **Add plugins** (or **Plugins**, then **Browse plugins**).
+2. Choose **Add marketplace** and type `wakeawakee/ShieldVault`.
+3. Choose **ShieldVault**, then **Add plugin**.
+
 Then start a new session. The ShieldVault shield appears above the chat box, which means protection is on. If the bar is red, protection is paused or Node.js is missing.
 
 **You do not see the bar?**
 
 1. Close Claude completely (on a Mac with Cmd + Q) and open a new session. A session that was already open keeps the old version.
-2. Check that you have the full plugin, `shieldvault@shieldvault`. **ShieldVault Security Skills** from Claude's plugin directory has no bar and does not hide your keys.
+2. Check that you have the full plugin, `shieldvault@shieldvault`. **ShieldVault Security Skills** from Claude's plugin directory has no bar and does not hide your keys. To get both, install the full plugin as above.
 3. Update Claude itself. ShieldVault is tested with Claude Code 2.1.331 and newer.
+4. Use a session on your own computer. Claude does not load plugins you installed there in cloud sessions or in WSL sessions of the desktop app.
 
 ### Update from the chat
 

@@ -16,7 +16,8 @@
 <main id="content"><p class="crumb">Help</p><h1>Troubleshooting</h1><p class="about">Quick fixes for the things people run into.</p>
 <h2 id="there-is-no-bar-above-the-chat"><a href="#there-is-no-bar-above-the-chat">There is no bar above the chat</a></h2>
 <p>Close Claude completely and open a new session. Plugins load only at the start.</p>
-<p>Then run <code>claude plugin list</code>. It must show <code>shieldvault@shieldvault</code> as enabled, version 1.12.7 or newer. In 1.12.6 and just before it, the bar could disappear on an older Claude. The plugin named ShieldVault Security Skills, from Claude's plugin directory, has no bar.</p>
+<p>Then run <code>claude plugin list</code>. It must show <code>shieldvault@shieldvault</code> as enabled, version 1.12.7 or newer. In 1.12.6 and just before it, the bar could disappear on an older Claude. The plugin named ShieldVault Security Skills, from Claude's plugin directory, has no bar. To get it, <a href="/docs/install">install the full plugin</a>.</p>
+<p>Use a session on your own computer. Claude does not load plugins you installed there in cloud sessions or in WSL sessions of the desktop app.</p>
 <p>Still nothing? Update Claude itself, and check that <code>node -v</code> shows 20 or newer.</p>
 <h2 id="the-bar-is-red"><a href="#the-bar-is-red">The bar is red</a></h2>
 <p><strong>Paused</strong> means protection was turned off for this session. Press <strong>Resume</strong> or type <code>/shieldvault resume</code>. A paused session stays paused when you open it again; a new one starts protected.</p>
